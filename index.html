@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akash Yadav's Journal — Volume I</title>
-  <meta name="description" content="Akash Yadav — I find the problem, make the call, and ship it. Problems · Decisions · People · Impact." />
+  <meta name="description" content="Akash Yadav’s portfolio featuring OCR Studio, Post Snap, and placement leadership at BIET Jhansi." />
   <meta property="og:title" content="Akash Yadav's Journal — Volume I" />
   <meta property="og:description" content="Shipped Products · Leadership · Data Analytics · Strategy" />
 
@@ -613,6 +613,52 @@
         min-width: 125px;
       }
     }
+
+    /* Portfolio cover */
+    .cover-edition, .cover-intro-inner, .cover-actions, .cover-more, .cover-project-links,
+    .cover-demo-bar, .cover-result { display: flex; align-items: center; gap: 1rem; }
+    .cover-edition, .cover-demo-bar { justify-content: space-between; }
+    .cover-edition { border-block: 3px double currentColor; padding: .55rem 0; font-size: .8rem; }
+    .cover-edition span:first-child { font: 1.45rem 'UnifrakturMaguntia', Georgia, serif; }
+    .cover-intro-inner { justify-content: space-between; padding: clamp(1.6rem, 4vw, 3.5rem) 0; }
+    .cover-intro h1 { margin: 0; font: 900 clamp(3.1rem, 7vw, 6.3rem)/1 'Playfair Display', Georgia, serif; letter-spacing: -.055em; }
+    .cover-positioning { margin: .7rem 0 0; font: italic clamp(1.15rem, 2vw, 1.6rem)/1.4 Georgia, serif; }
+    .cover-availability { max-width: 19rem; font: 1rem/1.5 system-ui, sans-serif; }
+    .cover-actions { margin-top: .8rem; }
+    .cover-primary { background: #183e38; color: white; padding: .55rem .95rem; }
+    .cover-work { border-top: 2px solid; }
+    .cover-work h2 { margin: .9rem 0; font: bold 1.5rem Georgia, serif; }
+    .cover-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .cover-project { display: flex; flex-direction: column; min-width: 0; background: #fffcf6; border: 1px solid #bcb8ac; }
+    .cover-preview { display: grid; place-items: center; padding: 1rem; height: 12rem; overflow: hidden; }
+    .cover-preview-ocr { background: #bbd0be; }
+    .cover-preview-post { background: #deb49c; }
+    .cover-preview-placement { background: #193f39; color: #fcf3df; }
+    .cover-demo { width: min(100%, 18rem); background: #fffef9; color: #26382f; border: 1px solid; box-shadow: 4px 5px 0 #0002; transform: rotate(-2deg); font: .78rem/1.4 system-ui, sans-serif; }
+    .cover-preview-post .cover-demo { transform: rotate(2deg); }
+    .cover-demo-bar { padding: .5rem .7rem; border-bottom: 1px solid; font-weight: 700; }
+    .cover-demo-bar span, .cover-post-sample strong span { font-size: .65rem; font-weight: 400; }
+    .cover-ocr-panels { display: grid; grid-template-columns: 1fr 1fr; }
+    .cover-ocr-panels div, .cover-post-sample { padding: .8rem; }
+    .cover-ocr-panels div:first-child { background: #e8e3d4; }
+    .cover-ocr-panels small { display: block; margin-bottom: .65rem; }
+    .cover-post-sample p { margin: .3rem 0; }
+    .cover-post-sample small { color: #744332; }
+    .cover-result strong { font: italic bold clamp(4rem, 7vw, 6rem)/1 Georgia, serif; }
+    .cover-result span { font: 1rem/1.3 Georgia, serif; }
+    .cover-project-body { padding: 1.1rem; display: flex; flex: 1; flex-direction: column; }
+    .cover-project h3 { font: bold clamp(1.5rem, 2vw, 2rem)/1.15 'Playfair Display', Georgia, serif; }
+    .cover-project-body p { margin: .6rem 0 1.2rem; font: .98rem/1.5 system-ui, sans-serif; }
+    .cover-project-links { margin-top: auto; justify-content: space-between; border-top: 1px solid #c8c1b6; padding-top: .8rem; flex-wrap: wrap; }
+    .cover-project-links, .cover-more { font: 600 .86rem/1.4 system-ui, sans-serif; }
+    .cover-more { padding: 1.2rem 0; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    #page-cover :is(a,button):hover { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 800px) {
+      .cover-intro-inner { align-items: flex-start; flex-direction: column; }
+      .cover-availability { max-width: 30rem; }
+      .cover-project-grid { grid-template-columns: 1fr; }
+      .cover-preview { height: 10rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -645,35 +691,19 @@
 </div>
 
 <!-- ==============================================
-     UPDATES TICKER (VOLUME I)
-============================================== -->
-<div class="ticker-outer" role="region" aria-label="Latest Updates">
-  <span class="ticker-label">&#9670; Live Ticker</span>
-  <div class="ticker-track-wrapper">
-    <div class="ticker-track" id="ticker-track">
-      <span class="ticker-item">Shipped OCR Studio: on-device OCR for Indian scripts, live now</span>
-      <span class="ticker-item">Shipped Post Snap: X post link to PNG, live now</span>
-      <span class="ticker-item">Revived 13 of 25+ paused recruiters at the T&amp;P Cell</span>
-      <span class="ticker-item">Top 20 of 250+ teams at Epsilon 6.0, SSCBS Delhi</span>
-      <span class="ticker-item">Summer 2025 at L&amp;T: &#8377;65,000 Cr Narmada&ndash;Kshipra Link Project</span>
-    </div>
-  </div>
-</div>
-
-<!-- ==============================================
      CHAPTER NAVIGATION (01 - 09)
 ============================================== -->
 <nav id="chapter-nav" aria-label="Chapter navigation">
   <div class="chapter-nav-inner">
     <button class="chapter-nav-btn active-nav" data-page="page-cover" data-cursor="PAGE" onclick="showPage('page-cover')"><span class="chapter-num-badge">01</span><span class="chapter-nav-name">Cover</span></button>
-    <button class="chapter-nav-btn" data-page="page-about" data-cursor="PAGE" onclick="showPage('page-about')"><span class="chapter-num-badge">02</span><span class="chapter-nav-name">Letter</span></button>
-    <button class="chapter-nav-btn" data-page="page-build" data-cursor="SHIPPED" onclick="showPage('page-build')"><span class="chapter-num-badge">03</span><span class="chapter-nav-name">Build Desk</span></button>
+    <button class="chapter-nav-btn" data-page="page-about" data-cursor="PAGE" onclick="showPage('page-about')"><span class="chapter-num-badge">02</span><span class="chapter-nav-name">About</span></button>
+    <button class="chapter-nav-btn" data-page="page-build" data-cursor="SHIPPED" onclick="showPage('page-build')"><span class="chapter-num-badge">03</span><span class="chapter-nav-name">Products</span></button>
     <button class="chapter-nav-btn" data-page="page-leadership" data-cursor="PAGE" onclick="showPage('page-leadership')"><span class="chapter-num-badge">04</span><span class="chapter-nav-name">Leadership</span></button>
     <button class="chapter-nav-btn" data-page="page-analysis" data-cursor="PAGE" onclick="showPage('page-analysis')"><span class="chapter-num-badge">05</span><span class="chapter-nav-name">Analysis</span></button>
     <button class="chapter-nav-btn" data-page="page-field" data-cursor="PAGE" onclick="showPage('page-field')"><span class="chapter-num-badge">06</span><span class="chapter-nav-name">Field Notes</span></button>
     <button class="chapter-nav-btn" data-page="page-skills" data-cursor="SKILLS" onclick="showPage('page-skills')"><span class="chapter-num-badge">07</span><span class="chapter-nav-name">Toolkit</span></button>
     <button class="chapter-nav-btn" data-page="page-offclock" data-cursor="PAGE" onclick="showPage('page-offclock')"><span class="chapter-num-badge">08</span><span class="chapter-nav-name">Off Clock</span></button>
-    <button class="chapter-nav-btn" data-page="page-connect" data-cursor="TALK" onclick="showPage('page-connect')"><span class="chapter-num-badge">09</span><span class="chapter-nav-name">Connect</span></button>
+    <button class="chapter-nav-btn" data-page="page-connect" data-cursor="TALK" onclick="showPage('page-connect')"><span class="chapter-num-badge">09</span><span class="chapter-nav-name">Contact</span></button>
   </div>
 </nav>
 
@@ -686,239 +716,86 @@
   <!-- ==================== PAGE 01: COVER ==================== -->
   <div id="page-cover" class="page-section">
 
-    <!-- Masthead -->
-    <div class="text-center border-b border-black pb-5 mb-5">
-      <div class="py-1.5 mb-2 flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4">
-        <span class="masthead-subtitle font-bold scramble-hover" data-scramble="VOLUME I">Volume I</span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle">Jhansi, Uttar Pradesh &middot; India</span>
-      </div>
-      <div class="double-rule mb-5"></div>
-      
-      <p class="journal-name-sup mb-1">Akash Yadav's</p>
-      <h1 class="journal-title text-effect" data-effect="chars">Journal</h1>
-      <div class="ornament-divider mt-2">&mdash; &#10022; &mdash;</div>
-      
-      <!-- Subheading with Text-Effect & Tagline -->
-      <p class="journal-subhead mt-3 text-effect" data-effect="words">I find the problem, make the call, and ship it.</p>
-      <p class="journal-tagline mt-1.5 mb-2">Problems &middot; Decisions &middot; People &middot; Impact</p>
-
-      <!-- Above-the-Fold Live Product CTAs with Shimmer -->
-      <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 mt-5">
-        <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>Try OCR Studio</span> <span>&rarr;</span>
-        </a>
-        <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>Try Post Snap</span> <span>&rarr;</span>
-        </a>
-        <a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="PDF">
-          <span>View R&eacute;sum&eacute;</span> <span>&nearr;</span>
-        </a>
-        <a href="https://github.com/akashydv23" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="CODE">
-          <svg class="w-3.5 h-3.5 inline mr-0.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-
-      <div class="double-rule mt-5 mb-3"></div>
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4 py-1">
-        <span class="masthead-subtitle" onclick="copyContact('aakash.yadavv23@gmail.com', 'Email copied!')" data-cursor="COPY" title="Click to copy email"><a href="mailto:aakash.yadavv23@gmail.com" class="hover:underline">aakash.yadavv23@gmail.com</a></span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle" onclick="copyContact('+917380650624', 'Phone number copied!')" data-cursor="COPY" title="Click to copy phone"><a href="tel:+917380650624" class="hover:underline">+91 7380650624</a></span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle"><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener" class="hover:underline" data-cursor="VISIT">linkedin.com/in/akash-yadavv</a></span>
-      </div>
-    </div>
-
-    <!-- HERO PRODUCT MOCKUP STRIP WITH WATERMELON SPOTLIGHT -->
-    <div class="hero-mockup-strip spotlight-card fade-up mb-6" data-cursor="EXPLORE">
-      <div class="mockup-window-header">
-        <div class="mockup-dot-group">
-          <span class="mockup-dot"></span>
-          <span class="mockup-dot"></span>
-          <span class="mockup-dot"></span>
+    <header class="cover-intro">
+      <div class="cover-edition"><span>The Akash Yadav Journal</span><span>Vol. I · Jhansi, India</span></div>
+      <div class="cover-intro-inner">
+        <div>
+          <h1>Akash Yadav</h1>
+          <p class="cover-positioning">I build web products and lead teams.</p>
         </div>
-        <span class="scramble-hover font-mono" data-scramble="SHIPPED PRODUCTS · LIVE PRODUCTION DEPLOYMENTS">Shipped Products &middot; Live Production Deployments &middot; Volume I Showcase</span>
-        <span class="text-amber-400 font-bold font-mono">&#9679; 2 LIVE APPS</span>
+        <div class="cover-availability">
+          <p>Open to Associate Product Manager and Product Management internships.</p>
+          <div class="cover-actions">
+            <a class="cover-primary" href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+            <button type="button" onclick="showPage('page-connect')">Contact <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x-2 divide-black bg-[#faf8f4]">
-        
-        <!-- Left: OCR Studio Mockup Frame -->
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="inline-block bg-black text-[#f4f1ea] text-[0.55rem] font-bold uppercase tracking-wider px-2 py-0.5 font-['Merriweather']">Product 01 &middot; Live</span>
-              <span class="text-[0.6rem] font-bold text-emerald-800 font-['Merriweather']">&#10003; 0 Uploads (Default Mode)</span>
-            </div>
-            <h3 class="font-['Playfair_Display'] text-xl font-black leading-tight mb-1">OCR Studio</h3>
-            <p class="font-['Merriweather'] text-xs text-stone-700 italic mb-3">Reliable, zero-install OCR for Indian scripts running entirely in the browser.</p>
-            
-            <!-- Visual Device Mockup -->
-            <div class="border border-black bg-white p-3 shadow-inner my-2">
-              <div class="flex items-center justify-between text-[0.52rem] font-bold text-stone-500 uppercase border-b border-stone-200 pb-1 mb-2 font-mono">
-                <span>Input: Devanagari Scan</span>
-                <span class="text-black font-extrabold">&rarr; Review Studio (36 Tests)</span>
-                <span>Export: Searchable PDF</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[0.65rem] font-mono bg-stone-50 p-2 border border-stone-200">
-                <div class="p-1.5 bg-amber-50/50 border border-amber-200 text-stone-800">
-                  <div class="text-[0.5rem] uppercase font-bold text-stone-500 mb-0.5 font-mono">Original Scan</div>
-                  न्यायालय आदेश पत्र...<br/>
-                  <span class="bg-red-100 text-red-800 px-0.5">[Degraded Text]</span>
-                </div>
-                <div class="p-1.5 bg-emerald-50/50 border border-emerald-200 text-stone-800">
-                  <div class="text-[0.5rem] uppercase font-bold text-stone-500 mb-0.5 font-mono">Diff Proposal Drawer</div>
-                  न्यायालय आदेश पत्र...<br/>
-                  <span class="bg-emerald-100 text-emerald-800 font-bold px-0.5">&plus; Proposed Fix (Diff)</span>
-                </div>
+    </header>
+
+    <section class="cover-work" aria-labelledby="selected-work">
+      <h2 id="selected-work">Selected work</h2>
+      <div class="cover-project-grid">
+        <article class="cover-project">
+          <div class="cover-preview cover-preview-ocr" aria-hidden="true">
+            <div class="cover-demo">
+              <div class="cover-demo-bar">OCR Studio <span>Runs on device</span></div>
+              <div class="cover-ocr-panels">
+                <div><small>Original scan</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
+                <div><small>Recognized text</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
               </div>
             </div>
           </div>
-          <div class="mt-3 flex items-center justify-between pt-2 border-t border-stone-300">
-            <span class="text-[0.62rem] font-bold font-['Merriweather']">13 Indian Scripts &middot; ~3.2s / page</span>
-            <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="text-xs font-black underline font-['Playfair_Display'] hover:text-amber-800" data-cursor="TRY">Open Studio &nearr;</a>
-          </div>
-        </div>
-
-        <!-- Right: Post Snap Mockup Frame -->
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="inline-block bg-black text-[#f4f1ea] text-[0.55rem] font-bold uppercase tracking-wider px-2 py-0.5 font-['Merriweather']">Product 02 &middot; Live</span>
-              <span class="text-[0.6rem] font-bold text-emerald-800 font-['Merriweather']">&#10003; 95%+ Visual Fidelity</span>
+          <div class="cover-project-body">
+            <h3>OCR Studio</h3>
+            <p>I built browser-based OCR for <strong>13 Indian scripts</strong> so users can digitize documents without uploading them.</p>
+            <div class="cover-project-links">
+              <button type="button" onclick="openSpread('ocr')" aria-label="Read the OCR Studio case study">Read case study <span aria-hidden="true">→</span></button>
+              <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" aria-label="Try OCR Studio">Try live <span aria-hidden="true">↗</span></a>
             </div>
-            <h3 class="font-['Playfair_Display'] text-xl font-black leading-tight mb-1">Post Snap</h3>
-            <p class="font-['Merriweather'] text-xs text-stone-700 italic mb-3">Paste an X post link, get a clean PNG. If it is a recreation, it says so honestly.</p>
-            
-            <!-- Visual Device Mockup -->
-            <div class="border border-black bg-white p-3 shadow-inner my-2">
-              <div class="flex items-center justify-between text-[0.52rem] font-bold text-stone-500 uppercase border-b border-stone-200 pb-1 mb-2 font-mono">
-                <span>Link Input: x.com/...</span>
-                <span class="text-black font-extrabold">&rarr; Canvas Engine</span>
-                <span class="text-amber-700 font-bold">Label: Captured vs Recreated</span>
-              </div>
-              <div class="bg-stone-50 p-2.5 border border-stone-200 text-stone-900 text-xs font-sans">
-                <div class="flex items-center gap-2 mb-1.5">
-                  <div class="w-5 h-5 rounded-full bg-stone-300 flex items-center justify-center font-bold text-[0.55rem]">X</div>
-                  <div>
-                    <div class="font-bold text-[0.68rem] leading-none">Author Name <span class="text-stone-400 font-normal">@handle</span></div>
-                  </div>
-                </div>
-                <p class="text-[0.68rem] text-stone-800 leading-tight">Full post content rendered without screenshot clutter or mobile UI bars...</p>
-                <div class="mt-2 pt-1 border-t border-stone-200 flex justify-between items-center text-[0.5rem] text-stone-500">
-                  <span class="border border-stone-400 px-1 font-mono uppercase bg-white">Disclosure: Captured from X</span>
-                  <span class="font-mono">PNG Export &bull; &lt; 5s</span>
-                </div>
+          </div>
+        </article>
+
+        <article class="cover-project">
+          <div class="cover-preview cover-preview-post" aria-hidden="true">
+            <div class="cover-demo">
+              <div class="cover-demo-bar">Post Snap <span>PNG preview</span></div>
+              <div class="cover-post-sample">
+                <strong>Akash Yadav <span>· Sample post</span></strong>
+                <p>Turn an X post into an image you can share.</p>
+                <small>Recreated from X</small>
               </div>
             </div>
           </div>
-          <div class="mt-3 flex items-center justify-between pt-2 border-t border-stone-300">
-            <span class="text-[0.62rem] font-bold font-['Merriweather']">90%+ Conversion &middot; Median &lt;5s</span>
-            <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="text-xs font-black underline font-['Playfair_Display'] hover:text-amber-800" data-cursor="TRY">Try Post Snap &nearr;</a>
+          <div class="cover-project-body">
+            <h3>Post Snap</h3>
+            <p>I built a tool that turns <strong>X posts into shareable images</strong> and labels when an image is a recreation.</p>
+            <div class="cover-project-links">
+              <button type="button" onclick="openSpread('postsnap')" aria-label="Read the Post Snap case study">Read case study <span aria-hidden="true">→</span></button>
+              <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" aria-label="Try Post Snap">Try live <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
+        </article>
 
+        <article class="cover-project">
+          <div class="cover-preview cover-preview-placement" aria-hidden="true">
+            <div class="cover-result"><strong>13</strong><span>Recruiters<br>re-engaged</span></div>
+          </div>
+          <div class="cover-project-body">
+            <h3>Recruiter Pipeline</h3>
+            <p>As placement secretary at BIET Jhansi, I helped bring back <strong>13 of 25+ recruiters</strong> who had paused hiring.</p>
+            <div class="cover-project-links">
+              <button type="button" onclick="openSpread('tp')" aria-label="Read the Recruiter Pipeline case study">Read case study <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
-
-    <!-- Featured Quote — prominent on cover -->
-    <div id="cover-quote" class="iq-wrap cover-iq fade-up">
-      <div style="font-family:'Merriweather',serif;font-size:0.5rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;opacity:0.4;margin-bottom:0.75rem;position:relative;z-index:1;">From the Editor's Desk</div>
-      <p class="iq-text text-effect" data-effect="words">&ldquo;My story won&rsquo;t end at &lsquo;he had potential,&rsquo; or &lsquo;he had a bright future,&rsquo; or &lsquo;he was destined for greatness.&rsquo; I&rsquo;ll go ahead and actually become all of that. I&rsquo;ll live out my potential and reach the highest level I possibly can.&rdquo;</p>
-      <p class="iq-attr">&mdash; Akash Yadav &nbsp;&middot;&nbsp; By me, for me.</p>
-    </div>
-
-    <!-- Front Page Broadsheet Photo Plate -->
-    <div class="border border-black bg-stone-50 mb-6 spotlight-card fade-up">
-      <div class="border-b border-black py-1.5 px-4 bg-stone-100 flex items-center justify-between">
-        <span class="text-[0.55rem] font-bold uppercase tracking-widest font-mono text-stone-600">&#9670; Front Page Broadsheet Archive &middot; Edition Dispatch</span>
-        <span class="text-[0.55rem] font-bold font-mono text-amber-800 uppercase">Living The Potential</span>
+      <div class="cover-more">
+        <button type="button" onclick="showPage('page-analysis')">Analytics projects <span aria-hidden="true">→</span></button>
+        <button type="button" onclick="showPage('page-field')">Engineering fieldwork <span aria-hidden="true">→</span></button>
+        <button type="button" onclick="showPage('page-about')">About me <span aria-hidden="true">→</span></button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black p-3.5 gap-3.5 bg-[#faf8f4]">
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_newspaper_cutout.jpg" alt="Virat Kohli newspaper headlines montage" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;A song by god &middot; Headlines that chronicled an era of relentless pursuit.&rdquo;
-          </figcaption>
-        </figure>
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-air leap punch celebration" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;Living out the potential &middot; The roar of passion when the work speaks.&rdquo;
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- Table of Contents (01 - 09 Order with Spotlight Cards) -->
-    <div class="section-label mb-0">Table of Contents &middot; Volume I</div>
-    <div class="border border-t-0 border-black p-5">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-about')" data-cursor="CHAPTER 02">
-          <p class="toc-card-num">02 &middot; Editor's Letter &amp; Dossier</p>
-          <p class="toc-card-title">A Note Before You Read</p>
-          <p class="toc-card-desc">Curiosity beyond the résumé, core mission, and current conditions report.</p>
-          <p class="toc-card-action">Read &rarr; Letter</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-build')" data-cursor="CHAPTER 03">
-          <p class="toc-card-num">03 &middot; Build Desk (Shipped Products)</p>
-          <p class="toc-card-title">OCR Studio &amp; Post Snap</p>
-          <p class="toc-card-desc">Two live products: on-device privacy OCR &amp; honest X screenshot converter.</p>
-          <p class="toc-card-action font-bold text-amber-800">Read &rarr; Case Studies 01 &amp; 02</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-leadership')" data-cursor="CHAPTER 04">
-          <p class="toc-card-num">04 &middot; Leadership Notes</p>
-          <p class="toc-card-title">Fixing a Broken Recruiter Pipeline</p>
-          <p class="toc-card-desc">T&amp;P Cell Secretary: 13 of 25+ revived recruiters, 60+ team, 1,200+ students served.</p>
-          <p class="toc-card-action">Read &rarr; Leadership</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-analysis')" data-cursor="CHAPTER 05">
-          <p class="toc-card-num">05 &middot; Analysis Desk</p>
-          <p class="toc-card-title">Hospitality &amp; Epsilon 6.0</p>
-          <p class="toc-card-desc">10,000+ bookings (&#8377;10.88 L / 62.3% ROI) and OTT budget war-games.</p>
-          <p class="toc-card-action">Read &rarr; Case Studies 03 &amp; 04</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-field')" data-cursor="CHAPTER 06">
-          <p class="toc-card-num">06 &middot; Field Notes</p>
-          <p class="toc-card-title">Inside a &#8377;65,000 Cr Water Project</p>
-          <p class="toc-card-desc">Summer 2025 at Larsen &amp; Toubro: SCADA telemetry, hydraulic nodes &amp; scale.</p>
-          <p class="toc-card-action">Read &rarr; Field Notes</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-skills')" data-cursor="CHAPTER 07">
-          <p class="toc-card-num">07 &middot; The Toolkit</p>
-          <p class="toc-card-title">Product, Data &amp; Credentials</p>
-          <p class="toc-card-desc">PRD writing, user research, SQL, Tableau, Figma, BIET Jhansi, IIT Guwahati.</p>
-          <p class="toc-card-action">Read &rarr; Toolkit</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-offclock')" data-cursor="CHAPTER 08">
-          <p class="toc-card-num">08 &middot; Off the Clock</p>
-          <p class="toc-card-title">Cricket, Kohli &amp; Love for the Game</p>
-          <p class="toc-card-desc">When the laptop closes: passion, high standards and never settling.</p>
-          <p class="toc-card-action">Read &rarr; Off Clock</p>
-        </div>
-
-        <div class="toc-card spotlight-card" onclick="showPage('page-connect')" data-cursor="CHAPTER 09">
-          <p class="toc-card-num">09 &middot; Connect</p>
-          <p class="toc-card-title">Got a Problem Worth Solving?</p>
-          <p class="toc-card-desc">Open for APM/PM internships &amp; collaborative builds. Let's talk.</p>
-          <p class="toc-card-action">Read &rarr; Connect</p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Footer strip -->
-    <div class="border border-t-0 border-black py-2 px-5 text-center">
-      <p class="masthead-subtitle opacity-60" style="font-size:0.55rem;">Akash Yadav's Journal &middot; Volume I &middot; Work in Progress. Always.</p>
-    </div>
-
+    </section>
   </div><!-- /page-cover -->
 
   <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
@@ -1427,6 +1304,28 @@
         </figure>
       </div>
     </div>
+    <!-- Cricket photo archive -->
+    <div class="border border-black bg-stone-50 mt-6 max-w-4xl mx-auto spotlight-card fade-up">
+      <div class="border-b border-black py-1.5 px-4 bg-stone-100 flex items-center justify-between">
+        <span class="text-[0.55rem] font-bold uppercase tracking-widest font-mono text-stone-600">&#9670; Cricket Photo Archive</span>
+        <span class="text-[0.55rem] font-bold font-mono text-amber-800 uppercase">Living The Potential</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black p-3.5 gap-3.5 bg-[#faf8f4]">
+        <figure class="border border-black p-1.5 bg-[#eae6df]">
+          <img src="assets/kohli_newspaper_cutout.jpg" alt="Virat Kohli newspaper headlines montage" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
+          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
+            &ldquo;A song by god &middot; Headlines that chronicled an era of relentless pursuit.&rdquo;
+          </figcaption>
+        </figure>
+        <figure class="border border-black p-1.5 bg-[#eae6df]">
+          <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-air leap punch celebration" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
+          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
+            &ldquo;Living out the potential &middot; The roar of passion when the work speaks.&rdquo;
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
   </div><!-- /page-offclock -->
 
   <!-- ==================== PAGE 09: CONNECT ==================== -->
@@ -2301,12 +2200,6 @@
       }, 70);
     }
   });
-
-  // Duplicate ticker track for endless loop
-  (function() {
-    var t = document.getElementById('ticker-track');
-    if (t) t.innerHTML = t.innerHTML + t.innerHTML;
-  })();
 
   // ==============================================
   // 10. SPREAD OVERLAY CONFIG (DEEP DIVE MODAL)
