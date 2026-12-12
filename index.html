@@ -659,6 +659,28 @@
       .cover-project-grid { grid-template-columns: 1fr; }
       .cover-preview { height: 10rem; }
     }
+
+    .work-chapter { font: 1rem/1.55 system-ui, sans-serif; color: #202e29; }
+    .work-chapter > h2 { font: bold clamp(2.3rem,5vw,4.8rem)/1.06 'Playfair Display', Georgia, serif; letter-spacing: -.05em; margin: 0 0 1.5rem; max-width: 19ch; }
+    .project-pair, .contact-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem; }
+    .project-pair article, .bio-panel, .contact-layout form { background: #fffdf8; border: 1px solid #c5c4b8; overflow: hidden; }
+    .project-photo { display: block; width: 100%; height: clamp(12rem,23vw,20rem); object-fit: cover; }
+    .work-chapter .cover-preview { height: clamp(12rem,23vw,20rem); }
+    .project-copy, .bio-panel, .contact-layout aside, .contact-layout form { padding: clamp(1.2rem,3vw,2.4rem); }
+    .work-chapter h3 { font: bold 1.65rem/1.2 Georgia, serif; }
+    .project-copy p, .bio-panel p, .contact-layout aside p { margin: .65rem 0 1rem; max-width: 58ch; }
+    .project-actions, .contact-layout aside { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .project-actions :is(a,button), .project-copy > button, .bio-panel button, .contact-layout aside a { text-decoration: underline; text-underline-offset: .24em; font-weight: 600; }
+    .result-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; padding: 2rem; background: #193f39; color: #fff9e8; }
+    .result-strip b { display: block; font: bold clamp(3rem,6vw,6rem)/1.2 Georgia, serif; }
+    .bio-panel { max-width: 48rem; border-left: .45rem solid #285647; }
+    .contact-layout { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
+    .contact-layout aside { flex-direction: column; align-items: flex-start; background: #193f39; color: #fff9e8; overflow-wrap: anywhere; }
+    #contact-status-msg:not(:empty) { margin-top: 1rem; }
+    @media(max-width: 760px) {
+      .project-pair, .contact-layout { grid-template-columns: 1fr; }
+      .result-strip { gap: .65rem; padding: 1rem; font-size: .86rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -800,369 +822,71 @@
 
   <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
   <div id="page-about" class="page-section">
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-black">
-
-      <!-- Editor's Letter (left) -->
-      <div class="lg:col-span-3 p-6 border-b lg:border-b-0 lg:border-r border-black fade-up flex flex-col justify-between">
-        <div>
-          <span class="chapter-label">02 &middot; Editor's Letter</span>
-          <h2 class="article-headline text-[clamp(1.4rem,3.5vw,2.2rem)] mb-3 leading-tight text-effect" data-effect="words">A Note Before You Read</h2>
-          
-          <p class="article-body drop-cap">
-            I've always been drawn to what happens before a decision is made — how a problem is understood, what evidence matters, and why one path is chosen over another. That thread connects civil engineering, large-scale telemetry at L&amp;T, leading placement operations at BIET Jhansi, and building live software.
-          </p>
-          <p class="article-body mt-3 font-semibold text-stone-900 bg-stone-100 p-3 border-l-4 border-black">
-            That curiosity now lives outside a r&eacute;sum&eacute;. I build products for problems I see clearly, with decisions I have to defend. Welcome to Volume I.
-          </p>
-          <p class="article-byline mt-3">&mdash; Akash Yadav &nbsp;&middot;&nbsp; Editor, Author &amp; Work in Progress</p>
-        </div>
-
-        <!-- Visual Vignettes from Editor's Desk (Triptych) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6 pt-4 border-t border-black">
-          <figure class="border border-black p-1.5 bg-[#eae6df]">
-            <img src="assets/editor_cat.png" alt="What if I can't? But what if I can?" class="w-full h-32 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-            <figcaption class="font-serif italic text-[0.65rem] text-center mt-1 text-stone-800 leading-snug">
-              &ldquo;What if I can?&rdquo;
-            </figcaption>
-          </figure>
-          <figure class="border border-black p-1.5 bg-[#eae6df]">
-            <img src="assets/kohli_believe.jpg" alt="Virat Kohli - Believe" class="w-full h-32 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-            <figcaption class="font-serif italic text-[0.65rem] text-center mt-1 text-stone-800 leading-snug font-bold">
-              &ldquo;Believe. Always.&rdquo;
-            </figcaption>
-          </figure>
-          <figure class="border border-black p-1.5 bg-[#eae6df]">
-            <img src="assets/editor_tiger.jpg" alt="Who would I be if I erased everything that made me who I am?" class="w-full h-32 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-            <figcaption class="font-serif italic text-[0.65rem] text-center mt-1 text-stone-800 leading-snug">
-              &ldquo;Who would I be?&rdquo;
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Journal Entry 01 + Dossier (right) -->
-      <div class="lg:col-span-2 p-6 fade-up">
-        <span class="chapter-label">02 &middot; Journal Entry 01</span>
-        <h2 class="article-headline text-[clamp(1.1rem,2.5vw,1.6rem)] mb-3 leading-tight">From Engineering Problems to Product Decisions</h2>
-        <p class="article-body" style="font-size:0.78rem;">
-          I'm Akash Yadav, a B.Tech Civil Engineering student at BIET Jhansi. My academic training began with engineering — structures, systems and the logic behind how things are built — but over time, I found myself becoming increasingly interested in a different layer of problems: the decisions behind them.
-        </p>
-        <p class="article-body mt-2" style="font-size:0.78rem;">
-          Why is one solution chosen over another? What does the user actually need? How do you make a trade-off when constraints hit? Those questions turned my focus toward Product Management.
-        </p>
-
-        <div class="ornament-divider my-4">&mdash; &#10022; &mdash;</div>
-
-        <!-- Intelligence Dossier (PM Focused) -->
-        <p class="article-kicker mb-2">Intelligence Dossier</p>
-        <div class="weather-box mb-4">
-          <div class="weather-row"><span class="weather-key">Name</span><span class="weather-val">Akash Yadav</span></div>
-          <div class="weather-row"><span class="weather-key">Institution</span><span class="weather-val">BIET Jhansi</span></div>
-          <div class="weather-row"><span class="weather-key">Degree</span><span class="weather-val">B.Tech &middot; 2023 &ndash; 2027</span></div>
-          <div class="weather-row"><span class="weather-key">Interests</span><span class="weather-val">Product &middot; Analytics &middot; Technology &middot; Strategy</span></div>
-          <div class="weather-row"><span class="weather-key">Mission</span><span class="weather-val">Learning to solve better problems.</span></div>
-        </div>
-
-        <!-- Current Conditions Report -->
-        <p class="article-kicker mb-2">Current Conditions Report</p>
-        <div class="weather-box">
-          <div class="weather-row"><span class="weather-key">Status</span><span class="weather-val">Open to APM/PM roles &amp; internships</span></div>
-          <div class="weather-row"><span class="weather-key">Areas of Interest</span><span class="weather-val">Product Management &middot; Business Analytics &middot; Strategy</span></div>
-          <div class="weather-row"><span class="weather-key">Toolkit</span><span class="weather-val">SQL &middot; Tableau &middot; Prototyping &middot; PRDs</span></div>
-          <div class="weather-row"><span class="weather-key">Location</span><span class="weather-val">India &middot; Open to opportunities</span></div>
-          <div class="weather-row"><span class="weather-key">Forecast</span><span class="weather-val">Curious, learning and shipping.</span></div>
-        </div>
-      </div>
-
-    </div>
+    <section class="work-chapter"><h2>Engineering to product</h2>
+<div class="bio-panel"><h3>Akash Yadav</h3><p>I study civil engineering at BIET Jhansi. At L&amp;T, I saw how operators use data to make decisions. Back on campus, I redesigned recruiter outreach and shipped two browser tools.</p><p>I’m looking for an APM or PM internship where I can work with users and take a product from problem to release.</p><button onclick="showPage('page-build')">Explore my products →</button></div>
+    </section>
   </div><!-- /page-about -->
 
   <!-- ==================== PAGE 03: BUILD DESK (SHIPPED PRODUCTS) ==================== -->
   <div id="page-build" class="page-section">
-    <div class="section-label mb-0">03 &middot; Build Desk &middot; Shipped Products (Proof of Work)</div>
-    <div class="border border-t-0 border-black">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 divide-y lg:divide-y-0 lg:divide-x border-b border-black">
-
-        <!-- Case Study 01 · OCR Studio (Clean & Crisp Summary) -->
-        <div class="p-6 md:p-8 story-card spotlight-card fade-up flex flex-col justify-between cursor-pointer group" onclick="openSpread('ocr')" data-cursor="CASE STUDY">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="chapter-label mb-0">Case Study 01 &middot; Live Product</span>
-              <span class="text-[0.62rem] font-mono uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-300 font-bold">Shipped &bull; Live</span>
+    <section class="work-chapter"><h2>Products I’ve shipped</h2>
+<div class="project-pair"><article><div class="cover-preview cover-preview-ocr" aria-hidden="true">
+            <div class="cover-demo">
+              <div class="cover-demo-bar">OCR Studio <span>Runs on device</span></div>
+              <div class="cover-ocr-panels">
+                <div><small>Original scan</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
+                <div><small>Recognized text</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
+              </div>
             </div>
-            
-            <h3 class="article-headline text-[clamp(1.25rem,2.5vw,1.8rem)] mb-2 leading-tight group-hover:text-amber-900 transition-colors">
-              OCR Studio: Reliable OCR for Indian Languages
-            </h3>
-            
-            <p class="article-deck text-sm text-stone-700 mb-4 leading-relaxed font-serif">
-              A zero-install OCR platform for Indian scripts running entirely in the browser. Zero documents leave the device.
-            </p>
-
-            <!-- Stat Badges Strip -->
-            <div class="flex flex-wrap gap-2 mb-4">
-              <div class="stat-badge"><span class="stat-num" data-val="13">13</span><span class="stat-label">Indian Scripts</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="36">36</span><span class="stat-label">Automated Tests</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="3.2" data-prefix="~" data-suffix="s">~3.2s</span><span class="stat-label">On-Device Speed</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="0">0</span><span class="stat-label">Server Uploads</span></div>
+          </div><div class="project-copy"><h3>OCR Studio</h3><p>Read a scan, review the recognized text, and export a searchable PDF. Documents stay on the device.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+<article><div class="cover-preview cover-preview-post" aria-hidden="true">
+            <div class="cover-demo">
+              <div class="cover-demo-bar">Post Snap <span>PNG preview</span></div>
+              <div class="cover-post-sample">
+                <strong>Akash Yadav <span>· Sample post</span></strong>
+                <p>Turn an X post into an image you can share.</p>
+                <small>Recreated from X</small>
+              </div>
             </div>
-
-            <!-- Crisp Problem / Solution Teaser -->
-            <p class="article-body text-xs md:text-sm text-stone-700 leading-relaxed border-l-2 border-black pl-3 mb-4">
-              Most OCR tools fail on complex Indian conjuncts or require uploading confidential legal documents to third-party servers. OCR Studio eliminates both trade-offs through client-side WebAssembly recognition and a transparent diff-review engine.
-            </p>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-black/20 flex flex-wrap items-center justify-between gap-3">
-            <span class="read-btn text-xs font-bold uppercase tracking-wider group-hover:underline flex items-center gap-1.5" style="margin-top:0;">
-              Read Full Case Study <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </span>
-            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
-              <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="text-xs font-bold underline hover:text-amber-800" data-cursor="OPEN APP">Try Live ↗</a>
-              <a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener" class="text-xs font-bold underline hover:text-amber-800" data-cursor="GITHUB">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study 02 · Post Snap (Clean & Crisp Summary) -->
-        <div class="p-6 md:p-8 story-card spotlight-card fade-up flex flex-col justify-between cursor-pointer group" onclick="openSpread('postsnap')" data-cursor="CASE STUDY">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="chapter-label mb-0">Case Study 02 &middot; Live Product</span>
-              <span class="text-[0.62rem] font-mono uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-300 font-bold">Shipped &bull; Live</span>
-            </div>
-
-            <h3 class="article-headline text-[clamp(1.25rem,2.5vw,1.8rem)] mb-2 leading-tight group-hover:text-amber-900 transition-colors">
-              Post Snap: Turning an X Post into a Clean Image, Honestly
-            </h3>
-
-            <p class="article-deck text-sm text-stone-700 mb-4 leading-relaxed font-serif">
-              Paste a post link, get a high-resolution PNG. If a post must be reconstructed, transparency is baked in with explicit disclosure.
-            </p>
-
-            <!-- Stat Badges Strip -->
-            <div class="flex flex-wrap gap-2 mb-4">
-              <div class="stat-badge"><span class="stat-num" data-val="90" data-suffix="%+">90%+</span><span class="stat-label">Conversion Rate</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="5" data-prefix="&lt;" data-suffix="s">&lt;5s</span><span class="stat-label">Gen Time</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="95" data-suffix="%+">95%+</span><span class="stat-label">Fidelity Pass</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="0">0</span><span class="stat-label">Logins Needed</span></div>
-            </div>
-
-            <!-- Crisp Problem / Solution Teaser -->
-            <p class="article-body text-xs md:text-sm text-stone-700 leading-relaxed border-l-2 border-black pl-3 mb-4">
-              Manual screenshots bring interface noise and clipped threads. Built PRD-first with strict acceptance criteria, Post Snap captures official renders first and labels recreations clearly so viewers are never misled.
-            </p>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-black/20 flex flex-wrap items-center justify-between gap-3">
-            <span class="read-btn text-xs font-bold uppercase tracking-wider group-hover:underline flex items-center gap-1.5" style="margin-top:0;">
-              Read Full Case Study <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </span>
-            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
-              <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="text-xs font-bold underline hover:text-amber-800" data-cursor="TRY APP">Try Live ↗</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
+          </div><div class="project-copy"><h3>Post Snap</h3><p>Paste an X link to get a clean PNG. Each export tells the reader whether the post was captured or recreated.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
+    </section>
   </div><!-- /page-build -->
 
   <!-- ==================== PAGE 04: LEADERSHIP NOTES ==================== -->
   <div id="page-leadership" class="page-section">
-    <div class="section-label mb-0">04 &middot; Leadership Notes &middot; T&amp;P Cell Operations</div>
-    <div class="border border-t-0 border-black p-6 story-card spotlight-card fade-up" onclick="openSpread('tp')" data-cursor="LEADERSHIP">
-      <span class="chapter-label">Leadership Case Study</span>
-      <p class="article-kicker mb-1">Secretary &middot; Training &amp; Placement Cell &middot; BIET Jhansi</p>
-      <h3 class="article-headline text-[clamp(1.4rem,3.5vw,2.4rem)] mb-1 leading-tight text-effect" data-effect="words">
-        From Coordinator to Secretary: Fixing a Broken Recruiter Pipeline
-      </h3>
-      <p class="article-deck text-base mb-3">
-        13 of 25+ recruiters who had paused hiring came back.
-      </p>
-
-      <div class="metadata-bar">
-        <div class="meta-item"><span class="meta-key">Progression</span><span class="meta-val">Coordinator &rarr; Deputy Secretary &rarr; Secretary</span></div>
-        <div class="meta-item"><span class="meta-key">Tenure</span><span class="meta-val">September 2024 &ndash; Present</span></div>
-        <div class="meta-item"><span class="meta-key">Institution</span><span class="meta-val">BIET Jhansi</span></div>
-      </div>
-
-      <div class="flex flex-wrap gap-2 mb-5">
-        <div class="stat-badge"><span class="stat-num" data-val="13" data-suffix="/25+">13/25+</span><span class="stat-label">Revived Recruiters</span></div>
-        <div class="stat-badge"><span class="stat-num" data-val="15" data-suffix="+">15+</span><span class="stat-label">New Recruiters</span></div>
-        <div class="stat-badge"><span class="stat-num" data-val="60" data-suffix="+">60+</span><span class="stat-label">Members Team Managed</span></div>
-        <div class="stat-badge"><span class="stat-num" data-val="1200" data-suffix="+">1,200+</span><span class="stat-label">Students Served</span></div>
-      </div>
-
-      <!-- Infographic Box -->
-      <div class="border border-black bg-white p-4 mb-5 max-w-xl shadow-sm">
-        <p class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2 font-['Merriweather']">Recruiter Retention Turnaround</p>
-        <div class="flex items-center gap-4 text-center">
-          <div class="flex-1 p-2 bg-stone-100 border border-stone-300">
-            <span class="block text-2xl font-black font-['Playfair_Display'] text-red-800">25+</span>
-            <span class="text-[0.55rem] uppercase font-bold text-stone-500 font-['Merriweather']">Paused Recruiters</span>
-          </div>
-          <div class="text-xl font-bold">&rarr;</div>
-          <div class="flex-1 p-2 bg-emerald-50 border border-emerald-300">
-            <span class="block text-2xl font-black font-['Playfair_Display'] text-emerald-800">13</span>
-            <span class="text-[0.55rem] uppercase font-bold text-emerald-700 font-['Merriweather']">Revived &amp; Hiring</span>
-          </div>
-          <div class="text-xl font-bold">&plus;</div>
-          <div class="flex-1 p-2 bg-amber-50 border border-amber-300">
-            <span class="block text-2xl font-black font-['Playfair_Display'] text-amber-900">15+</span>
-            <span class="text-[0.55rem] uppercase font-bold text-amber-700 font-['Merriweather']">New Partners</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <p class="article-body drop-cap">
-            More than 25 recruiters who used to hire from BIET had stopped. When I asked why, the reasons were poor past experiences and follow-ups that came too late. The issue was not that recruiters did not want our students. We had made working with us frustrating.
-          </p>
-          <p class="article-body mt-3">
-            <strong>What I Changed:</strong> I redesigned outreach across 1,000+ recruiters: segmenting them by sector, giving each coordinator clear ownership, and tracking follow-ups on a schedule so nobody waited on us.
-          </p>
-        </div>
-        <div>
-          <p class="article-body">
-            <strong>The Pool Campus Drive:</strong> BIET's first Pool Campus Drive brought four colleges and recruiters together and led to 59 selections, 28 of them from BIET. It was formulated to aggregate regional talent pool density and attract Tier-1 recruiters who previously bypassed individual regional colleges.
-          </p>
-          <div class="pull-quote my-3">
-            "Placement is a two-sided marketplace, and it only works when both sides trust it."
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-4"><span class="read-btn">Read Leadership Notes <span>&rarr;</span></span></div>
-    </div>
+    <section class="work-chapter"><h2>Rebuilding recruiter relationships</h2>
+<div class="result-strip"><div><b>13</b>paused recruiters returned</div><div><b>15+</b>new recruiters</div><div><b>60+</b>team members</div></div>
+<div class="project-copy"><h3>Placement secretary · BIET Jhansi</h3><p>Recruiters told me follow-ups came too late. I grouped accounts by sector, assigned each one a coordinator, and set a 24-hour follow-up target.</p><button type="button" onclick="openSpread('tp')">See the outreach process →</button></div>
+    </section>
   </div><!-- /page-leadership -->
 
   <!-- ==================== PAGE 05: ANALYSIS DESK ==================== -->
   <div id="page-analysis" class="page-section">
-    <div class="section-label mb-0">05 &middot; Analysis Desk &middot; Data, Strategy &amp; Prioritisation</div>
-    <div class="border border-t-0 border-black">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 divide-y lg:divide-y-0 lg:divide-x border-b border-black">
-
-        <!-- Case Study 03 · Hospitality -->
-        <div class="p-6 story-card spotlight-card fade-up flex flex-col justify-between" onclick="openSpread('hosp')" data-cursor="CASE STUDY">
-          <div>
-            <span class="chapter-label">Case Study 03 &middot; Business Analytics</span>
-            <p class="article-kicker mb-1">Hospitality Sector &middot; Revenue Optimization</p>
-            <h3 class="article-headline text-[clamp(1.2rem,2.8vw,1.9rem)] mb-1 leading-tight text-effect" data-effect="words">
-              Where Does the Revenue Go?
-            </h3>
-            <p class="article-deck text-sm mb-2">
-              Optimizing revenue leakage across 10,000+ bookings in 4 metro markets.
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-              <div class="stat-badge"><span class="stat-num" data-val="10" data-suffix="K+">10K+</span><span class="stat-label">Bookings</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="4">4</span><span class="stat-label">Cities</span></div>
-              <div class="stat-badge"><span class="stat-num">&#8377;10.88L</span><span class="stat-label">Projected Rev</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="62.3" data-suffix="%">62.3%</span><span class="stat-label">Projected ROI</span></div>
-            </div>
-
-            <p class="article-body drop-cap">
-              I analysed 10,000+ bookings across Delhi, Mumbai, Hyderabad and Bangalore to find where hotels were losing revenue: through pricing gaps, cancellations and underused capacity. Finding the pattern was half the work. The other half was deciding what to do about it, so I built segment-specific pricing and bundling recommendations and modelled the scenarios, projecting &#8377;10.88 L of additional revenue at 62.3% ROI.
-            </p>
-
-            <div class="border border-black mt-3 overflow-hidden">
-              <img src="assets/hosp_dash.jpg" alt="Tableau Dashboard screenshot for hospitality analytics" class="w-full h-36 object-cover hover:scale-105 transition-transform duration-500" />
-            </div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-black/20 flex flex-wrap items-center justify-between gap-3">
-            <span class="read-btn text-xs font-bold uppercase tracking-wider group-hover:underline flex items-center gap-1.5" style="margin-top:0;">
-              Read Case Study <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </span>
-            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
-              <a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener" class="text-xs font-bold underline hover:text-amber-800" data-cursor="LIVE APP" id="hosp-card-link">Live Project ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study 04 · Epsilon 6.0 -->
-        <div class="p-6 story-card spotlight-card fade-up flex flex-col justify-between" onclick="openSpread('eps')" data-cursor="CASE STUDY">
-          <div>
-            <span class="chapter-label">Case Study 04 &middot; National Strategy</span>
-            <p class="article-kicker mb-1">Epsilon 6.0 &middot; SSCBS, University of Delhi</p>
-            <h3 class="article-headline text-[clamp(1.2rem,2.8vw,1.9rem)] mb-1 leading-tight text-effect" data-effect="words">
-              Strategy Under Constraints
-            </h3>
-            <p class="article-deck text-sm mb-2">
-              National Top 20 finish among 250+ teams at India's premier strategy competition.
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-              <div class="stat-badge"><span class="stat-num">Top 20</span><span class="stat-label">National Finish</span></div>
-              <div class="stat-badge"><span class="stat-num" data-val="250" data-suffix="+">250+</span><span class="stat-label">Teams</span></div>
-              <div class="stat-badge"><span class="stat-num">&#8377;700Cr</span><span class="stat-label">Scenario A</span></div>
-              <div class="stat-badge"><span class="stat-num">&#8377;1,000Cr</span><span class="stat-label">Scenario B</span></div>
-            </div>
-
-            <p class="article-body drop-cap">
-              We had to decide how two streaming platforms should spend fixed budgets on content. The hard part was not picking the best titles. It was choosing the best combination under a budget, weighing viewership, revenue potential, ratings, exclusivity and reach. That is a prioritisation problem, and it is the part of the work I enjoy most.
-            </p>
-
-            <div class="border border-black mt-3 overflow-hidden">
-              <img src="assets/epsilon_cover.jpg" alt="Epsilon 6.0 Competition Cover" class="w-full h-36 object-cover hover:scale-105 transition-transform duration-500" />
-            </div>
-          </div>
-          <div class="mt-4"><span class="read-btn">Read Case Study <span>&rarr;</span></span></div>
-        </div>
-
-      </div>
-    </div>
+    <section class="work-chapter"><h2>Analytics &amp; strategy</h2>
+<div class="project-pair"><article><img class="project-photo" src="assets/hosp_dash.jpg" loading="lazy" alt="Hospitality revenue dashboard"><div class="project-copy"><h3>Hotel revenue</h3><p>I analysed 10,000+ bookings across four cities. My pricing and bundling model projected ₹10.88 lakh in additional revenue.</p><div class="project-actions"><button type="button" onclick="openSpread('hosp')">Case study →</button><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div></div></article>
+<article><img class="project-photo" src="assets/epsilon_cover.jpg" loading="lazy" alt="Epsilon strategy competition"><div class="project-copy"><h3>Epsilon 6.0</h3><p>Our team chose streaming titles under two fixed budgets and finished in the national top 20 out of 250+ teams.</p><div class="project-actions"><button type="button" onclick="openSpread('eps')">Case study →</button></div></div></article></div>
+    </section>
   </div><!-- /page-analysis -->
 
   <!-- ==================== PAGE 06: FIELD NOTES (L&T) ==================== -->
   <div id="page-field" class="page-section">
-    <div class="section-label mb-0">06 &middot; Field Notes &middot; Larsen &amp; Toubro</div>
-    <div class="border border-t-0 border-black p-6 story-card spotlight-card fade-up" onclick="openSpread('lt')" data-cursor="FIELD NOTES">
-      <span class="chapter-label">Summer Internship &middot; Summer 2025</span>
-      <h3 class="article-headline text-[clamp(1.4rem,3.5vw,2.4rem)] mb-1 leading-tight text-effect" data-effect="words">
-        Inside a &#8377;65,000 Cr Water Infrastructure Project
-      </h3>
-      <p class="article-deck text-base mb-3">
-        Narmada&ndash;Kshipra Link Project &middot; Indore, Madhya Pradesh
-      </p>
-
-      <div class="flex flex-wrap gap-2 mb-5">
-        <div class="stat-badge"><span class="stat-num">&#8377;65K Cr</span><span class="stat-label">Project Scale</span></div>
-        <div class="stat-badge"><span class="stat-num" data-val="163">163</span><span class="stat-label">Villages</span></div>
-        <div class="stat-badge"><span class="stat-num">~30,000</span><span class="stat-label">Hectares</span></div>
-        <div class="stat-badge"><span class="stat-num" data-val="6">6</span><span class="stat-label">Pressure Tanks</span></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-        <div>
-          <p class="article-body drop-cap">
-            During my summer at Larsen &amp; Toubro, I studied the execution framework of the Narmada&ndash;Kshipra Link Project and how SCADA systems monitor pumps, power use and water flow across its break pressure tanks. It was my first close look at how data, operations and large-scale delivery fit together.
-          </p>
-          <div class="pull-quote my-3">
-            "Recommended real-time sensor anomaly telemetry logging to pre-empt hydraulic pressure surges before physical release valves trigger."
-          </div>
-        </div>
-        <div class="border border-black overflow-hidden">
-          <img src="assets/lt_scada.jpg" alt="SCADA systems monitoring telemetry" class="w-full h-56 object-cover hover:scale-105 transition-transform duration-500" />
-        </div>
-      </div>
-
-      <div class="mt-4"><span class="read-btn">Read Field Notes <span>&rarr;</span></span></div>
-    </div>
+    <section class="work-chapter"><h2>Inside a water infrastructure project</h2>
+<div class="project-pair"><article><img class="project-photo" src="assets/lt_dam.jpg" loading="lazy" alt="Water infrastructure at the project site"><div class="project-copy"><h3>Narmada–Kshipra link</h3><p>During my summer 2025 internship at Larsen &amp; Toubro, I studied how engineers move water through a network of pumps and pressure tanks.</p><div class="project-actions"></div></div></article>
+<article><img class="project-photo" src="assets/lt_scada.jpg" loading="lazy" alt="SCADA monitoring station"><div class="project-copy"><h3>From readings to warnings</h3><p>I traced how operators monitor pressure, power and flow, and recommended logging sensor anomalies to flag pressure surges earlier.</p><div class="project-actions"><button type="button" onclick="openSpread('lt')">Read field notes →</button></div></div></article></div>
+    </section>
   </div><!-- /page-field -->
 
   <!-- ==================== PAGE 07: TOOLKIT & EDUCATION ==================== -->
   <div id="page-skills" class="page-section">
-    <div class="section-label mb-0">07 &middot; The Toolkit &middot; Product, Data &amp; Credentials</div>
-    <div class="border border-t-0 border-black">
+    <section class="work-chapter"><h2>My toolkit</h2>
+<div class="border border-t-0 border-black">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-0">
 
         <!-- Skills Columns with Watermelon Interactive Category Filters & Interactive Chips -->
         <div class="lg:col-span-2 p-5 border-b lg:border-b-0 lg:border-r border-black fade-up">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
-              <span class="chapter-label">The Core Toolkit</span>
+
               <h3 class="article-headline text-[clamp(1.1rem,2.5vw,1.7rem)] leading-tight">Skills &amp; Methodologies</h3>
             </div>
             <!-- Category Filter Buttons -->
@@ -1216,7 +940,7 @@
 
         <!-- Academic Record & Certs -->
         <div class="p-5 fade-up">
-          <span class="chapter-label">Academic Record</span>
+
           <h3 class="article-headline text-[clamp(1rem,2.2vw,1.4rem)] mb-4 leading-tight">Education &amp; Credentials</h3>
 
           <div class="space-y-3 mb-5">
@@ -1224,165 +948,43 @@
               <p class="classifieds-header text-sm">B.Tech &middot; Civil Engineering</p>
               <p class="article-body text-xs font-bold text-stone-900">Bundelkhand Institute of Engineering &amp; Technology (BIET), Jhansi</p>
               <p class="article-body text-xs mt-1">Expected 2027 &middot; <strong class="text-amber-800">CGPA 8.7</strong></p>
-              <p class="article-body text-[0.7rem] mt-1 text-stone-600 italic">Extended beyond the classroom through T&amp;P Cell leadership, product development, and national strategy competitions.</p>
+
             </div>
           </div>
 
-          <p class="article-kicker mb-3">Official Gazette &middot; Certifications</p>
+          <p class="article-kicker mb-3">Certifications</p>
           <div class="space-y-3">
             <div class="border-l-4 border-black pl-3 py-1 bg-white/40">
               <p class="article-body text-xs font-bold">Winter Consulting &middot; 2025</p>
               <p class="article-body text-xs opacity-70">Consulting &amp; Analytics Club &middot; IIT Guwahati</p>
-              <p class="article-body text-[0.7rem] mt-0.5">Structured problem-solving, case breakdown, hypothesis validation.</p>
+
             </div>
             <div class="border-l-4 border-black pl-3 py-1 bg-white/40">
               <p class="article-body text-xs font-bold">Ignite India &middot; 2026</p>
               <p class="article-body text-xs opacity-70">Wadhwani Foundation</p>
-              <p class="article-body text-[0.7rem] mt-0.5">Entrepreneurial mindset, customer-centric thinking, professional execution.</p>
+
             </div>
           </div>
         </div>
 
       </div>
     </div>
+
+    </section>
   </div><!-- /page-skills -->
 
   <!-- ==================== PAGE 09: OFF THE CLOCK ==================== -->
   <div id="page-offclock" class="page-section">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-black max-w-4xl mx-auto">
-      <div class="p-6 border-b md:border-b-0 md:border-r border-black fade-up">
-        <span class="chapter-label">08 &middot; Off the Clock</span>
-        <h3 class="article-headline text-[clamp(1.2rem,2.8vw,1.9rem)] mb-2 leading-tight text-effect" data-effect="words">
-          Cricket, Kohli and a Love for the Game
-        </h3>
-        <p class="article-deck text-sm mb-4">
-          Some things don't need to contribute to a résumé. You love them simply because they're a part of you.
-        </p>
-
-        <p class="article-body drop-cap">
-          When the work is done and the laptop finally closes, there is only one place my mind wanders: cricket. It's not a hobby I took up to appear well-rounded, and it isn't something I analyze through a professional lens just to draw parallels. I love it for the pure, unscripted drama of it all.
-        </p>
-        <p class="article-body mt-3">
-          I grew up watching the sport with the kind of obsessive focus only a genuine fan understands — following every ball of a five-day Test match, riding every high and low of a tense run chase, and admiring the sheer mental fortitude it takes to perform under relentless pressure.
-        </p>
-
-        <div class="pull-quote my-4">
-          "I do not turn cricket into a lesson. I just love it. But if watching Kohli has taught me anything, it is this: whatever you choose to do, care deeply about it, give it everything you have, and never get comfortable where you are."
-        </div>
-      </div>
-
-      <div class="p-6 fade-up">
-        <p class="article-kicker mb-3">My Cricket File</p>
-        <div class="weather-box">
-          <div class="weather-row"><span class="weather-key">The Player</span><span class="weather-val">Virat Kohli</span></div>
-          <div class="weather-row"><span class="weather-key">What I Admire Most</span><span class="weather-val">His mentality.</span></div>
-          <div class="weather-row"><span class="weather-key">The Team</span><span class="weather-val">India. Always.</span></div>
-          <div class="weather-row"><span class="weather-key">The Feeling</span><span class="weather-val">That nervous excitement before a big India match.</span></div>
-          <div class="weather-row"><span class="weather-key">The Hope</span><span class="weather-val">Kohli is still there when the chase gets difficult.</span></div>
-          <div class="weather-row"><span class="weather-key">The Problem</span><span class="weather-val">A bad India loss can ruin the mood for longer than I'd like to admit.</span></div>
-          <div class="weather-row"><span class="weather-key">And Yes...</span><span class="weather-val">If Kohli is batting, I'm probably not going anywhere.</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Photo Feature Strip on Cricket Page -->
-    <div class="border-t border-black grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black bg-[#faf8f4] max-w-4xl mx-auto border-x border-b border-black">
-      <div class="p-4">
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_celebration.jpg" alt="Virat Kohli celebrating with finger pointed to the sky" class="w-full h-56 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;If Kohli is still at the crease, the chase is never over.&rdquo; &mdash; MCG, 2022
-          </figcaption>
-        </figure>
-      </div>
-      <div class="p-4">
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_goat.jpg" alt="Virat Kohli Greatest of All Time Number 18" class="w-full h-56 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;Greatest of all time &middot; Number 18 &middot; Uncompromising excellence.&rdquo;
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-    <!-- Cricket photo archive -->
-    <div class="border border-black bg-stone-50 mt-6 max-w-4xl mx-auto spotlight-card fade-up">
-      <div class="border-b border-black py-1.5 px-4 bg-stone-100 flex items-center justify-between">
-        <span class="text-[0.55rem] font-bold uppercase tracking-widest font-mono text-stone-600">&#9670; Cricket Photo Archive</span>
-        <span class="text-[0.55rem] font-bold font-mono text-amber-800 uppercase">Living The Potential</span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black p-3.5 gap-3.5 bg-[#faf8f4]">
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_newspaper_cutout.jpg" alt="Virat Kohli newspaper headlines montage" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;A song by god &middot; Headlines that chronicled an era of relentless pursuit.&rdquo;
-          </figcaption>
-        </figure>
-        <figure class="border border-black p-1.5 bg-[#eae6df]">
-          <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-air leap punch celebration" class="w-full h-56 sm:h-64 object-cover border border-black/40 grayscale hover:grayscale-0 transition duration-300">
-          <figcaption class="font-serif italic text-xs text-center mt-2 text-stone-800 leading-snug">
-            &ldquo;Living out the potential &middot; The roar of passion when the work speaks.&rdquo;
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
+    <section class="work-chapter"><h2>Cricket after hours</h2>
+<div class="project-pair"><article><img class="project-photo" src="assets/kohli_newspaper_cutout.jpg" loading="lazy" alt="Newspaper clippings of Virat Kohli"><div class="project-copy"><h3>The long game</h3><p>I’ll follow every ball of a five-day Test. The best part is watching a chase change one over at a time.</p><div class="project-actions"></div></div></article>
+<article><img class="project-photo" src="assets/kohli_celebration.jpg" loading="lazy" alt="Virat Kohli celebrating"><div class="project-copy"><h3>MCG, 2022</h3><p>If Kohli is still at the crease, I’m still watching.</p><div class="project-actions"></div></div></article></div>
+    </section>
   </div><!-- /page-offclock -->
 
   <!-- ==================== PAGE 09: CONNECT ==================== -->
   <div id="page-connect" class="page-section">
-    <div class="border border-black max-w-3xl mx-auto p-5 sm:p-7 spotlight-card fade-up">
-      <span class="chapter-label">09 &middot; Connect</span>
-      <h3 class="article-headline text-[clamp(1.4rem,3.2vw,2.4rem)] mb-2 leading-tight text-effect" data-effect="words">
-        Got a problem worth solving?<br/>Let's talk.
-      </h3>
-      <p class="article-body mt-2 text-stone-700" style="font-size:0.85rem;">
-        I am looking for APM/PM internships, and I enjoy working with people who are building products and thinking carefully about who they are for. If that sounds like you, I would like to hear from you.
-      </p>
-
-      <!-- Direct Channels & Profiles (Now on Top) -->
-      <p class="article-kicker mt-5 mb-3">Direct Channels &amp; Profiles</p>
-      <div class="weather-box mb-5">
-        <div class="contact-link-row" onclick="copyContact('aakash.yadavv23@gmail.com', 'Email copied to clipboard!')" data-cursor="COPY">
-          <span class="contact-key">Email</span>
-          <span class="contact-val"><span>aakash.yadavv23@gmail.com</span> <span class="text-[0.6rem] text-stone-400 font-mono ml-1">&#128203; Click to copy</span></span>
-        </div>
-        <div class="contact-link-row" onclick="copyContact('+917380650624', 'Phone number copied to clipboard!')" data-cursor="COPY">
-          <span class="contact-key">Phone</span>
-          <span class="contact-val"><span>+91 7380650624</span> <span class="text-[0.6rem] text-stone-400 font-mono ml-1">&#128203; Click to copy</span></span>
-        </div>
-        <div class="contact-link-row">
-          <span class="contact-key">R&eacute;sum&eacute;</span>
-          <span class="contact-val"><a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener" data-cursor="VIEW">View / Download R&eacute;sum&eacute; &rarr;</a></span>
-        </div>
-        <div class="contact-link-row flex gap-4 mt-3 pt-3 border-t border-black/10 items-center justify-start">
-          <a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener" title="LinkedIn" class="hover:opacity-70 transition-opacity" data-cursor="LINKEDIN">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-          </a>
-          <a href="https://github.com/akashydv23" target="_blank" rel="noopener" title="GitHub" class="hover:opacity-70 transition-opacity" data-cursor="GITHUB">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-          <a href="https://x.com/akashhYaadav" target="_blank" rel="noopener" title="X (Twitter)" class="hover:opacity-70 transition-opacity" data-cursor="TWITTER">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="double-rule my-6"></div>
-
-      <!-- Direct Message Transmission Form (Now Below) -->
-      <div class="contact-form-card mb-6">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          <span class="text-[0.62rem] font-bold uppercase tracking-widest text-emerald-800 font-mono">Connect With Me &middot; Direct Dispatch</span>
-        </div>
-        <h4 class="font-['Playfair_Display'] text-xl sm:text-2xl font-black mb-1 leading-tight text-ink">
-          Let's Start a Conversation
-        </h4>
-        <p class="font-['Merriweather'] text-xs text-stone-600 mb-5 leading-relaxed">
-          Drop a note below — whether it's regarding an APM role, a product inquiry, or feedback on Volume I. This transmits directly to my primary email inbox.
-        </p>
-
-        <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+    <section class="work-chapter"><h2>Get in touch</h2>
+<div class="contact-layout"><aside><h3>Let’s talk product.</h3><p>For internship opportunities, project questions or feedback, send me a note.</p><a href="mailto:aakash.yadavv23@gmail.com">aakash.yadavv23@gmail.com</a><a href="tel:+917380650624">+91 7380650624</a><a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/akashydv23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/akashhYaadav" target="_blank" rel="noopener">X ↗</a></aside><form id="contact-form" onsubmit="handleContactSubmit(event)">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <div>
               <label for="contact-name" class="contact-form-label">Full Name <span class="text-red-700">*</span></label>
@@ -1395,19 +997,19 @@
           </div>
 
           <div class="mb-4">
-            <label for="contact-phone" class="contact-form-label">Phone Number <span class="text-red-700">*</span></label>
-            <input type="tel" id="contact-phone" name="phone" required placeholder="+91 73806 50624" class="contact-form-input" />
+            <label for="contact-phone" class="contact-form-label">Phone (optional)</label>
+            <input type="tel" id="contact-phone" name="phone" placeholder="+91 73806 50624" class="contact-form-input" />
           </div>
 
           <div class="mb-4">
             <label for="contact-message" class="contact-form-label">Message <span class="text-red-700">*</span></label>
-            <textarea id="contact-message" name="message" rows="4" required placeholder="How can we help you today? Please provide as much detail as possible." class="contact-form-input resize-y"></textarea>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="What would you like to discuss?" class="contact-form-input resize-y"></textarea>
           </div>
 
           <div class="flex items-start gap-2.5 mb-5">
-            <input type="checkbox" id="contact-consent" name="consent" checked required class="mt-1 w-4 h-4 accent-black cursor-pointer" />
+            <input type="checkbox" id="contact-consent" name="consent" required class="mt-1 w-4 h-4 accent-black cursor-pointer" />
             <label for="contact-consent" class="text-[0.72rem] text-stone-600 leading-snug cursor-pointer font-['Merriweather']">
-              I agree to send this message directly to Akash Yadav's email dispatch for communication.
+              Send my details to Akash via FormSubmit.
             </label>
           </div>
 
@@ -1416,16 +1018,9 @@
             <span>&rarr;</span>
           </button>
 
-          <div id="contact-status-msg"></div>
-        </form>
-      </div>
-
-      <div class="ad-box">
-        <p class="masthead-subtitle font-bold mb-1" style="font-size:0.75rem;">Akash Yadav's Journal &middot; Volume I</p>
-        <p class="article-body text-xs mt-1 italic text-center">Published, designed &amp; continually revised by Akash Yadav.<br/>A journal of problems solved, decisions defended, and products shipped.</p>
-        <p class="masthead-subtitle mt-2 font-bold" style="font-size:0.6rem; opacity:0.8;">Work in Progress. Always.</p>
-      </div>
-    </div>
+          <div id="contact-status-msg" role="status" aria-live="polite"></div>
+        </form></div>
+    </section>
   </div><!-- /page-connect -->
 
 </div><!-- /pages-container -->
@@ -2276,6 +1871,10 @@
   // ==============================================
   // 10. DIRECT DISPATCH MESSAGE FORM (AJAX)
   // ==============================================
+  document.getElementById('contact-form').addEventListener('input', function() {
+    document.getElementById('contact-status-msg').textContent = '';
+  });
+
   window.handleContactSubmit = function(e) {
     e.preventDefault();
     var form = document.getElementById('contact-form');
@@ -2298,7 +1897,7 @@
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>Transmitting Dispatch...</span> <span class="inline-block animate-pulse">&#9203;</span>';
+    btn.innerHTML = '<span>Sending…</span> <span class="inline-block animate-pulse">&#9203;</span>';
     status.innerHTML = '';
 
     fetch('https://formsubmit.co/ajax/aakash.yadavv23@gmail.com', {
@@ -2321,30 +1920,18 @@
       return res.json();
     })
     .then(function(data) {
-      btn.disabled = false;
-      btn.innerHTML = '<span>Message Sent &#10003;</span>';
-      status.innerHTML = '<div class="p-3.5 bg-emerald-50 border-2 border-emerald-600 text-emerald-950 font-serif text-xs mt-3 shadow-sm">' +
-        '<strong>&#10003; Dispatch Delivered:</strong> Thank you, ' + name + '! Your message has been sent to Akash\'s desk. I will reply to ' + email + ' shortly.' +
-        '</div>';
+      if (data.success !== true && data.success !== 'true') throw new Error('Submission rejected');
       form.reset();
-      if (typeof window.copyContact === 'function') {
-        var toast = document.getElementById('copy-toast');
-        if (toast) {
-          toast.textContent = 'Telegram delivered to Akash! 🗞️';
-          toast.classList.add('show');
-          setTimeout(function() { toast.classList.remove('show'); }, 2600);
-        }
-      }
-      setTimeout(function() {
-        btn.innerHTML = '<span>Send Message &rarr;</span>';
-      }, 5000);
+      status.textContent = 'Thank you. FormSubmit accepted your message for forwarding.';
+      btn.disabled = false;
+      btn.textContent = 'Send message →';
     })
     .catch(function(err) {
       btn.disabled = false;
       btn.innerHTML = '<span>Send Message &rarr;</span>';
       var mailtoLink = 'mailto:aakash.yadavv23@gmail.com?subject=' + encodeURIComponent('Portfolio Note from ' + name) + '&body=' + encodeURIComponent(message + '\n\n---\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone);
       status.innerHTML = '<div class="p-3.5 bg-amber-50 border-2 border-amber-600 text-amber-950 font-serif text-xs mt-3">' +
-        '<strong>Note:</strong> Direct dispatch took longer than expected. ' +
+        '<strong>Note:</strong> Submission could not be confirmed. ' +
         '<a href="' + mailtoLink + '" class="underline font-bold text-amber-900 ml-1">Click here to send directly via your Mail app &rarr;</a>' +
         '</div>';
     });
