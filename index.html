@@ -704,11 +704,19 @@
       font: bold .76rem/1.5 'JetBrains Mono',monospace;
       text-transform:uppercase; letter-spacing:.09em;
     }
-    .journal-feature header span:nth-child(2) {
-      font: 1.8rem 'UnifrakturMaguntia',serif; text-transform:none; letter-spacing:normal;
+    .issue-title { display:grid; text-align:center; text-transform:none; letter-spacing:normal; gap:.15rem; }
+    .issue-title .journal-name-sup { font-size:.72rem; line-height:1.4; }
+    .issue-title .journal-title { font-size:2.6rem; font-weight:400; }
+    .spread-header { gap:.75rem; }
+    .spread-header .journal-title { font-size:1.85rem; }
+    .spread-header .journal-name-sup { font-size:.56rem; white-space:nowrap; }
+    body:has(.page-section.active .journal-feature) :is(.page-dots,#print-btn) {
+      position:static; transform:none; width:fit-content; margin:1rem auto;
     }
-    .journal-feature header span:first-child, .journal-feature em, .journal-feature strong { color:var(--red); }
-    .journal-feature header span:last-child { text-align:right; }
+    body:has(.page-section.active .journal-feature) #print-btn { display:block; }
+    .page-section:has(.journal-feature) { padding-bottom:1rem; }
+    .journal-feature header > span:first-child, .journal-feature em, .journal-feature strong { color:var(--red); }
+    .journal-feature header > span:last-child { text-align:right; }
     .journal-feature h2 {
       font:900 clamp(2.2rem,5.55vw,5.6rem)/1.08 'Playfair Display',Georgia,serif;
       letter-spacing:-.045em; text-align:center; text-wrap:balance;
@@ -729,7 +737,7 @@
     .journal-feature button:hover { color:var(--red); text-decoration:underline; }
     @media(max-width:760px) {
       .journal-feature header { grid-template-columns:1fr auto; }
-      .journal-feature header span:nth-child(2) { display:none; }
+      .journal-feature .issue-title { grid-column:1/-1; grid-row:1; margin-bottom:.5rem; }
       .feature-columns { grid-template-columns:1fr; gap:1rem; padding:1rem 0; }
       .feature-columns img { max-height:12rem; }
       .feature-columns > div { padding:0; border:0; }
@@ -893,7 +901,7 @@
   <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
   <div id="page-about" class="page-section">
     <article class="journal-feature">
-      <header><span>Editor’s note</span><span>Akash Yadav’s Journal</span><span>Vol. I · 02</span></header>
+      <header><span>Editor’s note</span><span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span><span>Vol. I · 02</span></header>
       <h2>Between lectures <em>and launches</em></h2>
       <div class="feature-columns">
         <img src="assets/editors-desk.svg" alt="Laptop, phone and a cricket ball">
@@ -922,7 +930,7 @@
   <!-- ==================== PAGE 04: LEADERSHIP NOTES ==================== -->
   <div id="page-leadership" class="page-section">
     <article class="journal-feature">
-      <header><span>Campus news</span><span>Akash Yadav’s Journal</span><span>Vol. I · 04</span></header>
+      <header><span>Campus news</span><span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span><span>Vol. I · 04</span></header>
       <h2><em>13 recruiters</em> return to BIET</h2>
       <div class="feature-columns">
         <img src="assets/placement-desk.svg" alt="A ringing rotary telephone and a sealed letter">
@@ -1133,12 +1141,13 @@
   <div id="spread-panel">
     <div class="spread-drag-handle"></div>
     <div class="spread-header">
-      <span class="spread-edition-tag" id="spread-edition-tag">Akash Yadav's Journal &middot; Volume I</span>
+      <span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span>
+      <span class="spread-edition-tag" id="spread-edition-tag">Volume I</span>
       <button class="spread-close" onclick="closeSpread()" aria-label="Close" data-cursor="CLOSE">&times;</button>
     </div>
     <div id="spread-content"></div>
     <div class="spread-footer-strip">
-      <span class="spread-edition-tag">Akash Yadav's Journal &middot; <span id="spread-page-num"></span></span>
+      <span class="spread-edition-tag" id="spread-page-num"></span>
       <div id="spread-related" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
     </div>
   </div>
@@ -1588,12 +1597,12 @@
   // 10. SPREAD OVERLAY CONFIG (DEEP DIVE MODAL)
   // ==============================================
   var spreadConfig = {
-    'ocr':      { tag: "Akash Yadav's Journal · 03 · Build Desk", page: "Case Study 01 — OCR Studio", related: [['postsnap','Post Snap'],['tp','Leadership Notes'],['hosp','Hospitality']] },
-    'postsnap': { tag: "Akash Yadav's Journal · 03 · Build Desk", page: "Case Study 02 — Post Snap", related: [['ocr','OCR Studio'],['tp','Leadership Notes'],['eps','Epsilon 6.0']] },
-    'tp':       { tag: "Akash Yadav's Journal · 04 · Leadership Notes", page: "Leadership Notes — T&P Cell", related: [['ocr','OCR Studio'],['hosp','Hospitality'],['eps','Epsilon 6.0']] },
-    'hosp':     { tag: "Akash Yadav's Journal · 05 · Analysis Desk", page: "Case Study 03 — Hospitality", related: [['eps','Epsilon 6.0'],['ocr','OCR Studio'],['tp','Leadership Notes']] },
-    'eps':      { tag: "Akash Yadav's Journal · 05 · Analysis Desk", page: "Case Study 04 — Epsilon 6.0", related: [['hosp','Hospitality'],['postsnap','Post Snap'],['tp','Leadership Notes']] },
-    'lt':       { tag: "Akash Yadav's Journal · 06 · Field Notes", page: "Field Notes — L&T", related: [['tp','Leadership Notes'],['ocr','OCR Studio'],['hosp','Hospitality']] },
+    'ocr':      { tag: "03 · Build Desk", page: "Case Study 01 — OCR Studio", related: [['postsnap','Post Snap'],['tp','Leadership Notes'],['hosp','Hospitality']] },
+    'postsnap': { tag: "03 · Build Desk", page: "Case Study 02 — Post Snap", related: [['ocr','OCR Studio'],['tp','Leadership Notes'],['eps','Epsilon 6.0']] },
+    'tp':       { tag: "04 · Leadership Notes", page: "Leadership Notes — T&P Cell", related: [['ocr','OCR Studio'],['hosp','Hospitality'],['eps','Epsilon 6.0']] },
+    'hosp':     { tag: "05 · Analysis Desk", page: "Case Study 03 — Hospitality", related: [['eps','Epsilon 6.0'],['ocr','OCR Studio'],['tp','Leadership Notes']] },
+    'eps':      { tag: "05 · Analysis Desk", page: "Case Study 04 — Epsilon 6.0", related: [['hosp','Hospitality'],['postsnap','Post Snap'],['tp','Leadership Notes']] },
+    'lt':       { tag: "06 · Field Notes", page: "Field Notes — L&T", related: [['tp','Leadership Notes'],['ocr','OCR Studio'],['hosp','Hospitality']] },
   };
   var currentSpread = null;
 
@@ -1603,7 +1612,7 @@
     var cfg = spreadConfig[id] || {};
     document.getElementById('spread-content').innerHTML = tpl.innerHTML;
     document.getElementById('spread-content').scrollTop = 0;
-    document.getElementById('spread-edition-tag').innerHTML = cfg.tag || "Akash Yadav's Journal";
+    document.getElementById('spread-edition-tag').textContent = cfg.tag || "Volume I";
     document.getElementById('spread-page-num').textContent = cfg.page || '';
     var rel = document.getElementById('spread-related');
     rel.innerHTML = '';
@@ -1630,7 +1639,7 @@
       content.innerHTML = tpl.innerHTML;
       content.scrollTop = 0;
       content.style.opacity = '1';
-      document.getElementById('spread-edition-tag').innerHTML = cfg.tag || "Akash Yadav's Journal";
+      document.getElementById('spread-edition-tag').textContent = cfg.tag || "Volume I";
       document.getElementById('spread-page-num').textContent = cfg.page || '';
       var rel = document.getElementById('spread-related');
       rel.innerHTML = '';
