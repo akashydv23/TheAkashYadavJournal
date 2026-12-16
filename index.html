@@ -615,50 +615,52 @@
     }
 
     /* Portfolio cover */
-    .cover-edition, .cover-intro-inner, .cover-actions, .cover-more, .cover-project-links,
-    .cover-demo-bar, .cover-result { display: flex; align-items: center; gap: 1rem; }
-    .cover-edition, .cover-demo-bar { justify-content: space-between; }
-    .cover-edition { border-block: 3px double currentColor; padding: .55rem 0; font-size: .8rem; }
-    .cover-edition span:first-child { font: 1.45rem 'UnifrakturMaguntia', Georgia, serif; }
-    .cover-intro-inner { justify-content: space-between; padding: clamp(1.6rem, 4vw, 3.5rem) 0; }
-    .cover-intro h1 { margin: 0; font: 900 clamp(3.1rem, 7vw, 6.3rem)/1 'Playfair Display', Georgia, serif; letter-spacing: -.055em; }
-    .cover-positioning { margin: .7rem 0 0; font: italic clamp(1.15rem, 2vw, 1.6rem)/1.4 Georgia, serif; }
-    .cover-availability { max-width: 19rem; font: 1rem/1.5 system-ui, sans-serif; }
-    .cover-actions { margin-top: .8rem; }
-    .cover-primary { background: #183e38; color: white; padding: .55rem .95rem; }
-    .cover-work { border-top: 2px solid; }
-    .cover-work h2 { margin: .9rem 0; font: bold 1.5rem Georgia, serif; }
-    .cover-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .cover-project { display: flex; flex-direction: column; min-width: 0; background: #fffcf6; border: 1px solid #bcb8ac; }
-    .cover-preview { display: grid; place-items: center; padding: 1rem; height: 12rem; overflow: hidden; }
-    .cover-preview-ocr { background: #bbd0be; }
-    .cover-preview-post { background: #deb49c; }
-    .cover-preview-placement { background: #193f39; color: #fcf3df; }
-    .cover-demo { width: min(100%, 18rem); background: #fffef9; color: #26382f; border: 1px solid; box-shadow: 4px 5px 0 #0002; transform: rotate(-2deg); font: .78rem/1.4 system-ui, sans-serif; }
-    .cover-preview-post .cover-demo { transform: rotate(2deg); }
-    .cover-demo-bar { padding: .5rem .7rem; border-bottom: 1px solid; font-weight: 700; }
-    .cover-demo-bar span, .cover-post-sample strong span { font-size: .65rem; font-weight: 400; }
-    .cover-ocr-panels { display: grid; grid-template-columns: 1fr 1fr; }
-    .cover-ocr-panels div, .cover-post-sample { padding: .8rem; }
-    .cover-ocr-panels div:first-child { background: #e8e3d4; }
-    .cover-ocr-panels small { display: block; margin-bottom: .65rem; }
-    .cover-post-sample p { margin: .3rem 0; }
-    .cover-post-sample small { color: #744332; }
-    .cover-result strong { font: italic bold clamp(4rem, 7vw, 6rem)/1 Georgia, serif; }
-    .cover-result span { font: 1rem/1.3 Georgia, serif; }
-    .cover-project-body { padding: 1.1rem; display: flex; flex: 1; flex-direction: column; }
-    .cover-project h3 { font: bold clamp(1.5rem, 2vw, 2rem)/1.15 'Playfair Display', Georgia, serif; }
-    .cover-project-body p { margin: .6rem 0 1.2rem; font: .98rem/1.5 system-ui, sans-serif; }
-    .cover-project-links { margin-top: auto; justify-content: space-between; border-top: 1px solid #c8c1b6; padding-top: .8rem; flex-wrap: wrap; }
-    .cover-project-links, .cover-more { font: 600 .86rem/1.4 system-ui, sans-serif; }
-    .cover-more { padding: 1.2rem 0; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .nameplate, .cover-project-grid, .contents, .photo-plate {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem;
+    }
+    .nameplate { grid-template-columns: 1fr 2fr 1fr; align-items: center; }
+    .nameplate button, .contents b, .pull-quote cite {
+      font: bold .7rem/1.5 'JetBrains Mono',monospace; text-transform: uppercase;
+      letter-spacing: .1em; color: #83351e;
+    }
+    .nameplate img { width: 100%; height: clamp(7rem,12vw,10rem); object-fit: cover;
+      border: 1px solid; padding: 3px; margin-bottom: .35rem; filter: saturate(.72); }
+    .issue-links a { box-shadow: none; }
+    .issue-links a::after { display: none; }
+    .cover-work h2, .contents h2 { font: 800 1.7rem 'Playfair Display',serif; margin-bottom: .75rem; }
+    .cover-project-grid { gap: 0; }
+    .cover-project { display: flex; flex-direction: column; }
+    .cover-project:first-child { padding-right: 1rem; border-right: 1px solid; }
+    .cover-project + article { padding-left: 1rem; }
     .product-print { display:block; width:100%; height:auto; }
+    .cover-project-body { padding: 1rem 0; display:flex; flex-direction:column; flex:1; }
+    .cover-project h3 { font: bold 1.8rem 'Playfair Display',serif; }
+    .cover-project-body p { margin: .5rem 0 1rem; font: 1.1rem/1.5 Georgia,serif; }
+    .cover-project-links { display:flex; justify-content:space-between; margin-top:auto;
+      border-top:1px solid #bbb4a7; padding-top:.7rem; font:bold .95rem Georgia,serif; }
     #page-cover :is(a,button):hover { text-decoration: underline; text-underline-offset: .2em; }
-    @media (max-width: 800px) {
-      .cover-intro-inner { align-items: flex-start; flex-direction: column; }
-      .cover-availability { max-width: 30rem; }
-      .cover-project-grid { grid-template-columns: 1fr; }
-      .cover-preview { height: 10rem; }
+    .pull-quote { padding: 2rem 8%; }
+    .pull-quote cite { display:block; margin-top: .8rem; }
+    .photo-plate { width:100%; margin: 1.5rem 0; gap: .6rem; }
+    .photo-plate img { width:100%; aspect-ratio: 16/9; object-fit:cover; }
+    .photo-plate :is(span,figcaption) { grid-column:1/-1; font: italic 1.1rem Georgia,serif; text-align:center; }
+    .contents { border-top:4px double; padding-top:1rem; gap:0 2rem; }
+    .contents h2 { grid-column:1/-1; }
+    .contents button { text-align:left; border-top:1px solid #aaa396; padding:.9rem 0; font: bold 1.1rem Georgia,serif; }
+    .contents b { margin-right:1rem; }
+    @media(max-width: 760px) {
+      .nameplate > div { grid-column:1/-1; grid-row:1; }
+      .journal-title { font-size: clamp(4rem,18vw,6rem); }
+      .nameplate { grid-template-columns:1fr 1fr; gap:.5rem; }
+      .nameplate button { font-size:.6rem; }
+      .nameplate img { height:5rem; }
+      .journal-tagline { font-size:.9rem; }
+      .cover-project-grid, .contents { grid-template-columns:1fr; }
+      .cover-project:first-child { padding:0; border:0; }
+      .cover-project + article { padding:1rem 0 0; }
+      #page-cover .issue-links { display:grid; grid-template-columns:1fr 1fr; }
+      .issue-links a { justify-content:center; }
+      .photo-plate { grid-template-columns:1fr; }
     }
 
     .work-chapter { font: 1rem/1.55 system-ui, sans-serif; color: #202e29; }
@@ -739,25 +741,56 @@
   <!-- ==================== PAGE 01: COVER ==================== -->
   <div id="page-cover" class="page-section">
 
-    <header class="cover-intro">
-      <div class="cover-edition"><span>The Akash Yadav Journal</span><span>Vol. I · Jhansi, India</span></div>
-      <div class="cover-intro-inner">
-        <div>
-          <h1>Akash Yadav</h1>
-          <p class="cover-positioning">I build web products and lead teams.</p>
-        </div>
-        <div class="cover-availability">
-          <p>Open to Associate Product Manager and Product Management internships.</p>
-          <div class="cover-actions">
-            <a class="cover-primary" href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
-            <button type="button" onclick="showPage('page-connect')">Contact <span aria-hidden="true">→</span></button>
-          </div>
-        </div>
+    <!-- Masthead -->
+    <div class="text-center border-b border-black pb-3 mb-4">
+      <div class="py-1.5 mb-2 flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4">
+        <span class="masthead-subtitle font-bold scramble-hover" data-scramble="VOLUME I">Volume I</span>
+        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
+        <span class="masthead-subtitle">Jhansi, Uttar Pradesh &middot; India</span>
       </div>
-    </header>
+      <div class="double-rule mb-5"></div>
+
+      <div class="nameplate">
+        <button onclick="showPage('page-field')"><img src="assets/lt_pump_high.jpg" alt="Pump station">Field notes ↗</button>
+        <div>
+      <p class="journal-name-sup mb-1">Akash Yadav's</p>
+      <h1 class="journal-title">Journal</h1>
+      <div class="ornament-divider mt-2">&mdash; &#10022; &mdash;</div>
+
+        </div>
+        <button onclick="showPage('page-offclock')"><img src="assets/kohli_leap.jpg" alt="Kohli celebrating">Off the clock ↗</button>
+      </div>
+      <p class="journal-subhead mt-3">I find the problem, make the call, and ship it.</p>
+      <p class="journal-tagline mt-1.5 mb-2">Civil engineering at BIET Jhansi · Open to APM and PM internships</p>
+
+      <div class="issue-links flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 mt-5">
+        <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
+          <span>Try OCR Studio</span> <span>&rarr;</span>
+        </a>
+        <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
+          <span>Try Post Snap</span> <span>&rarr;</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="PDF">
+          <span>View R&eacute;sum&eacute;</span> <span>&nearr;</span>
+        </a>
+        <a href="https://github.com/akashydv23" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="CODE">
+          <svg class="w-3.5 h-3.5 inline mr-0.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="double-rule mt-5 mb-3"></div>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4 py-1">
+        <span class="masthead-subtitle" onclick="copyContact('aakash.yadavv23@gmail.com', 'Email copied!')" data-cursor="COPY" title="Click to copy email"><a href="mailto:aakash.yadavv23@gmail.com" class="hover:underline">aakash.yadavv23@gmail.com</a></span>
+        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
+        <span class="masthead-subtitle" onclick="copyContact('+917380650624', 'Phone number copied!')" data-cursor="COPY" title="Click to copy phone"><a href="tel:+917380650624" class="hover:underline">+91 7380650624</a></span>
+        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
+        <span class="masthead-subtitle"><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener" class="hover:underline" data-cursor="VISIT">linkedin.com/in/akash-yadavv</a></span>
+      </div>
+    </div>
 
     <section class="cover-work" aria-labelledby="selected-work">
-      <h2 id="selected-work">Selected work</h2>
+      <h2 id="selected-work">From the build desk</h2>
       <div class="cover-project-grid">
         <article class="cover-project">
           <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
@@ -783,25 +816,25 @@
           </div>
         </article>
 
-        <article class="cover-project">
-          <div class="cover-preview cover-preview-placement" aria-hidden="true">
-            <div class="cover-result"><strong>13</strong><span>Recruiters<br>re-engaged</span></div>
-          </div>
-          <div class="cover-project-body">
-            <h3>Recruiter Pipeline</h3>
-            <p>As placement secretary at BIET Jhansi, I helped bring back <strong>13 of 25+ recruiters</strong> who had paused hiring.</p>
-            <div class="cover-project-links">
-              <button type="button" onclick="openSpread('tp')" aria-label="Read the Recruiter Pipeline case study">Read case study <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="cover-more">
-        <button type="button" onclick="showPage('page-analysis')">Analytics projects <span aria-hidden="true">→</span></button>
-        <button type="button" onclick="showPage('page-field')">Engineering fieldwork <span aria-hidden="true">→</span></button>
-        <button type="button" onclick="showPage('page-about')">About me <span aria-hidden="true">→</span></button>
       </div>
     </section>
+    <blockquote class="pull-quote">&ldquo;My story won&rsquo;t end at &lsquo;he had potential,&rsquo; or &lsquo;he had a bright future,&rsquo; or &lsquo;he was destined for greatness.&rsquo; I&rsquo;ll go ahead and actually become all of that. I&rsquo;ll live out my potential and reach the highest level I possibly can.&rdquo;<cite>Akash Yadav</cite></blockquote>
+    <button class="photo-plate" onclick="showPage('page-offclock')">
+      <img src="assets/kohli_newspaper_cutout.jpg" alt="Kohli in newspaper headlines" loading="lazy">
+      <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-leap" loading="lazy">
+      <span>Off the clock · Why I watch every ball →</span>
+    </button>
+    <nav class="contents" aria-label="Table of contents">
+      <h2>Inside this issue</h2>
+      <button onclick="showPage('page-about')"><b>02</b>From civil engineering to product →</button>
+      <button onclick="showPage('page-build')"><b>03</b>OCR Studio &amp; Post Snap →</button>
+      <button onclick="showPage('page-leadership')"><b>04</b>Bringing 13 recruiters back →</button>
+      <button onclick="showPage('page-analysis')"><b>05</b>Hotel revenue &amp; Epsilon 6.0 →</button>
+      <button onclick="showPage('page-field')"><b>06</b>Inside a pumping station →</button>
+      <button onclick="showPage('page-skills')"><b>07</b>My toolkit →</button>
+      <button onclick="showPage('page-offclock')"><b>08</b>Cricket after hours →</button>
+      <button onclick="showPage('page-connect')"><b>09</b>Get in touch →</button>
+    </nav>
   </div><!-- /page-cover -->
 
   <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
@@ -842,6 +875,11 @@
     <section class="work-chapter"><h2>Inside a water infrastructure project</h2>
 <div class="project-pair"><article><img class="project-photo" src="assets/lt_dam.jpg" loading="lazy" alt="Water infrastructure at the project site"><div class="project-copy"><h3>Narmada–Kshipra link</h3><p>During my summer 2025 internship at Larsen &amp; Toubro, I studied how engineers move water through a network of pumps and pressure tanks.</p><div class="project-actions"></div></div></article>
 <article><img class="project-photo" src="assets/lt_scada.jpg" loading="lazy" alt="SCADA monitoring station"><div class="project-copy"><h3>From readings to warnings</h3><p>I traced how operators monitor pressure, power and flow, and recommended logging sensor anomalies to flag pressure surges earlier.</p><div class="project-actions"><button type="button" onclick="openSpread('lt')">Read field notes →</button></div></div></article></div>
+      <figure class="photo-plate">
+        <img src="assets/lt_pump_wide.jpg" loading="lazy" alt="Rows of pumps in the station">
+        <img src="assets/lt_pump_close.jpg" loading="lazy" alt="Pump assemblies and pipework">
+        <figcaption>Field notes · Inside the pump house at L&amp;T</figcaption>
+      </figure>
     </section>
   </div><!-- /page-field -->
 
