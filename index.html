@@ -12,15 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { 
-            parchment: '#f4f1ea', 
+          colors: {
+            parchment: '#f4f1ea',
             ink: '#1a1a1a',
             gold: '#c8a84b',
             accent: '#8B6914'
@@ -684,6 +684,16 @@
       .project-pair, .contact-layout { grid-template-columns: 1fr; }
       .result-strip { gap: .65rem; padding: 1rem; font-size: .86rem; }
     }
+    .case-image { width:100%; max-height:52vh; object-fit:contain; }
+    .case-note { max-width:65ch; margin:1rem 0; font:1.1rem/1.55 Georgia,serif; }
+    .nameplate button:first-child img { object-fit:contain; background:#1c1d39; }
+    #page-analysis .project-photo { object-fit:contain; }
+    @media(max-width:480px) {
+      .issue-links a { padding-inline:.25rem; font-size:.65rem; }
+      .result-strip b { font-size:1.65rem; }
+      .result-strip { grid-template-columns:repeat(3,minmax(0,1fr)); overflow-wrap:anywhere; }
+    }
+
     /* Newspaper features — editor’s note and campus news */
     .journal-feature { --red:#99351f; font: clamp(1.1rem,1.6vw,1.42rem)/1.52 Georgia,serif; }
     .journal-feature header, .journal-feature footer {
@@ -803,15 +813,15 @@
         </div>
         <button onclick="showPage('page-offclock')"><img src="assets/kohli_leap.jpg" alt="Kohli celebrating">Off the clock ↗</button>
       </div>
-      <p class="journal-subhead mt-3">I find the problem, make the call, and ship it.</p>
-      <p class="journal-tagline mt-1.5 mb-2">Civil engineering at BIET Jhansi · Open to APM and PM internships</p>
+      <p class="journal-subhead mt-3">I build tools for the browser.</p>
+      <p class="journal-tagline mt-1.5 mb-2">Open to product internships</p>
 
       <div class="issue-links flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 mt-5">
         <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>Try OCR Studio</span> <span>&rarr;</span>
+          <span>OCR Studio</span> <span>&rarr;</span>
         </a>
         <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>Try Post Snap</span> <span>&rarr;</span>
+          <span>Post Snap</span> <span>&rarr;</span>
         </a>
         <a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="PDF">
           <span>View R&eacute;sum&eacute;</span> <span>&nearr;</span>
@@ -833,13 +843,13 @@
     </div>
 
     <section class="cover-work" aria-labelledby="selected-work">
-      <h2 id="selected-work">From the build desk</h2>
+      <h2 id="selected-work">Build desk</h2>
       <div class="cover-project-grid">
         <article class="cover-project">
           <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
           <div class="cover-project-body">
             <h3>OCR Studio</h3>
-            <p>I built browser-based OCR for <strong>13 Indian scripts</strong> so users can digitize documents without uploading them.</p>
+            <p>OCR for 13 Indian scripts. No upload needed.</p>
             <div class="cover-project-links">
               <button type="button" onclick="openSpread('ocr')" aria-label="Read the OCR Studio case study">Read case study <span aria-hidden="true">→</span></button>
               <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" aria-label="Try OCR Studio">Try live <span aria-hidden="true">↗</span></a>
@@ -851,7 +861,7 @@
           <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
           <div class="cover-project-body">
             <h3>Post Snap</h3>
-            <p>I built a tool that turns <strong>X posts into shareable images</strong> and labels when an image is a recreation.</p>
+            <p>Turn an X post into a PNG.</p>
             <div class="cover-project-links">
               <button type="button" onclick="openSpread('postsnap')" aria-label="Read the Post Snap case study">Read case study <span aria-hidden="true">→</span></button>
               <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" aria-label="Try Post Snap">Try live <span aria-hidden="true">↗</span></a>
@@ -861,11 +871,11 @@
 
       </div>
     </section>
-    <blockquote class="pull-quote">&ldquo;My story won&rsquo;t end at &lsquo;he had potential,&rsquo; or &lsquo;he had a bright future,&rsquo; or &lsquo;he was destined for greatness.&rsquo; I&rsquo;ll go ahead and actually become all of that. I&rsquo;ll live out my potential and reach the highest level I possibly can.&rdquo;<cite>Akash Yadav</cite></blockquote>
+    <blockquote class="pull-quote">“My story won’t end at ‘he had potential.’”<cite>Akash Yadav</cite></blockquote>
     <button class="photo-plate" onclick="showPage('page-offclock')">
       <img src="assets/kohli_newspaper_cutout.jpg" alt="Kohli in newspaper headlines" loading="lazy">
       <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-leap" loading="lazy">
-      <span>Off the clock · Why I watch every ball →</span>
+      <span>Cricket after hours →</span>
     </button>
     <nav class="contents" aria-label="Table of contents">
       <h2>Inside this issue</h2>
@@ -873,7 +883,7 @@
       <button onclick="showPage('page-build')"><b>03</b>OCR Studio &amp; Post Snap →</button>
       <button onclick="showPage('page-leadership')"><b>04</b>Bringing 13 recruiters back →</button>
       <button onclick="showPage('page-analysis')"><b>05</b>Hotel revenue &amp; Epsilon 6.0 →</button>
-      <button onclick="showPage('page-field')"><b>06</b>Inside a pumping station →</button>
+      <button onclick="showPage('page-field')"><b>06</b>Linking the Narmada and Kshipra →</button>
       <button onclick="showPage('page-skills')"><b>07</b>My toolkit →</button>
       <button onclick="showPage('page-offclock')"><b>08</b>Cricket after hours →</button>
       <button onclick="showPage('page-connect')"><b>09</b>Get in touch →</button>
@@ -901,11 +911,11 @@
 
   <!-- ==================== PAGE 03: BUILD DESK (SHIPPED PRODUCTS) ==================== -->
   <div id="page-build" class="page-section">
-    <section class="work-chapter"><h2>Products I’ve shipped</h2>
+    <section class="work-chapter"><h2>Products</h2>
 <div class="project-pair"><article><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
-          <div class="project-copy"><h3>OCR Studio</h3><p>Read a scan, review the recognized text, and export a searchable PDF. Documents stay on the device.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+          <div class="project-copy"><h3>OCR Studio</h3><p>Review text and export a searchable PDF.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
 <article><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
-          <div class="project-copy"><h3>Post Snap</h3><p>Paste an X link to get a clean PNG. Each export tells the reader whether the post was captured or recreated.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
+          <div class="project-copy"><h3>Post Snap</h3><p>Every PNG shows whether it’s a capture or a recreation.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
     </section>
   </div><!-- /page-build -->
 
@@ -931,20 +941,20 @@
   <!-- ==================== PAGE 05: ANALYSIS DESK ==================== -->
   <div id="page-analysis" class="page-section">
     <section class="work-chapter"><h2>Analytics &amp; strategy</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/hosp_dash.jpg" loading="lazy" alt="Hospitality revenue dashboard"><div class="project-copy"><h3>Hotel revenue</h3><p>I analysed 10,000+ bookings across four cities. My pricing and bundling model projected ₹10.88 lakh in additional revenue.</p><div class="project-actions"><button type="button" onclick="openSpread('hosp')">Case study →</button><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div></div></article>
-<article><img class="project-photo" src="assets/epsilon_cover.jpg" loading="lazy" alt="Epsilon strategy competition"><div class="project-copy"><h3>Epsilon 6.0</h3><p>Our team chose streaming titles under two fixed budgets and finished in the national top 20 out of 250+ teams.</p><div class="project-actions"><button type="button" onclick="openSpread('eps')">Case study →</button></div></div></article></div>
+<div class="project-pair"><article><img class="project-photo" src="assets/hosp_dash.jpg" loading="lazy" alt="Hospitality revenue dashboard"><div class="project-copy"><h3>Hotel revenue</h3><p>10,000+ bookings. ₹10.88 lakh in projected revenue gains.</p><div class="project-actions"><button type="button" onclick="openSpread('hosp')">Case study →</button><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div></div></article>
+<article><img class="project-photo" src="assets/epsilon_cover.jpg" loading="lazy" alt="Epsilon strategy competition"><div class="project-copy"><h3>Epsilon 6.0</h3><p>National top 20 among 250+ teams.</p><div class="project-actions"><button type="button" onclick="openSpread('eps')">Case study →</button></div></div></article></div>
     </section>
   </div><!-- /page-analysis -->
 
   <!-- ==================== PAGE 06: FIELD NOTES (L&T) ==================== -->
   <div id="page-field" class="page-section">
-    <section class="work-chapter"><h2>Inside a water infrastructure project</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/lt_dam.jpg" loading="lazy" alt="Water infrastructure at the project site"><div class="project-copy"><h3>Narmada–Kshipra link</h3><p>During my summer 2025 internship at Larsen &amp; Toubro, I studied how engineers move water through a network of pumps and pressure tanks.</p><div class="project-actions"></div></div></article>
-<article><img class="project-photo" src="assets/lt_scada.jpg" loading="lazy" alt="SCADA monitoring station"><div class="project-copy"><h3>From readings to warnings</h3><p>I traced how operators monitor pressure, power and flow, and recommended logging sensor anomalies to flag pressure surges earlier.</p><div class="project-actions"><button type="button" onclick="openSpread('lt')">Read field notes →</button></div></div></article></div>
+    <section class="work-chapter"><h2>Linking two rivers</h2>
+<div class="project-pair"><article><img class="project-photo" src="assets/lt_dam.jpg" loading="lazy" alt="Water infrastructure at the project site"><div class="project-copy"><h3>Narmada–Kshipra link</h3><p>Larsen &amp; Toubro · Summer 2025</p><div class="project-actions"></div></div></article>
+<article><img class="project-photo" src="assets/lt_scada.jpg" loading="lazy" alt="SCADA monitoring station"><div class="project-copy"><h3>Pressure alerts</h3><p>I studied pressure changes across six tanks.</p><div class="project-actions"><button type="button" onclick="openSpread('lt')">Field notes →</button></div></div></article></div>
       <figure class="photo-plate">
         <img src="assets/lt_pump_wide.jpg" loading="lazy" alt="Rows of pumps in the station">
         <img src="assets/lt_pump_close.jpg" loading="lazy" alt="Pump assemblies and pipework">
-        <figcaption>Field notes · Inside the pump house at L&amp;T</figcaption>
+        <figcaption>Narmada–Kshipra · Summer 2025</figcaption>
       </figure>
     </section>
   </div><!-- /page-field -->
@@ -960,7 +970,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
 
-              <h3 class="article-headline text-[clamp(1.1rem,2.5vw,1.7rem)] leading-tight">Skills &amp; Methodologies</h3>
+              <h3 class="article-headline text-[clamp(1.1rem,2.5vw,1.7rem)] leading-tight">Skills</h3>
             </div>
             <!-- Category Filter Buttons -->
             <div class="flex flex-wrap gap-1">
@@ -972,40 +982,40 @@
           </div>
 
           <p class="text-[0.62rem] text-stone-500 italic mb-4 font-['Merriweather']">
-            💡 Click on any skill pill to view the exact problem, project and context where Akash deployed it.
+            Select a skill for an example.
           </p>
 
           <div class="space-y-4" id="skills-grid">
             <div class="skill-group-box" data-cat="product">
               <p class="skill-cat-head">Product Management</p>
               <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('Prioritisation Frameworks','Product','Deployed in Epsilon 6.0 and Post Snap MVP scope. Used multi-criteria matrices to balance user reach vs technical feasibility under budget caps.')" data-cursor="INSPECT">Prioritisation Frameworks</span>
-                <span class="skill-tag" onclick="inspectSkill('PRD Writing','Product','Authored comprehensive product requirements for Post Snap & OCR Studio including functional requirements, failure modes, and acceptance targets.')" data-cursor="INSPECT">PRD Writing</span>
-                <span class="skill-tag" onclick="inspectSkill('Product Strategy','Product','Framed privacy as core value proposition rather than feature for OCR Studio. Positioned Post Snap on transparency disclosure.')" data-cursor="INSPECT">Product Strategy</span>
-                <span class="skill-tag" onclick="inspectSkill('User Research','Product','Interviewed legal researchers and field clerks with patchy connectivity to establish on-device client requirements for document digitisation.')" data-cursor="INSPECT">User Research</span>
-                <span class="skill-tag" onclick="inspectSkill('Market Research','Product','Analyzed 25+ churned enterprise recruiters at BIET T&P Cell and competitive positioning for hospitality revenue optimization.')" data-cursor="INSPECT">Market Research</span>
+                <span class="skill-tag" onclick="inspectSkill('Prioritisation Frameworks','Product','I ranked Post Snap features by reach and effort.')" data-cursor="INSPECT">Prioritisation Frameworks</span>
+                <span class="skill-tag" onclick="inspectSkill('PRD Writing','Product','I wrote acceptance tests for both browser tools.')" data-cursor="INSPECT">PRD Writing</span>
+                <span class="skill-tag" onclick="inspectSkill('Product Strategy','Product','I made local processing the default in OCR Studio.')" data-cursor="INSPECT">Product Strategy</span>
+                <span class="skill-tag" onclick="inspectSkill('User Research','Product','I interviewed legal researchers and clerks about unreliable internet.')" data-cursor="INSPECT">User Research</span>
+                <span class="skill-tag" onclick="inspectSkill('Market Research','Product','I reviewed why 25+ recruiters stopped hiring.')" data-cursor="INSPECT">Market Research</span>
               </div>
             </div>
 
             <div class="skill-group-box" data-cat="data">
               <p class="skill-cat-head">Data and Analytics</p>
               <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('SQL','Data','Extracted and transformed booking records across 4 metro regions to discover channel commission leakages.')" data-cursor="INSPECT">SQL</span>
-                <span class="skill-tag" onclick="inspectSkill('Python','Data','Data cleaning, statistical correlations, and model testing across 10,000+ records and Epsilon 6.0 anime portfolio valuations.')" data-cursor="INSPECT">Python</span>
-                <span class="skill-tag" onclick="inspectSkill('Tableau','Data','Built 20+ interactive drill-down views displaying occupancy floors, lead time vs cancellation patterns, and revenue recovery scenarios.')" data-cursor="INSPECT">Tableau</span>
-                <span class="skill-tag" onclick="inspectSkill('Excel','Data','Financial sensitivity modeling, unit economics analysis, and ₹30L T&P cell annual allocation budget planning.')" data-cursor="INSPECT">Excel</span>
-                <span class="skill-tag" onclick="inspectSkill('Statistical Analysis','Data','Correlation analysis and hypothesis validation on viewer elasticity and hotel booking distributions.')" data-cursor="INSPECT">Statistical Analysis</span>
-                <span class="skill-tag" onclick="inspectSkill('EDA','Data','Exploratory data analysis uncovering hidden occupancy anomalies across weekday versus weekend stays.')" data-cursor="INSPECT">EDA</span>
+                <span class="skill-tag" onclick="inspectSkill('SQL','Data','I compared booking commissions across four cities.')" data-cursor="INSPECT">SQL</span>
+                <span class="skill-tag" onclick="inspectSkill('Python','Data','I cleaned 10,000+ booking records.')" data-cursor="INSPECT">Python</span>
+                <span class="skill-tag" onclick="inspectSkill('Tableau','Data','I charted cancellations by booking lead time.')" data-cursor="INSPECT">Tableau</span>
+                <span class="skill-tag" onclick="inspectSkill('Excel','Data','I modelled the placement budget.')" data-cursor="INSPECT">Excel</span>
+                <span class="skill-tag" onclick="inspectSkill('Statistical Analysis','Data','I tested links between booking patterns and cancellations.')" data-cursor="INSPECT">Statistical Analysis</span>
+                <span class="skill-tag" onclick="inspectSkill('EDA','Data','I compared weekday and weekend occupancy.')" data-cursor="INSPECT">EDA</span>
               </div>
             </div>
 
             <div class="skill-group-box" data-cat="build">
               <p class="skill-cat-head">Build &amp; Delivery</p>
               <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('Figma','Build','Designed UI wireframes, diff proposal drawer interfaces, and responsive tri-views (Scan, Text, Split) for OCR Studio.')" data-cursor="INSPECT">Figma</span>
-                <span class="skill-tag" onclick="inspectSkill('GitHub','Build','Maintained open-source repositories (OCR Studio & Journal) with CI/CD deployments directly to Cloudflare Pages.')" data-cursor="INSPECT">GitHub</span>
-                <span class="skill-tag" onclick="inspectSkill('Prompt Engineering','Build','Developed structured prompts and guardrails for optional Gemini-assisted OCR correction proposal mode.')" data-cursor="INSPECT">Prompt Engineering</span>
-                <span class="skill-tag" onclick="inspectSkill('AI-Assisted Development','Build','Leveraged agentic workflows (Google Antigravity, OpenAI Codex) to accelerate MVP prototyping without sacrificing architectural control.')" data-cursor="INSPECT">AI-assisted development (Codex, Antigravity)</span>
+                <span class="skill-tag" onclick="inspectSkill('Figma','Build','I designed the OCR review screen.')" data-cursor="INSPECT">Figma</span>
+                <span class="skill-tag" onclick="inspectSkill('GitHub','Build','I maintain OCR Studio and this journal on GitHub.')" data-cursor="INSPECT">GitHub</span>
+                <span class="skill-tag" onclick="inspectSkill('Prompt Engineering','Build','I wrote prompts for optional OCR corrections.')" data-cursor="INSPECT">Prompt Engineering</span>
+                <span class="skill-tag" onclick="inspectSkill('AI-Assisted Development','Build','I used Codex and Antigravity to prototype features.')" data-cursor="INSPECT">AI-assisted development</span>
               </div>
             </div>
           </div>
@@ -1049,7 +1059,7 @@
   <!-- ==================== PAGE 09: OFF THE CLOCK ==================== -->
   <div id="page-offclock" class="page-section">
     <section class="work-chapter"><h2>Cricket after hours</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/kohli_newspaper_cutout.jpg" loading="lazy" alt="Newspaper clippings of Virat Kohli"><div class="project-copy"><h3>The long game</h3><p>I’ll follow every ball of a five-day Test. The best part is watching a chase change one over at a time.</p><div class="project-actions"></div></div></article>
+<div class="project-pair"><article><img class="project-photo" src="assets/kohli_newspaper_cutout.jpg" loading="lazy" alt="Newspaper clippings of Virat Kohli"><div class="project-copy"><h3>Test cricket</h3><p>Five days can turn on one over.</p><div class="project-actions"></div></div></article>
 <article><img class="project-photo" src="assets/kohli_celebration.jpg" loading="lazy" alt="Virat Kohli celebrating"><div class="project-copy"><h3>MCG, 2022</h3><p>If Kohli is still at the crease, I’m still watching.</p><div class="project-actions"></div></div></article></div>
     </section>
   </div><!-- /page-offclock -->
@@ -1057,14 +1067,14 @@
   <!-- ==================== PAGE 09: CONNECT ==================== -->
   <div id="page-connect" class="page-section">
     <section class="work-chapter"><h2>Get in touch</h2>
-<div class="contact-layout"><aside><h3>Let’s talk product.</h3><p>For internship opportunities, project questions or feedback, send me a note.</p><a href="mailto:aakash.yadavv23@gmail.com">aakash.yadavv23@gmail.com</a><a href="tel:+917380650624">+91 7380650624</a><a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/akashydv23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/akashhYaadav" target="_blank" rel="noopener">X ↗</a></aside><form id="contact-form" onsubmit="handleContactSubmit(event)">
+<div class="contact-layout"><aside><h3>Akash Yadav</h3><a href="mailto:aakash.yadavv23@gmail.com">aakash.yadavv23@gmail.com</a><a href="tel:+917380650624">+91 7380650624</a><a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/akashydv23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/akashhYaadav" target="_blank" rel="noopener">X ↗</a></aside><form id="contact-form" onsubmit="handleContactSubmit(event)">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label for="contact-name" class="contact-form-label">Full Name <span class="text-red-700">*</span></label>
+              <label for="contact-name" class="contact-form-label">Name <span class="text-red-700">*</span></label>
               <input type="text" id="contact-name" name="name" required placeholder="John Doe" class="contact-form-input" />
             </div>
             <div>
-              <label for="contact-email" class="contact-form-label">Email Address <span class="text-red-700">*</span></label>
+              <label for="contact-email" class="contact-form-label">Email <span class="text-red-700">*</span></label>
               <input type="email" id="contact-email" name="email" required placeholder="john@example.com" class="contact-form-input" />
             </div>
           </div>
@@ -1140,197 +1150,24 @@
 
 <!-- OCR STUDIO SPREAD -->
 <template id="tpl-ocr">
-<div class="spread-inner">
-  <p class="spread-top-tag">03 &middot; Build Desk &middot; Case Study 01 &middot; Live Product</p>
-  <h2 class="spread-headline">OCR Studio: Reliable OCR for Indian Languages, Without Uploading a Single Document</h2>
-  <p class="spread-deck">A zero-install OCR platform for Indian scripts that runs entirely in your browser.</p>
-  <p class="spread-byline">Product Management &middot; Architecture &amp; System Design &middot; Live Production</p>
-
-  <div class="spread-rule"></div>
-
-  <div class="spread-meta-bar">
-    <div class="spread-meta-item"><span class="spread-meta-key">Live Link</span><span class="spread-meta-val"><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="underline">ocrstudio.pages.dev ↗</a></span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Repository</span><span class="spread-meta-val"><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener" class="underline">github.com/akashydv23/OCR ↗</a></span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Core Guarantee</span><span class="spread-meta-val">0 Documents Uploaded (Default Mode)</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Validation</span><span class="spread-meta-val">36 Automated Tests</span></div>
-  </div>
-
-  <div class="spread-stat-row">
-    <div class="stat-badge"><span class="stat-num">13</span><span class="stat-label">Indian Scripts</span></div>
-    <div class="stat-badge"><span class="stat-num">36</span><span class="stat-label">Automated Tests</span></div>
-    <div class="stat-badge"><span class="stat-num">~3.2s</span><span class="stat-label">On-Device / Page</span></div>
-    <div class="stat-badge"><span class="stat-num">0</span><span class="stat-label">Server Uploads</span></div>
-  </div>
-
-  <div class="spread-three-col">
-    <div class="spread-body">
-      <p class="drop-cap"><strong>The Problem:</strong> Most OCR tools handle Latin text well and struggle with Indian scripts, where conjunct characters, vowel signs and degraded paper make recognition hard. The tools that do work usually need you to upload documents to a server, which is a real problem for legal records, revenue documents and anything personal. I wanted to see whether both gaps could be closed in one product.</p>
-      
-      <p><strong>Who it is for:</strong> Legal researchers working with court orders and revenue records, archivists digitising old material, and field clerks who only have a phone and patchy internet.</p>
-
-      <div class="spread-pull">"For these users, trust matters as much as accuracy. A tool that is 95% accurate but uploads a land record to someone else's server will not be used for the documents that matter most. So privacy became the product, not a feature."</div>
-
-      <!-- Interactive Feature Engine Preview (In Modal) -->
-      <div class="border border-black bg-stone-50 p-3 my-4 shadow-inner" onclick="event.stopPropagation()">
-        <p class="text-[0.6rem] font-bold font-mono uppercase tracking-wider text-stone-600 mb-2">Interactive Feature Preview</p>
-        <div class="flex gap-1.5 border-b border-stone-300 pb-1.5 mb-2">
-          <button onclick="switchOcrTab('diff')" id="ocr-tab-diff-btn" class="chip-btn text-[0.6rem] font-bold font-mono px-2 py-0.5 border border-black bg-black text-white">Diff Drawer</button>
-          <button onclick="switchOcrTab('privacy')" id="ocr-tab-privacy-btn" class="chip-btn text-[0.6rem] font-bold font-mono px-2 py-0.5 border border-black bg-white text-black">Privacy Guarantee</button>
-          <button onclick="switchOcrTab('export')" id="ocr-tab-export-btn" class="chip-btn text-[0.6rem] font-bold font-mono px-2 py-0.5 border border-black bg-white text-black">Searchable PDF</button>
-        </div>
-        <div id="ocr-tab-diff" class="text-xs font-mono text-stone-800 bg-white p-2.5 border border-stone-200">
-          <span class="text-[0.55rem] font-bold text-amber-700 uppercase block mb-1">PROPOSAL ENGINE &middot; DIFF REVIEW</span>
-          Original: <span class="bg-red-100 text-red-800 px-1">न्यायालय आदेश</span> &rarr; Proposal: <span class="bg-emerald-100 text-emerald-800 font-bold px-1">&plus; न्यायालय आदेश पत्र (Accept / Revert)</span>
-        </div>
-        <div id="ocr-tab-privacy" class="hidden text-xs font-mono text-stone-800 bg-white p-2.5 border border-stone-200">
-          <span class="text-[0.55rem] font-bold text-emerald-700 uppercase block mb-1">LOCAL WASM RUNTIME GUARANTEE</span>
-          Client-side execution only. Network tab reveals 0 outbound telemetry or file transfer requests during recognition.
-        </div>
-        <div id="ocr-tab-export" class="hidden text-xs font-mono text-stone-800 bg-white p-2.5 border border-stone-200">
-          <span class="text-[0.55rem] font-bold text-blue-700 uppercase block mb-1">MULTI-FORMAT EXPORT PIPELINE</span>
-          Exact bounding box coordinates mapped directly behind document layer for native text selection in Adobe / Mac Preview.
-        </div>
-      </div>
-
-      <p><strong>The Decisions I Made:</strong></p>
-      <ul class="step-list">
-        <li><span class="step-num">&bull;</span><span><strong>Everything runs in the browser by default:</strong> No backend, no install, and documents never leave the device in default mode. I accepted slower processing than a cloud API in exchange for that guarantee.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>AI mode is optional and user-controlled:</strong> Users who want more speed can add their own Gemini key. It is off by default and never runs without their action.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>Corrections are proposals, never silent edits:</strong> The original recognised text is never changed. Every suggested fix appears as a diff the user can accept or reverse exactly.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>Works offline and on phones:</strong> A progressive web app with mobile-first views (Scan, Text, Split), because field users do not sit at desktops.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>Exports people can actually use:</strong> Searchable PDF, Word, plain text and JSON.</span></li>
-      </ul>
-
-      <p><strong>Impact:</strong></p>
-      <p>Live and usable today, with the code public and open source. Validated with a 36-test automated suite covering correction, preprocessing and export logic. About 3.2 seconds per page on-device for Hindi and English.</p>
-
-      <p><strong>What I Learned:</strong></p>
-      <p>The hardest product question was not "how accurate can it be?" but "what should it refuse to do?" Letting the tool correct text automatically would have looked smarter. Keeping every change reviewable made it trustworthy, and for this audience that mattered more.</p>
-
-      <p><strong>What I Would Build Next:</strong> Accuracy benchmarks on real regional-language documents and direct dictionary integration for low-resource scripts.</p>
-    </div>
-
-    <div class="spread-sidebar">
-      <p class="spread-kicker-section">Product Pillars</p>
-      <ul class="step-list">
-        <li><span class="step-num">01 &middot;</span><span>Client-Side Tesseract WASM runtime</span></li>
-        <li><span class="step-num">02 &middot;</span><span>Diff proposal drawer for transparent review</span></li>
-        <li><span class="step-num">03 &middot;</span><span>Mobile-responsive PWA (Scan, Text, Split)</span></li>
-        <li><span class="step-num">04 &middot;</span><span>Searchable PDF with text coordinate overlays</span></li>
-      </ul>
-
-      <p class="spread-kicker-section">Supported Indian Scripts</p>
-      <div class="flex flex-wrap gap-1 mt-1">
-        <span class="spread-tag">Devanagari (Hindi, Marathi)</span>
-        <span class="spread-tag">Bengali</span>
-        <span class="spread-tag">Gujarati</span>
-        <span class="spread-tag">Gurmukhi (Punjabi)</span>
-        <span class="spread-tag">Tamil</span>
-        <span class="spread-tag">Telugu</span>
-        <span class="spread-tag">Kannada</span>
-        <span class="spread-tag">Malayalam</span>
-        <span class="spread-tag">Odia</span>
-      </div>
-
-      <div class="mt-4 pt-3 border-t border-black">
-        <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary w-full text-center block">Launch OCR Studio ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
+  <article class="spread-inner">
+    <h2 class="spread-headline">OCR Studio</h2>
+    <p class="spread-deck">Court orders often contain private details. I made recognition run in the browser by default.</p>
+    <img class="case-image" src="assets/ocrstudio.jpg" alt="OCR Studio landing page">
+    <p class="case-note">Readers can check a scan against the text before exporting a searchable PDF.</p>
+    <div class="project-actions"><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Open Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Source code ↗</a></div>
+  </article>
 </template>
 
 <!-- POST SNAP SPREAD -->
 <template id="tpl-postsnap">
-<div class="spread-inner">
-  <p class="spread-top-tag">03 &middot; Build Desk &middot; Case Study 02 &middot; Live Product</p>
-  <h2 class="spread-headline">Post Snap: Turning an X Post into a Clean Image, Honestly</h2>
-  <p class="spread-deck">Paste a post link, get a clean PNG. If it is a recreation, it says so.</p>
-  <p class="spread-byline">PRD Specification &middot; Product Strategy &middot; Visual Fidelity Engineering</p>
-
-  <div class="spread-rule"></div>
-
-  <div class="spread-meta-bar">
-    <div class="spread-meta-item"><span class="spread-meta-key">Live Link</span><span class="spread-meta-val"><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="underline">postxsnap.pages.dev ↗</a></span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Performance</span><span class="spread-meta-val">Median under 5s</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Conversion</span><span class="spread-meta-val">90%+ Conversion Success</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Fidelity</span><span class="spread-meta-val">95%+ Visual Fidelity Pass</span></div>
-  </div>
-
-  <div class="spread-stat-row">
-    <div class="stat-badge"><span class="stat-num">90%+</span><span class="stat-label">Conversion Pass</span></div>
-    <div class="stat-badge"><span class="stat-num">&lt;5s</span><span class="stat-label">Generation Time</span></div>
-    <div class="stat-badge"><span class="stat-num">95%+</span><span class="stat-label">Fidelity Score</span></div>
-    <div class="stat-badge"><span class="stat-num">0</span><span class="stat-label">Logins Required</span></div>
-  </div>
-
-  <div class="spread-three-col">
-    <div class="spread-body">
-      <p class="drop-cap"><strong>The Problem:</strong> People save and share posts as screenshots, but manual screenshots bring interface clutter, cut off long posts, and leave out context.</p>
-
-      <div class="spread-pull">"A converter that quietly rebuilds a post is a trust problem. If someone shares the image, the viewer assumes it is an original capture. The product had to be honest about what it produced."</div>
-
-      <!-- Interactive Disclosure Switcher (In Modal) -->
-      <div class="border border-black bg-stone-50 p-3 my-4 shadow-inner" onclick="event.stopPropagation()">
-        <p class="text-[0.6rem] font-bold font-mono uppercase tracking-wider text-stone-600 mb-2">Interactive Disclosure Verification</p>
-        <div class="flex gap-1.5 border-b border-stone-300 pb-1.5 mb-2">
-          <button onclick="switchSnapMode('captured')" id="snap-tab-captured-btn" class="chip-btn text-[0.6rem] font-bold font-mono px-2 py-0.5 border border-black bg-black text-white">Mode: Captured from X</button>
-          <button onclick="switchSnapMode('recreated')" id="snap-tab-recreated-btn" class="chip-btn text-[0.6rem] font-bold font-mono px-2 py-0.5 border border-black bg-white text-black">Mode: Recreated (Labelled)</button>
-        </div>
-        <div id="snap-preview-captured" class="text-xs font-mono text-stone-800 bg-white p-2.5 border border-stone-200">
-          <div class="flex justify-between items-center mb-1">
-            <span class="text-[0.55rem] font-bold text-emerald-800">PIXEL-PERFECT OFFICIAL RENDER</span>
-            <span class="border border-stone-300 bg-stone-100 text-[0.5rem] px-1">Captured from X</span>
-          </div>
-          <p class="text-[0.68rem] text-stone-600">Pixel-accurate capture preserved directly from X's official embed DOM engine.</p>
-        </div>
-        <div id="snap-preview-recreated" class="hidden text-xs font-mono text-stone-800 bg-white p-2.5 border border-stone-200">
-          <div class="flex justify-between items-center mb-1">
-            <span class="text-[0.55rem] font-bold text-amber-800">DISCLOSURE BUILT-INTO OUTPUT</span>
-            <span class="border border-amber-600 bg-amber-50 text-amber-900 text-[0.5rem] px-1 font-bold">Recreated from available data</span>
-          </div>
-          <p class="text-[0.68rem] text-stone-600">Never misleads viewers. Missing metrics are left out rather than invented as zeros.</p>
-        </div>
-      </div>
-
-      <p><strong>The Decisions I Made:</strong></p>
-      <ul class="step-list">
-        <li><span class="step-num">&bull;</span><span><strong>Capture first, recreate second:</strong> The tool tries to capture the post as X officially renders it. Only if that fails does it rebuild the post from permitted data.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>Disclosure is built into the output:</strong> A recreation is labelled in the preview and on the downloaded image, so it cannot be mistaken for an original.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>It never invents content:</strong> Missing fields are left out or marked unavailable. A missing metric is never shown as zero.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>Tight scope on purpose:</strong> One X post link, PNG output, no mandatory sign-in. Video, polls, threads and multiple images were deliberately left out of the MVP to ship fast with high reliability.</span></li>
-        <li><span class="step-num">&bull;</span><span><strong>PRD-driven build:</strong> I wrote the PRD before building, with acceptance criteria, success metrics and a phased rollout that began with technical feasibility checks.</span></li>
-      </ul>
-
-      <p><strong>Impact:</strong></p>
-      <p>Live, and tested against the targets I set in the PRD: 90%+ conversion success, median generation under 5 seconds, and a 95%+ visual fidelity pass rate across diverse post formats.</p>
-
-      <p><strong>What I Learned:</strong></p>
-      <p>Writing the spec first made the hard calls visible early: what counts as success, what the tool must refuse to do, and how honest the output has to be. Having acceptance criteria also meant I could tell whether it actually worked.</p>
-    </div>
-
-    <div class="spread-sidebar">
-      <p class="spread-kicker-section">Tech Stack</p>
-      <div class="flex flex-wrap gap-1 mt-1">
-        <span class="spread-tag">Next.js / React</span>
-        <span class="spread-tag">Tailwind CSS</span>
-        <span class="spread-tag">HTML5 Canvas API</span>
-        <span class="spread-tag">Cloudflare Workers / Puppeteer</span>
-      </div>
-
-      <p class="spread-kicker-section">Honesty Rules</p>
-      <ul class="step-list">
-        <li><span class="step-num">01 &middot;</span><span>Clear watermark: "Captured from X" vs "Recreated"</span></li>
-        <li><span class="step-num">02 &middot;</span><span>Zero fabricated vanity metrics</span></li>
-        <li><span class="step-num">03 &middot;</span><span>Preserve verified badges only when verifiable</span></li>
-      </ul>
-
-      <div class="mt-4 pt-3 border-t border-black">
-        <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary w-full text-center block">Try Post Snap ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
+  <article class="spread-inner">
+    <h2 class="spread-headline">Post Snap</h2>
+    <p class="spread-deck">A recreated post can look like a screenshot.</p>
+    <img class="case-image" src="assets/postxsnap.jpg" alt="Post Snap converter">
+    <p class="case-note">I labelled each export so readers can tell a capture from a recreation.</p>
+    <div class="project-actions"><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Open Post Snap ↗</a></div>
+  </article>
 </template>
 
 <!-- T&P SPREAD -->
@@ -1346,114 +1183,35 @@
 
 <!-- HOSPITALITY SPREAD -->
 <template id="tpl-hosp">
-<div class="spread-inner">
-  <p class="spread-top-tag">05 &middot; Analysis Desk &middot; Case Study 03 &middot; Business Analytics</p>
-  <h2 class="spread-headline">Where Does the Revenue Go?</h2>
-  <p class="spread-deck">Optimizing Revenue Leakage &amp; Profitability in the Hospitality Sector across 10,000+ booking records.</p>
-  <p class="spread-byline">Approach: Business Analysis &middot; Secondary Research &middot; Tableau &middot; Excel</p>
-
-  <div class="spread-rule"></div>
-
-  <div class="spread-meta-bar">
-    <div class="spread-meta-item"><span class="spread-meta-key">Live Link</span><span class="spread-meta-val"><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener" class="underline">hospitality-revenue.pages.dev ↗</a></span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Dataset</span><span class="spread-meta-val">10,000+ Bookings</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Geography</span><span class="spread-meta-val">Delhi, Mumbai, Hyderabad, Bangalore</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Projected Uplift</span><span class="spread-meta-val">&#8377;10.88 L Incremental Revenue</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Projected ROI</span><span class="spread-meta-val">62.3% ROI</span></div>
-  </div>
-
-  <div class="spread-stat-row">
-    <div class="stat-badge"><span class="stat-num">10K+</span><span class="stat-label">Bookings</span></div>
-    <div class="stat-badge"><span class="stat-num">4</span><span class="stat-label">Metro Cities</span></div>
-    <div class="stat-badge"><span class="stat-num">&#8377;10.88L</span><span class="stat-label">Revenue Lift</span></div>
-    <div class="stat-badge"><span class="stat-num">62.3%</span><span class="stat-label">Projected ROI</span></div>
-  </div>
-
-  <div class="spread-three-col">
-    <div class="spread-body">
-      <p class="drop-cap">I analysed 10,000+ bookings across Delhi, Mumbai, Hyderabad and Bangalore to find where hotels were losing revenue: through pricing gaps, cancellations and underused capacity. Finding the pattern was half the work. The other half was deciding what to do about it, so I built segment-specific pricing and bundling recommendations and modelled the scenarios, projecting &#8377;10.88 L of additional revenue at 62.3% ROI.</p>
-
-      <div class="spread-pull">"Data does not dictate decisions — it reveals the levers. The outcome depends on selecting the levers with highest strategic leverage."</div>
-
-      <p>By connecting platform commission structures with lead-time booking patterns, the dashboard identified that direct corporate bundling and dynamic weekend surcharge floors yielded the highest margin retention across Tier-1 business properties.</p>
-    </div>
-    <div class="spread-sidebar">
-      <p class="spread-kicker-section">Visual Dashboards</p>
-      <img src="assets/hosp_dash.jpg" alt="Tableau Dashboard" class="spread-img" />
-      <p class="spread-img-caption">Booking patterns &amp; channel revenue leakage</p>
-      <div class="mt-4 pt-3 border-t border-black">
-        <a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary w-full text-center block">View Live Project ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
+  <article class="spread-inner">
+    <h2 class="spread-headline">What do booking fees cost?</h2>
+    <p class="spread-deck">I compared commissions and booking lead times across four cities.</p>
+    <img class="case-image" src="assets/dash_weekday.png" alt="Weekday and weekend booking patterns">
+    <p class="case-note">My pricing and bundling model projected ₹10.88 lakh in additional revenue and a 62.3% return.</p>
+    <div class="project-actions"><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div>
+  </article>
 </template>
 
 <!-- EPSILON SPREAD -->
 <template id="tpl-eps">
-<div class="spread-inner">
-  <p class="spread-top-tag">05 &middot; Analysis Desk &middot; Case Study 04 &middot; National Strategy</p>
-  <h2 class="spread-headline">Strategy Under Constraints</h2>
-  <p class="spread-deck">Epsilon 6.0 &middot; SSCBS, University of Delhi &middot; National Top 20 Finish among 250+ teams.</p>
-  <p class="spread-byline">Focus: Strategy &middot; Decision Matrix &middot; Capital Allocation</p>
+  <article class="spread-inner">
+    <h2 class="spread-headline">Which titles make the cut?</h2>
+    <p class="spread-deck">At Epsilon 6.0, we picked streaming titles under two budgets, ₹700 crore and ₹1,000 crore.</p>
+    <img class="case-image" src="assets/epsilon_cover.jpg" alt="Epsilon 6.0 team presentation">
+    <p class="case-note">We weighed viewer retention against expected returns and finished in the national top 20.</p>
 
-  <div class="spread-rule"></div>
-
-  <div class="spread-meta-bar">
-    <div class="spread-meta-item"><span class="spread-meta-key">Competition</span><span class="spread-meta-val">Epsilon 6.0 &middot; SSCBS</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Finish</span><span class="spread-meta-val">National Top 20</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Budget A</span><span class="spread-meta-val">&#8377;700 Crore</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Budget B</span><span class="spread-meta-val">&#8377;1,000 Crore</span></div>
-  </div>
-
-  <div class="spread-three-col">
-    <div class="spread-body">
-      <p class="drop-cap">We had to decide how two streaming platforms should spend fixed budgets on content. The hard part was not picking the best titles. It was choosing the best combination under a budget, weighing viewership, revenue potential, ratings, exclusivity and reach. That is a prioritisation problem, and it is the part of the work I enjoy most.</p>
-
-      <div class="spread-pull">"A good title is not necessarily the right decision. When budget is hard-capped, trade-offs must align strictly with platform positioning."</div>
-
-      <p>Using a multi-criteria decision matrix with viewership retention weighting and ROI elasticity under strict budget caps, our team formulated differentiated acquisition portfolios for niche exclusivity versus mass acquisition regimes.</p>
-    </div>
-    <div class="spread-sidebar">
-      <p class="spread-kicker-section">Event Record</p>
-      <img src="assets/epsilon_cover.jpg" alt="Epsilon 6.0" class="spread-img" />
-      <p class="spread-img-caption">Epsilon 6.0 Strategy War Games &middot; SSCBS, Delhi</p>
-    </div>
-  </div>
-</div>
+  </article>
 </template>
 
 <!-- L&T SPREAD -->
 <template id="tpl-lt">
-<div class="spread-inner">
-  <p class="spread-top-tag">06 &middot; Field Notes &middot; Larsen &amp; Toubro &middot; Summer 2025</p>
-  <h2 class="spread-headline">Inside a &#8377;65,000 Cr Water Infrastructure Project</h2>
-  <p class="spread-deck">Narmada&ndash;Kshipra Link Project &middot; Data, operations and large-scale delivery.</p>
-  <p class="spread-byline">Summer Internship &middot; Larsen &amp; Toubro &middot; June&ndash;July 2025 &middot; Indore, Madhya Pradesh</p>
+  <article class="spread-inner">
+    <h2 class="spread-headline">Tracking pressure across six tanks</h2>
+    <p class="spread-deck">At L&amp;T, I compared pressure readings during peak demand on the Narmada–Kshipra link.</p>
+    <img class="case-image" src="assets/lt_scada.jpg" alt="SCADA monitoring screen">
+    <p class="case-note">I recommended logging unusual readings to help operators spot pressure surges earlier.</p>
 
-  <div class="spread-rule"></div>
-
-  <div class="spread-meta-bar">
-    <div class="spread-meta-item"><span class="spread-meta-key">Scale</span><span class="spread-meta-val">&#8377;65,000 Crore</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Impact Area</span><span class="spread-meta-val">163 Villages &middot; ~30,000 Hectares</span></div>
-    <div class="spread-meta-item"><span class="spread-meta-key">Key Nodes</span><span class="spread-meta-val">6 Break Pressure Tanks</span></div>
-  </div>
-
-  <div class="spread-three-col">
-    <div class="spread-body">
-      <p class="drop-cap">During my summer at Larsen &amp; Toubro, I studied the execution framework of the Narmada–Kshipra Link Project and how SCADA systems monitor pumps, power use and water flow across its break pressure tanks. It was my first close look at how data, operations and large-scale delivery fit together.</p>
-
-      <div class="spread-pull">"Engineering at this scale taught me that edge cases in physical systems behave just like edge cases in software: unnoticed anomalies cascade quickly unless monitored at telemetry nodes."</div>
-
-      <p>I evaluated SCADA telemetry streams across 6 Break Pressure Tanks, mapping pressure drop patterns across high-demand pumping hours and recommending pre-emptive pressure surge logging.</p>
-    </div>
-    <div class="spread-sidebar">
-      <p class="spread-kicker-section">Telemetry Node</p>
-      <img src="assets/lt_scada.jpg" alt="SCADA telemetry" class="spread-img" />
-      <p class="spread-img-caption">Telemetry &amp; pump control interface</p>
-    </div>
-  </div>
-</div>
+  </article>
 </template>
 
 <!-- ==============================================
