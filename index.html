@@ -794,7 +794,7 @@
       <div class="double-rule mb-5"></div>
 
       <div class="nameplate">
-        <button onclick="showPage('page-field')"><img src="assets/lt_pump_high.jpg" alt="Pump station">Field notes ↗</button>
+        <button onclick="showPage('page-about')"><img src="assets/editor_cat.png" alt="But what if I can?">Editor’s note ↗</button>
         <div>
       <p class="journal-name-sup mb-1">Akash Yadav's</p>
       <h1 class="journal-title">Journal</h1>
@@ -869,7 +869,7 @@
     </button>
     <nav class="contents" aria-label="Table of contents">
       <h2>Inside this issue</h2>
-      <button onclick="showPage('page-about')"><b>02</b>From civil engineering to product →</button>
+      <button onclick="showPage('page-about')"><b>02</b>Editor’s note →</button>
       <button onclick="showPage('page-build')"><b>03</b>OCR Studio &amp; Post Snap →</button>
       <button onclick="showPage('page-leadership')"><b>04</b>Bringing 13 recruiters back →</button>
       <button onclick="showPage('page-analysis')"><b>05</b>Hotel revenue &amp; Epsilon 6.0 →</button>
@@ -882,9 +882,21 @@
 
   <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
   <div id="page-about" class="page-section">
-    <section class="work-chapter"><h2>Engineering to product</h2>
-<div class="bio-panel"><h3>Akash Yadav</h3><p>I study civil engineering at BIET Jhansi. At L&amp;T, I saw how operators use data to make decisions. Back on campus, I redesigned recruiter outreach and shipped two browser tools.</p><p>I’m looking for an APM or PM internship where I can work with users and take a product from problem to release.</p><button onclick="showPage('page-build')">Explore my products →</button></div>
-    </section>
+    <article class="journal-feature">
+      <header><span>Editor’s note</span><span>Akash Yadav’s Journal</span><span>Vol. I · 02</span></header>
+      <h2>Between lectures <em>and launches</em></h2>
+      <div class="feature-columns">
+        <img src="assets/editors-desk.svg" alt="Laptop, phone and a cricket ball">
+        <div>
+          <address>By Akash Yadav · Jhansi</address>
+          <p>I’m Akash Yadav. I study civil engineering at BIET Jhansi. Between classes, I built two browser tools and led our placement team.</p>
+          <p>When India’s chasing, I’m watching every ball.</p>
+        </div>
+      </div>
+      <footer><button onclick="showPage('page-build')">My products →</button>
+        <button onclick="showPage('page-leadership')">Campus hiring →</button>
+        <button onclick="showPage('page-offclock')">Cricket →</button></footer>
+    </article>
   </div><!-- /page-about -->
 
   <!-- ==================== PAGE 03: BUILD DESK (SHIPPED PRODUCTS) ==================== -->
