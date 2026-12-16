@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" fill="#f4f1ea" stroke="#201e19" stroke-width="4" stroke-linejoin="round">
+ <defs>
+  <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke-width="2"/></pattern>
+  <circle id="hole" cy="-43" r="9" fill="#201e19"/>
+ </defs>
+ <ellipse cx="257" cy="275" rx="227" ry="21" stroke="none" fill="url(#shade)"/>
+ <g transform="rotate(15 370 110)">
+  <rect x="273" y="47" width="194" height="129"/>
+  <path d="M273 176L370 92 467 176Z" fill="url(#shade)"/>
+  <path d="M273 47L370 127 467 47Z"/>
+  <circle cx="370" cy="119" r="15" fill="#af3923"/>
+ </g>
+ <path d="M110 97C-20 123 135 229 50 271Q13 289 17 255Q20 230 53 250Q94 289 107 248" fill="none" stroke-width="8" stroke-dasharray="3 2"/>
+ <path d="M145 104H319L383 239V269Q383 278 373 278H93Q83 278 83 269V239Z" fill="#b74329"/>
+ <path d="M84 239H382V269H84Z" fill="url(#shade)"/>
+ <path d="M100 252H364" stroke="#f4f1ea" stroke-width="2"/>
+ <g transform="translate(232 168) scale(1.32 1)">
+  <circle r="61" fill="#201e19"/><circle r="57"/>
+  <circle r="28" fill="url(#shade)"/>
+  <use href="#hole"/><use href="#hole" transform="rotate(32)"/><use href="#hole" transform="rotate(64)"/><use href="#hole" transform="rotate(96)"/><use href="#hole" transform="rotate(160)"/><use href="#hole" transform="rotate(192)"/><use href="#hole" transform="rotate(224)"/><use href="#hole" transform="rotate(256)"/><use href="#hole" transform="rotate(288)"/><use href="#hole" transform="rotate(320)"/>
+ </g>
+ <path d="M84 92Q81 31 230 30Q379 31 380 92L384 115Q346 137 304 114L300 80Q230 66 161 80L158 114Q115 137 79 115Z" fill="#201e19"/>
+ <path d="M101 77Q121 41 230 41Q339 41 360 77M87 104Q121 118 152 104M310 104Q346 118 375 104" fill="none" stroke="#f4f1ea" stroke-width="3"/>
+ <path d="M76 62L46 43M93 44L76 13M117 32L109 6" stroke="#af3923" stroke-width="7"/>
+</svg>
