@@ -652,6 +652,7 @@
     .cover-project-links { margin-top: auto; justify-content: space-between; border-top: 1px solid #c8c1b6; padding-top: .8rem; flex-wrap: wrap; }
     .cover-project-links, .cover-more { font: 600 .86rem/1.4 system-ui, sans-serif; }
     .cover-more { padding: 1.2rem 0; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .product-print { display:block; width:100%; height:auto; }
     #page-cover :is(a,button):hover { text-decoration: underline; text-underline-offset: .2em; }
     @media (max-width: 800px) {
       .cover-intro-inner { align-items: flex-start; flex-direction: column; }
@@ -665,7 +666,7 @@
     .project-pair, .contact-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem; }
     .project-pair article, .bio-panel, .contact-layout form { background: #fffdf8; border: 1px solid #c5c4b8; overflow: hidden; }
     .project-photo { display: block; width: 100%; height: clamp(12rem,23vw,20rem); object-fit: cover; }
-    .work-chapter .cover-preview { height: clamp(12rem,23vw,20rem); }
+
     .project-copy, .bio-panel, .contact-layout aside, .contact-layout form { padding: clamp(1.2rem,3vw,2.4rem); }
     .work-chapter h3 { font: bold 1.65rem/1.2 Georgia, serif; }
     .project-copy p, .bio-panel p, .contact-layout aside p { margin: .65rem 0 1rem; max-width: 58ch; }
@@ -759,15 +760,7 @@
       <h2 id="selected-work">Selected work</h2>
       <div class="cover-project-grid">
         <article class="cover-project">
-          <div class="cover-preview cover-preview-ocr" aria-hidden="true">
-            <div class="cover-demo">
-              <div class="cover-demo-bar">OCR Studio <span>Runs on device</span></div>
-              <div class="cover-ocr-panels">
-                <div><small>Original scan</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
-                <div><small>Recognized text</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
-              </div>
-            </div>
-          </div>
+          <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
           <div class="cover-project-body">
             <h3>OCR Studio</h3>
             <p>I built browser-based OCR for <strong>13 Indian scripts</strong> so users can digitize documents without uploading them.</p>
@@ -779,16 +772,7 @@
         </article>
 
         <article class="cover-project">
-          <div class="cover-preview cover-preview-post" aria-hidden="true">
-            <div class="cover-demo">
-              <div class="cover-demo-bar">Post Snap <span>PNG preview</span></div>
-              <div class="cover-post-sample">
-                <strong>Akash Yadav <span>· Sample post</span></strong>
-                <p>Turn an X post into an image you can share.</p>
-                <small>Recreated from X</small>
-              </div>
-            </div>
-          </div>
+          <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
           <div class="cover-project-body">
             <h3>Post Snap</h3>
             <p>I built a tool that turns <strong>X posts into shareable images</strong> and labels when an image is a recreation.</p>
@@ -830,25 +814,10 @@
   <!-- ==================== PAGE 03: BUILD DESK (SHIPPED PRODUCTS) ==================== -->
   <div id="page-build" class="page-section">
     <section class="work-chapter"><h2>Products I’ve shipped</h2>
-<div class="project-pair"><article><div class="cover-preview cover-preview-ocr" aria-hidden="true">
-            <div class="cover-demo">
-              <div class="cover-demo-bar">OCR Studio <span>Runs on device</span></div>
-              <div class="cover-ocr-panels">
-                <div><small>Original scan</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
-                <div><small>Recognized text</small><span lang="hi">न्यायालय आदेश पत्र</span></div>
-              </div>
-            </div>
-          </div><div class="project-copy"><h3>OCR Studio</h3><p>Read a scan, review the recognized text, and export a searchable PDF. Documents stay on the device.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
-<article><div class="cover-preview cover-preview-post" aria-hidden="true">
-            <div class="cover-demo">
-              <div class="cover-demo-bar">Post Snap <span>PNG preview</span></div>
-              <div class="cover-post-sample">
-                <strong>Akash Yadav <span>· Sample post</span></strong>
-                <p>Turn an X post into an image you can share.</p>
-                <small>Recreated from X</small>
-              </div>
-            </div>
-          </div><div class="project-copy"><h3>Post Snap</h3><p>Paste an X link to get a clean PNG. Each export tells the reader whether the post was captured or recreated.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
+<div class="project-pair"><article><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
+          <div class="project-copy"><h3>OCR Studio</h3><p>Read a scan, review the recognized text, and export a searchable PDF. Documents stay on the device.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+<article><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
+          <div class="project-copy"><h3>Post Snap</h3><p>Paste an X link to get a clean PNG. Each export tells the reader whether the post was captured or recreated.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
     </section>
   </div><!-- /page-build -->
 
