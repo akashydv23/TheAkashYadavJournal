@@ -1,1740 +1,333 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akash Yadav's Journal — Volume I</title>
-  <meta name="description" content="Akash Yadav’s portfolio featuring OCR Studio, Post Snap, and placement leadership at BIET Jhansi." />
-  <meta property="og:title" content="Akash Yadav's Journal — Volume I" />
-  <meta property="og:description" content="Shipped Products · Leadership · Data Analytics · Strategy" />
-
-  <!-- Typography & Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            parchment: '#f4f1ea',
-            ink: '#1a1a1a',
-            gold: '#c8a84b',
-            accent: '#8B6914'
-          },
-          fontFamily: {
-            masthead: ['"UnifrakturMaguntia"','serif'],
-            headline: ['"Playfair Display"','Georgia','serif'],
-            body: ['"Merriweather"','Georgia','serif'],
-            fell: ['"IM Fell English"','Georgia','serif'],
-            mono: ['"JetBrains Mono"','monospace'],
-          },
-        },
-      },
-    }
-  </script>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #f4f1ea; color: #1a1a1a;
-      font-family: 'Merriweather', Georgia, serif;
-      margin: 0; padding: 0;
-      background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0,0,0,0.011) 27px, rgba(0,0,0,0.011) 28px);
-      overflow-x: hidden;
-    }
-    body::after {
-      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9990; opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat: repeat; background-size: 200px 200px;
-    }
-
-    /* ===================================================
-       1. MOTION PRIMITIVES & WATERMELON UI CUSTOM CURSOR
-    =================================================== */
-    @media (pointer: fine) {
-      body { cursor: default; }
-      a, button, [role="button"], input, .story-card, .toc-card, .skill-tag, .chip-btn {
-        cursor: pointer;
-      }
-      #cursor-dot {
-        position: fixed; top: 0; left: 0; width: 6px; height: 6px;
-        background: #1a1a1a; border-radius: 50%; pointer-events: none; z-index: 99999;
-        transform: translate(-50%, -50%); transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
-      }
-      #cursor-ring {
-        position: fixed; top: 0; left: 0; width: 34px; height: 34px;
-        border: 1.5px solid rgba(26,26,26,0.65); border-radius: 50%;
-        pointer-events: none; z-index: 99998; transform: translate(-50%, -50%);
-        transition: width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, background 0.2s ease, transform 0.05s ease;
-      }
-      #cursor-label {
-        position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999;
-        font-family: 'Playfair Display', serif; font-size: 0.52rem; font-weight: 800;
-        letter-spacing: 0.12em; text-transform: uppercase; background: #1a1a1a; color: #f4f1ea;
-        padding: 2px 7px; border: 1px solid #c8a84b; transform: translate(14px, 14px);
-        opacity: 0; transition: opacity 0.18s ease, transform 0.18s ease; white-space: nowrap;
-      }
-      body.cursor-hover #cursor-ring {
-        width: 54px; height: 54px; border-color: #1a1a1a; background: rgba(200,168,75,0.12);
-      }
-      body.cursor-hover #cursor-dot {
-        transform: translate(-50%, -50%) scale(1.6); background: #c8a84b;
-      }
-      body.cursor-has-label #cursor-label {
-        opacity: 1; transform: translate(16px, 16px);
-      }
-    }
-    @media (pointer: coarse) {
-      #cursor-dot, #cursor-ring, #cursor-label { display: none !important; }
-    }
-
-    /* ===================================================
-       2. TEXT-EFFECT (MOTION PRIMITIVES STYLES)
-    =================================================== */
-    .text-effect-container { display: inline; }
-    .text-effect-word {
-      display: inline-block; white-space: pre;
-      opacity: 0; filter: blur(8px); transform: translateY(14px);
-      transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .text-effect-word.revealed {
-      opacity: 1; filter: blur(0px); transform: translateY(0);
-    }
-
-    /* Text Scramble Font effect */
-    .scramble-active {
-      font-family: 'JetBrains Mono', monospace !important;
-      color: #8B6914 !important;
-    }
-
-    /* ===================================================
-       3. WATERMELON UI SPOTLIGHT & 3D TILT CARDS
-    =================================================== */
-    .spotlight-card {
-      position: relative; overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.2s ease;
-      background: rgba(0,0,0,0.006);
-    }
-    .spotlight-card::before {
-      content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
-      background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(200,168,75,0.15), transparent 60%);
-      transition: opacity 0.3s ease; z-index: 1;
-    }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card:hover {
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.12), 4px 4px 0 rgba(0,0,0,0.15);
-      border-color: #1a1a1a;
-    }
-
-    /* ===== PROGRESS BAR ===== */
-    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: #1a1a1a; z-index: 10001; transition: width 0.08s linear; }
-
-    /* ===== TICKER ===== */
-    .ticker-outer { background: #1a1a1a; color: #f4f1ea; overflow: hidden; height: 32px; display: flex; align-items: center; position: relative; z-index: 50; }
-    .ticker-label { font-family: 'Playfair Display', serif; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; background: #c8a84b; color: #1a1a1a; padding: 0 14px; height: 100%; display: flex; align-items: center; flex-shrink: 0; border-right: 2px solid rgba(255,255,255,0.2); white-space: nowrap; }
-    .ticker-track-wrapper { flex: 1; overflow: hidden; height: 100%; display: flex; align-items: center; }
-    .ticker-track { display: flex; align-items: center; animation: ticker-scroll 100s linear infinite; white-space: nowrap; }
-    .ticker-track:hover { animation-play-state: paused; }
-    .ticker-item { font-family: 'Merriweather', serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; padding: 0 3rem; }
-    .ticker-item::before { content: '\25C6  '; opacity: 0.6; color: #c8a84b; }
-    @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-    /* ===== CHAPTER NAV ===== */
-    #chapter-nav {
-      position: sticky; top: 0; z-index: 999;
-      background: #f4f1ea; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a;
-      backdrop-filter: blur(8px);
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    #chapter-nav::-webkit-scrollbar { display: none; }
-    .chapter-nav-inner {
-      display: flex;
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-      min-width: 100%;
-      width: max-content;
-      margin: 0;
-      padding: 0 0.4rem;
-    }
-    .chapter-nav-btn {
-      display: flex; align-items: center; gap: 5px;
-      padding: 8px 12px; border: none; border-right: 1px solid rgba(0,0,0,0.15);
-      background: transparent; cursor: pointer; color: #1a1a1a;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      white-space: nowrap; flex-shrink: 0; position: relative;
-    }
-    .chapter-nav-btn:first-child { border-left: 1px solid rgba(0,0,0,0.15); }
-    .chapter-num-badge { font-family: 'Merriweather', serif; font-size: 0.48rem; font-weight: 700; letter-spacing: 0.06em; opacity: 0.45; }
-    .chapter-nav-name { font-family: 'Playfair Display', serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    .chapter-nav-btn:hover { background: rgba(0,0,0,0.05); }
-    .chapter-nav-btn.active-nav { background: #1a1a1a; color: #f4f1ea; }
-    .chapter-nav-btn.active-nav .chapter-num-badge { opacity: 0.85; color: #c8a84b; }
-
-    /* ===== MULTI-PAGE SYSTEM ===== */
-    .pages-container { position: relative; }
-    .page-section { display: none; opacity: 0; transform: translateY(14px); transition: opacity 0.35s ease, transform 0.35s ease; padding: 2.2rem 0 5.5rem; min-height: calc(100vh - 110px); }
-    .page-section.active { display: block; }
-    .page-section.visible { opacity: 1; transform: translateY(0); }
-
-    /* ===== TABLET / MOBILE CONTAINER PADDING ===== */
-    @media (max-width: 1199px) {
-      .pages-container {
-        padding: 0 1.25rem;
-        max-width: 100%;
-        width: 100%;
-        margin: 0 auto;
-      }
-    }
-
-    /* ===== VERTICAL SIDEBAR (DESKTOP >= 1200px) ===== */
-    @media (min-width: 1200px) {
-      #chapter-nav {
-        position: fixed; top: 0; left: 0; bottom: 0; width: 175px;
-        border-top: none; border-bottom: none; border-right: 2px solid #1a1a1a;
-        display: flex; flex-direction: column; justify-content: center;
-        background: #f4f1ea; z-index: 1000; padding: 1.2rem 0;
-        overflow-x: hidden;
-      }
-      .chapter-nav-inner {
-        flex-direction: column; width: 100%; min-width: 100%;
-        margin: 0; padding: 0;
-      }
-      .chapter-nav-btn {
-        width: 100%; border-right: none; border-left: none; border-bottom: 1px solid rgba(0,0,0,0.1);
-        padding: 9px 12px; justify-content: flex-start;
-      }
-      .chapter-nav-btn:first-child { border-top: 1px solid rgba(0,0,0,0.1); border-left: none; }
-      body { padding-left: 175px; }
-      .pages-container { max-width: 1140px; margin: 0 auto; padding: 0; }
-    }
-
-    /* ===== MASTHEAD ===== */
-    .journal-name-sup { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 2.2vw, 1.35rem); font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.85; }
-    .journal-title { font-family: 'UnifrakturMaguntia', serif; font-size: clamp(3.2rem, 9.5vw, 6.8rem); line-height: 0.95; color: #1a1a1a; text-shadow: 2px 2px 0 rgba(0,0,0,0.06); }
-    .journal-subhead { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 2.2vw, 1.4rem); font-weight: 700; font-style: italic; color: #1a1a1a; }
-    .journal-tagline { font-family: 'IM Fell English', serif; font-size: clamp(0.85rem, 1.8vw, 1.15rem); font-style: italic; opacity: 0.88; }
-    .masthead-img { width: 100%; max-height: 110px; object-fit: cover; filter: sepia(0.3) contrast(1.1); display: block; }
-
-    /* ===== CTA BUTTONS WITH WATERMELON SHIMMER ===== */
-    .cta-btn-primary {
-      position: relative; overflow: hidden;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      font-family: 'Playfair Display', serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-      background: #1a1a1a; color: #f4f1ea; padding: 10px 18px; border: 2px solid #1a1a1a;
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 3px 3px 0 rgba(0,0,0,0.22);
-    }
-    .cta-btn-primary::after {
-      content: ''; position: absolute; top: -50%; left: -60%; width: 30%; height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-      transform: rotate(25deg); transition: none; pointer-events: none;
-    }
-    .cta-btn-primary:hover::after {
-      left: 140%; transition: left 0.75s ease;
-    }
-    .cta-btn-primary:hover { background: #f4f1ea; color: #1a1a1a; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(0,0,0,0.35); }
-
-    .cta-btn-secondary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      font-family: 'Playfair Display', serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-      background: transparent; color: #1a1a1a; padding: 10px 18px; border: 2px solid #1a1a1a;
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 2px 2px 0 rgba(0,0,0,0.15);
-    }
-    .cta-btn-secondary:hover { background: #1a1a1a; color: #f4f1ea; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 rgba(0,0,0,0.25); }
-
-    /* ===== HERO MOCKUP STRIP ===== */
-    .hero-mockup-strip {
-      border: 2px solid #1a1a1a; background: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
-      margin-bottom: 2rem; overflow: hidden;
-    }
-    .mockup-window-header {
-      background: #1a1a1a; color: #f4f1ea; padding: 7px 14px;
-      display: flex; align-items: center; justify-content: space-between;
-      font-family: 'Merriweather', serif; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .mockup-dot-group { display: flex; gap: 5px; }
-    .mockup-dot { width: 8px; height: 8px; border-radius: 50%; background: #4a4a4a; display: inline-block; }
-
-    /* ===== TOC CARDS ===== */
-    .toc-card { border: 1px solid #1a1a1a; padding: 0.95rem 1rem; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; background: rgba(0,0,0,0.007); }
-    .toc-card:hover { background: rgba(0,0,0,0.035); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.09); }
-    .toc-card-num { font-family: 'Merriweather', serif; font-size: 0.51rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.38; margin-bottom: 0.3rem; }
-    .toc-card-title { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 0.88rem; line-height: 1.22; }
-    .toc-card-desc { font-family: 'Merriweather', serif; font-size: 0.57rem; line-height: 1.62; color: #3a3a3a; margin-top: 0.32rem; font-style: italic; }
-    .toc-card-action { font-family: 'Merriweather', serif; font-size: 0.51rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.5rem; opacity: 0.45; }
-
-    /* ===== PAGE DOTS ===== */
-    .page-dots { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 4998; background: rgba(244,241,234,0.92); padding: 6px 12px; border: 1px solid rgba(0,0,0,0.18); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .page-dot { width: 8px; height: 8px; border: 1.5px solid #1a1a1a; background: transparent; cursor: pointer; transition: background 0.18s ease, transform 0.18s ease; }
-    .page-dot:hover { transform: scale(1.3); }
-    .page-dot.active-dot { background: #1a1a1a; }
-
-    /* ===== RULES ===== */
-    .double-rule { border-top: 3px solid #000; border-bottom: 1px solid #000; padding-top: 3px; }
-    .triple-rule { border-top: 5px solid #000; border-bottom: 1px solid #000; padding-top: 3px; }
-
-    /* ===== TYPOGRAPHY ===== */
-    .drop-cap::first-letter { float: left; font-family: 'Playfair Display', serif; font-size: 5.2em; line-height: 0.75; margin: 0.05em 0.08em 0 0; font-weight: 900; }
-    .article-kicker { font-family: 'Merriweather', serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a; display: inline-block; padding-bottom: 2px; }
-    .article-headline { font-family: 'Playfair Display', serif; font-weight: 900; line-height: 1.1; }
-    .article-deck { font-family: 'Merriweather', serif; font-style: italic; font-weight: 300; line-height: 1.55; color: #3a3a3a; }
-    .article-byline { font-family: 'Merriweather', serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #3a3a3a; }
-    .article-body { font-family: 'Merriweather', serif; font-size: 0.82rem; line-height: 1.9; text-align: justify; }
-    .masthead-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(0.54rem, 1.2vw, 0.76rem); letter-spacing: 0.18em; text-transform: uppercase; }
-
-    /* ===== SECTION LABELS ===== */
-    .section-label { font-family: 'Playfair Display', serif; font-size: clamp(1rem, 3.5vw, 1.7rem); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; background: #1a1a1a; color: #f4f1ea; padding: 0.35rem 1rem; display: block; }
-    .section-label-outline { font-family: 'Playfair Display', serif; font-size: clamp(0.65rem, 1.7vw, 0.92rem); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; border: 2px solid #1a1a1a; padding: 0.2rem 1.2rem; display: inline-block; }
-    .chapter-label { font-family: 'Merriweather', serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.42; display: block; margin-bottom: 0.2rem; }
-
-    /* ===== PULL QUOTE ===== */
-    .pull-quote { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 2vw, 1.2rem); font-style: italic; font-weight: 700; line-height: 1.45; text-align: center; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a; padding: 0.8rem 0.6rem; margin: 1rem 0; }
-
-    /* ===== ORNAMENT ===== */
-    .ornament-divider { text-align: center; font-size: 1rem; letter-spacing: 0.4em; padding: 0.3rem 0; }
-
-    /* ===== STAT BADGE (ANIMATED SLIDING NUMBER READY) ===== */
-    .stat-badge {
-      border: 2px solid #1a1a1a; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 0.45rem 0.65rem; min-width: 72px; text-align: center; transition: all 0.2s ease; background: #fff;
-    }
-    .stat-badge:hover { background: #1a1a1a; color: #f4f1ea; transform: translateY(-2px); box-shadow: 3px 3px 0 rgba(0,0,0,0.2); }
-    .stat-badge .stat-num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.45rem; line-height: 1; }
-    .stat-badge .stat-label { font-family: 'Merriweather', serif; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; margin-top: 0.2rem; }
-
-    /* ===== CLASSIFIEDS / INFO BOXES ===== */
-    .classifieds-box { border: 2px solid #1a1a1a; padding: 0.8rem; background: rgba(0,0,0,0.018); }
-    .classifieds-header { font-family: 'Playfair Display', serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #1a1a1a; padding-bottom: 0.28rem; margin-bottom: 0.5rem; }
-    .ad-box { border: 3px double #1a1a1a; padding: 1rem; text-align: center; background: rgba(0,0,0,0.012); }
-
-    /* ===== WEATHER / DOSSIER BOX ===== */
-    .weather-box { border: 2px solid #1a1a1a; background: rgba(0,0,0,0.018); }
-    .weather-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.38rem 0.6rem; border-bottom: 1px dashed rgba(0,0,0,0.18); }
-    .weather-row:last-child { border-bottom: none; }
-    .weather-key { font-family: 'Merriweather', serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
-    .weather-val { font-family: 'IM Fell English', serif; font-style: italic; font-size: 0.75rem; text-align: right; }
-
-    /* ===== SKILL TAGS (INTERACTIVE TOOLKIT PILLS) ===== */
-    .skill-tag {
-      display: inline-flex; align-items: center; gap: 4px;
-      border: 1.5px solid #1a1a1a; font-size: 0.59rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 4px 9px; font-family: 'Merriweather', serif; background: #fff;
-      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); user-select: none;
-    }
-    .skill-tag:hover {
-      background: #1a1a1a; color: #f4f1ea; transform: translateY(-2px);
-      box-shadow: 2px 2px 0 rgba(0,0,0,0.25);
-    }
-    .skill-cat-head { font-family: 'Playfair Display', serif; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1.5px solid #1a1a1a; padding-bottom: 3px; margin-bottom: 0.55rem; margin-top: 1.2rem; }
-    .skill-cat-head:first-child { margin-top: 0; }
-
-    /* Toolkit Filter Buttons */
-    .filter-btn {
-      font-family: 'Playfair Display', serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 12px; border: 1.5px solid #1a1a1a; background: transparent; transition: all 0.16s ease;
-    }
-    .filter-btn.active-filter, .filter-btn:hover { background: #1a1a1a; color: #f4f1ea; }
-
-    /* Toolkit Floating Inspector Toast */
-    #skill-inspector {
-      position: fixed; bottom: 4.5rem; right: 1.5rem; max-width: 320px;
-      background: #1a1a1a; color: #f4f1ea; border: 2px solid #c8a84b; padding: 12px 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 10002;
-      opacity: 0; transform: translateY(16px); pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    #skill-inspector.active {
-      opacity: 1; transform: translateY(0); pointer-events: all;
-    }
-
-    /* ===== STORY CARD ===== */
-    .story-card { cursor: pointer; transition: background 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease; position: relative; }
-    .story-card:hover { background: rgba(0,0,0,0.02); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1), 0 6px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
-    .story-card::after { content: 'Read Full Entry \2197'; position: absolute; bottom: 0.75rem; right: 1rem; font-family: 'Playfair Display', serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; transition: opacity 0.2s ease; background: #1a1a1a; color: #f4f1ea; padding: 3px 10px; }
-    .story-card:hover::after { opacity: 1; }
-
-    /* ===== READ BUTTON ===== */
-    .read-btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'Playfair Display', serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; border: 2px solid #1a1a1a; padding: 6px 16px; cursor: pointer; background: transparent; color: #1a1a1a; margin-top: 1rem; transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; user-select: none; }
-    .read-btn:hover { background: #1a1a1a; color: #f4f1ea; transform: translate(-2px,-2px); box-shadow: 3px 3px 0 rgba(0,0,0,0.28); }
-
-    /* ===== INTERACTIVE QUOTE ===== */
-    .iq-wrap { border: 2px solid #1a1a1a; background: #1a1a1a; color: #f4f1ea; padding: 2.2rem 2rem; position: relative; overflow: hidden; margin: 1.5rem 0; box-shadow: 6px 6px 0 rgba(0,0,0,0.18); }
-    .iq-wrap::before { content: '\201C'; position: absolute; top: -0.6rem; left: 0.8rem; font-family: 'Playfair Display', serif; font-size: 9rem; line-height: 1; color: rgba(255,255,255,0.05); pointer-events: none; font-weight: 900; }
-    .cover-iq { border-left: 6px solid #c8a84b; }
-    .iq-text { font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2.3vw, 1.45rem); font-style: italic; font-weight: 600; line-height: 1.45; position: relative; z-index: 1; letter-spacing: 0.01em; }
-    .iq-attr { font-family: 'Merriweather', serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #c8a84b; margin-top: 1rem; position: relative; z-index: 1; }
-
-    /* ===== BROADCAST COPY TOAST ===== */
-    #copy-toast {
-      position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 20px);
-      background: #1a1a1a; color: #f4f1ea; border: 1.5px solid #c8a84b;
-      padding: 8px 18px; font-family: 'Merriweather', serif; font-size: 0.68rem;
-      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 10005; pointer-events: none;
-      opacity: 0; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    #copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    /* ===== SPREAD OVERLAY ===== */
-    #spread-overlay { position: fixed; inset: 0; z-index: 20000; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; }
-    #spread-overlay.active { pointer-events: all; }
-    #spread-backdrop { position: absolute; inset: 0; background: rgba(10,10,10,0.68); backdrop-filter: blur(4px) brightness(0.6); -webkit-backdrop-filter: blur(4px) brightness(0.6); opacity: 0; transition: opacity 0.38s ease; cursor: pointer; }
-    #spread-overlay.active #spread-backdrop { opacity: 1; }
-    #spread-panel { position: relative; z-index: 1; width: min(96vw,1240px); height: 90vh; background: #f4f1ea; border: 2px solid #1a1a1a; border-bottom: none; border-top: 5px solid #1a1a1a; box-shadow: 0 -12px 60px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; transform: translateY(100%) scale(0.97); opacity: 0; transition: transform 0.46s cubic-bezier(0.32,1.25,0.54,1), opacity 0.3s ease; flex-shrink: 0; }
-    #spread-overlay.active #spread-panel { transform: translateY(0) scale(1); opacity: 1; }
-    .spread-drag-handle { width: 44px; height: 5px; background: rgba(0,0,0,0.18); border-radius: 3px; margin: 10px auto 0; flex-shrink: 0; }
-    .spread-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1.5rem; border-bottom: 2px solid #1a1a1a; flex-shrink: 0; background: #f4f1ea; }
-    .spread-edition-tag { font-family: 'Playfair Display', serif; font-size: 0.57rem; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: #3a3a3a; }
-    .spread-close { width: 34px; height: 34px; border: 2px solid #1a1a1a; background: transparent; cursor: pointer; font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1; color: #1a1a1a; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease, color 0.15s ease; flex-shrink: 0; }
-    .spread-close:hover { background: #1a1a1a; color: #f4f1ea; }
-    #spread-content { flex: 1; overflow-y: auto; padding: 0; }
-    #spread-content::-webkit-scrollbar { width: 5px; }
-    #spread-content::-webkit-scrollbar-track { background: #e8e4d9; }
-    #spread-content::-webkit-scrollbar-thumb { background: #1a1a1a; }
-    .spread-inner { padding: 2rem 2.5rem 3rem; max-width: 1100px; margin: 0 auto; }
-    .spread-top-tag { font-family: 'Merriweather', serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8B6914; margin-bottom: 0.4rem; }
-    .spread-headline { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(1.6rem, 3.8vw, 2.7rem); line-height: 1.1; margin-bottom: 0.5rem; }
-    .spread-deck { font-family: 'Merriweather', serif; font-style: italic; font-weight: 300; font-size: clamp(0.85rem, 1.8vw, 1.1rem); line-height: 1.6; color: #3a3a3a; margin-bottom: 0.8rem; }
-    .spread-byline { font-family: 'Merriweather', serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5a5a5a; margin-bottom: 1.2rem; }
-    .spread-rule { border-top: 3px double #1a1a1a; margin-bottom: 1.5rem; }
-    .spread-meta-bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 0.75rem 1rem; background: rgba(0,0,0,0.03); border: 1px solid #1a1a1a; margin-bottom: 1.5rem; }
-    .spread-meta-item { display: flex; flex-direction: column; }
-    .spread-meta-key { font-family: 'Merriweather', serif; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
-    .spread-meta-val { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.82rem; }
-    .spread-stat-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
-    .spread-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem; }
-    .spread-three-col { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 1.5rem; }
-    .spread-body { font-family: 'Merriweather', serif; font-size: 0.83rem; line-height: 1.95; text-align: justify; }
-    .spread-body p { margin-bottom: 1rem; }
-    .spread-sidebar { border-left: 2px solid #1a1a1a; padding-left: 1.5rem; }
-    .spread-pull { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; font-weight: 700; line-height: 1.45; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a; padding: 0.8rem 0.5rem; margin: 1.2rem 0; text-align: center; }
-    .spread-kicker-section { font-family: 'Merriweather', serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a; padding-bottom: 2px; margin-bottom: 0.6rem; margin-top: 1.2rem; }
-    .spread-kicker-section:first-child { margin-top: 0; }
-    .spread-tag { display: inline-block; border: 1px solid #1a1a1a; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; margin: 2px; font-family: 'Merriweather', serif; }
-    .spread-img { width: 100%; border: 1px solid #1a1a1a; display: block; margin: 1rem 0; }
-    .spread-img-caption { font-family: 'Merriweather', serif; font-size: 0.58rem; font-style: italic; color: #5a5a5a; text-align: center; margin-top: 0.3rem; }
-    .spread-footer-strip { padding: 0.75rem 1.5rem; border-top: 2px solid #1a1a1a; background: #f4f1ea; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; flex-wrap: wrap; gap: 0.5rem; }
-    .spread-related-btn { font-family: 'Playfair Display', serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid #1a1a1a; padding: 4px 10px; background: transparent; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
-    .spread-related-btn:hover { background: #1a1a1a; color: #f4f1ea; }
-
-    /* Metadata Bar */
-    .metadata-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 0.4rem 0.6rem; margin: 0.75rem 0 1rem; background: rgba(0,0,0,0.02); }
-    .meta-item { display: flex; flex-direction: column; }
-    .meta-key { font-family: 'Merriweather', serif; font-size: 0.48rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.45; }
-    .meta-val { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.78rem; line-height: 1.2; }
-
-    /* Step List */
-    .step-list { list-style: none; padding: 0; margin: 0.6rem 0; }
-    .step-list li { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.6; padding: 0.35rem 0; border-bottom: 1px dashed rgba(0,0,0,0.14); display: flex; gap: 0.5rem; align-items: baseline; }
-    .step-list li:last-child { border-bottom: none; }
-    .step-num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 0.78rem; flex-shrink: 0; }
-
-    /* Print Button */
-    #print-btn { position: fixed; bottom: 1.4rem; right: 1.4rem; z-index: 4999; font-family: 'Playfair Display', serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 2px solid #1a1a1a; background: #1a1a1a; color: #f4f1ea; padding: 7px 15px; cursor: pointer; transition: all 0.18s ease; box-shadow: 3px 3px 0 rgba(0,0,0,0.25); }
-    #print-btn:hover { background: #f4f1ea; color: #1a1a1a; transform: translate(-2px,-2px); box-shadow: 5px 5px 0 rgba(0,0,0,0.2); }
-
-    /* Contact Links */
-    .contact-link-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.45rem 0.6rem; border-bottom: 1px dashed rgba(0,0,0,0.18); font-size: 0.78rem; cursor: pointer; transition: background 0.14s ease; }
-    .contact-link-row:hover { background: rgba(200,168,75,0.08); }
-    .contact-link-row:last-child { border-bottom: none; }
-    .contact-key { font-family: 'Merriweather', serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-    .contact-val a, .contact-val span { color: #1a1a1a; text-decoration: underline; font-weight: 600; }
-
-    /* Contact Form Styles (Broadsheet & Modern Inputs) */
-    .contact-form-card {
-      border: 2px solid #1a1a1a;
-      background: #faf8f4;
-      padding: 1.5rem 1.4rem;
-      margin-top: 1.5rem;
-      box-shadow: 4px 4px 0 rgba(0,0,0,0.12);
-      transition: all 0.2s ease;
-    }
-    .contact-form-label {
-      display: block;
-      font-family: 'Merriweather', serif;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-      color: #1a1a1a;
-    }
-    .contact-form-input {
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #1a1a1a;
-      padding: 0.7rem 0.85rem;
-      font-family: 'Merriweather', serif;
-      font-size: 16px; /* Essential to prevent iOS Safari auto-zoom */
-      color: #1a1a1a;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-      outline: none;
-      border-radius: 0;
-      -webkit-appearance: none;
-    }
-    .contact-form-input:focus {
-      border-color: #1a1a1a;
-      box-shadow: 0 0 0 3px rgba(200,168,75,0.35);
-      background: #ffffff;
-    }
-    .contact-form-input::placeholder {
-      color: #8c887b;
-      font-style: italic;
-      font-size: 0.8rem;
-    }
-    .contact-submit-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.6rem;
-      background: #1a1a1a;
-      color: #f4f1ea;
-      border: 2px solid #1a1a1a;
-      font-family: 'Playfair Display', serif;
-      font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
-    }
-    .contact-submit-btn:hover:not(:disabled) {
-      background: #c8a84b;
-      color: #1a1a1a;
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 rgba(0,0,0,0.25);
-    }
-    .contact-submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding-left: 0 !important;
-        font-size: 15px;
-      }
-      .pages-container {
-        padding: 0 0.85rem;
-      }
-      .page-section {
-        padding: 1.25rem 0 4.5rem;
-      }
-      .journal-title {
-        font-size: clamp(2.4rem, 11vw, 4.2rem);
-      }
-      .journal-subhead {
-        font-size: clamp(0.85rem, 3.8vw, 1.15rem);
-      }
-      .journal-tagline {
-        font-size: 0.65rem;
-      }
-      .metadata-bar {
-        flex-direction: column;
-        gap: 0.45rem;
-        padding: 0.6rem 0.8rem;
-      }
-      .spread-two-col, .spread-three-col {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
-      .spread-sidebar {
-        border-left: none;
-        border-top: 2px solid #1a1a1a;
-        padding-left: 0;
-        padding-top: 1.2rem;
-      }
-      .spread-inner {
-        padding: 1.2rem 0.85rem 3rem;
-      }
-      .chapter-nav-btn {
-        font-size: 0.54rem;
-        padding: 7px 10px;
-      }
-      #spread-panel {
-        width: 100vw;
-        height: 92vh;
-        height: 92dvh;
-        border-left: none;
-        border-right: none;
-        border-radius: 18px 18px 0 0;
-      }
-      .spread-header {
-        padding: 0.6rem 1rem;
-      }
-      .spread-close {
-        width: 38px;
-        height: 38px;
-        min-width: 38px;
-        min-height: 38px;
-      }
-      #print-btn {
-        display: none !important;
-      }
-      .page-dots {
-        bottom: 0.45rem;
-        padding: 3px 7px;
-        gap: 5px;
-      }
-      .page-dot {
-        width: 6px;
-        height: 6px;
-      }
-      #skill-inspector {
-        left: 0.75rem;
-        right: 0.75rem;
-        bottom: 3.2rem;
-        max-width: none;
-      }
-      .cta-btn-primary, .cta-btn-secondary {
-        width: 100%;
-        text-align: center;
-        justify-content: center;
-        min-height: 44px;
-      }
-      .contact-submit-btn {
-        width: 100%;
-        min-height: 46px;
-      }
-      .contact-form-card {
-        padding: 1.2rem 1rem;
-      }
-      .stat-badge {
-        flex: 1 1 calc(50% - 0.5rem);
-        min-width: 125px;
-      }
-    }
-
-    /* Portfolio cover */
-    .nameplate, .cover-project-grid, .contents, .photo-plate {
-      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem;
-    }
-    .nameplate { grid-template-columns: 1fr 2fr 1fr; align-items: center; }
-    .nameplate button, .contents b, .pull-quote cite {
-      font: bold .7rem/1.5 'JetBrains Mono',monospace; text-transform: uppercase;
-      letter-spacing: .1em; color: #83351e;
-    }
-    .nameplate img { width: 100%; height: clamp(7rem,12vw,10rem); object-fit: cover;
-      border: 1px solid; padding: 3px; margin-bottom: .35rem; filter: saturate(.72); }
-    .issue-links a { box-shadow: none; }
-    .issue-links a::after { display: none; }
-    .cover-work h2, .contents h2 { font: 800 1.7rem 'Playfair Display',serif; margin-bottom: .75rem; }
-    .cover-project-grid { gap: 0; }
-    .cover-project { display: flex; flex-direction: column; }
-    .cover-project:first-child { padding-right: 1rem; border-right: 1px solid; }
-    .cover-project + article { padding-left: 1rem; }
-    .product-print { display:block; width:100%; height:auto; }
-    .cover-project-body { padding: 1rem 0; display:flex; flex-direction:column; flex:1; }
-    .cover-project h3 { font: bold 1.8rem 'Playfair Display',serif; }
-    .cover-project-body p { margin: .5rem 0 1rem; font: 1.1rem/1.5 Georgia,serif; }
-    .cover-project-links { display:flex; justify-content:space-between; margin-top:auto;
-      border-top:1px solid #bbb4a7; padding-top:.7rem; font:bold .95rem Georgia,serif; }
-    #page-cover :is(a,button):hover { text-decoration: underline; text-underline-offset: .2em; }
-    .pull-quote { padding: 2rem 8%; }
-    .pull-quote cite { display:block; margin-top: .8rem; }
-    .photo-plate { width:100%; margin: 1.5rem 0; gap: .6rem; }
-    .photo-plate img { width:100%; aspect-ratio: 16/9; object-fit:cover; }
-    .photo-plate :is(span,figcaption) { grid-column:1/-1; font: italic 1.1rem Georgia,serif; text-align:center; }
-    .contents { border-top:4px double; padding-top:1rem; gap:0 2rem; }
-    .contents h2 { grid-column:1/-1; }
-    .contents button { text-align:left; border-top:1px solid #aaa396; padding:.9rem 0; font: bold 1.1rem Georgia,serif; }
-    .contents b { margin-right:1rem; }
-    @media(max-width: 760px) {
-      .nameplate > div { grid-column:1/-1; grid-row:1; }
-      .journal-title { font-size: clamp(4rem,18vw,6rem); }
-      .nameplate { grid-template-columns:1fr 1fr; gap:.5rem; }
-      .nameplate button { font-size:.6rem; }
-      .nameplate img { height:5rem; }
-      .journal-tagline { font-size:.9rem; }
-      .cover-project-grid, .contents { grid-template-columns:1fr; }
-      .cover-project:first-child { padding:0; border:0; }
-      .cover-project + article { padding:1rem 0 0; }
-      #page-cover .issue-links { display:grid; grid-template-columns:1fr 1fr; }
-      .issue-links a { justify-content:center; }
-      .photo-plate { grid-template-columns:1fr; }
-    }
-
-    .work-chapter { font: 1rem/1.55 system-ui, sans-serif; color: #202e29; }
-    .work-chapter > h2 { font: bold clamp(2.3rem,5vw,4.8rem)/1.06 'Playfair Display', Georgia, serif; letter-spacing: -.05em; margin: 0 0 1.5rem; max-width: 19ch; }
-    .project-pair, .contact-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem; }
-    .project-pair article, .bio-panel, .contact-layout form { background: #fffdf8; border: 1px solid #c5c4b8; overflow: hidden; }
-    .project-photo { display: block; width: 100%; height: clamp(12rem,23vw,20rem); object-fit: cover; }
-
-    .project-copy, .bio-panel, .contact-layout aside, .contact-layout form { padding: clamp(1.2rem,3vw,2.4rem); }
-    .work-chapter h3 { font: bold 1.65rem/1.2 Georgia, serif; }
-    .project-copy p, .bio-panel p, .contact-layout aside p { margin: .65rem 0 1rem; max-width: 58ch; }
-    .project-actions, .contact-layout aside { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .project-actions :is(a,button), .project-copy > button, .bio-panel button, .contact-layout aside a { text-decoration: underline; text-underline-offset: .24em; font-weight: 600; }
-    .result-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; padding: 2rem; background: #193f39; color: #fff9e8; }
-    .result-strip b { display: block; font: bold clamp(3rem,6vw,6rem)/1.2 Georgia, serif; }
-    .bio-panel { max-width: 48rem; border-left: .45rem solid #285647; }
-    .contact-layout { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
-    .contact-layout aside { flex-direction: column; align-items: flex-start; background: #193f39; color: #fff9e8; overflow-wrap: anywhere; }
-    #contact-status-msg:not(:empty) { margin-top: 1rem; }
-    @media(max-width: 760px) {
-      .project-pair, .contact-layout { grid-template-columns: 1fr; }
-      .result-strip { gap: .65rem; padding: 1rem; font-size: .86rem; }
-    }
-    .case-image { width:100%; max-height:52vh; object-fit:contain; }
-    .case-note { max-width:65ch; margin:1rem 0; font:1.1rem/1.55 Georgia,serif; }
-    .nameplate button:first-child img { object-fit:contain; background:#1c1d39; }
-    #page-analysis .project-photo { object-fit:contain; }
-    @media(max-width:480px) {
-      .issue-links a { padding-inline:.25rem; font-size:.65rem; }
-      .result-strip b { font-size:1.65rem; }
-      .result-strip { grid-template-columns:repeat(3,minmax(0,1fr)); overflow-wrap:anywhere; }
-    }
-
-    /* Newspaper features — editor’s note and campus news */
-    .journal-feature { --red:#99351f; font: clamp(1.1rem,1.6vw,1.42rem)/1.52 Georgia,serif; }
-    .journal-feature header, .journal-feature footer {
-      display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
-      border-block:4px double; padding:.6rem 0;
-    }
-    .journal-feature header, .journal-feature address {
-      font: bold .76rem/1.5 'JetBrains Mono',monospace;
-      text-transform:uppercase; letter-spacing:.09em;
-    }
-    .issue-title { display:grid; text-align:center; text-transform:none; letter-spacing:normal; gap:.15rem; }
-    .issue-title .journal-name-sup { font-size:.72rem; line-height:1.4; }
-    .issue-title .journal-title { font-size:2.6rem; font-weight:400; }
-    .spread-header { gap:.75rem; }
-    .spread-header .journal-title { font-size:1.85rem; }
-    .spread-header .journal-name-sup { font-size:.56rem; white-space:nowrap; }
-    body:has(.page-section.active .journal-feature) :is(.page-dots,#print-btn) {
-      position:static; transform:none; width:fit-content; margin:1rem auto;
-    }
-    body:has(.page-section.active .journal-feature) #print-btn { display:block; }
-    .page-section:has(.journal-feature) { padding-bottom:1rem; }
-    .journal-feature header > span:first-child, .journal-feature em, .journal-feature strong { color:var(--red); }
-    .journal-feature header > span:last-child { text-align:right; }
-    .journal-feature h2 {
-      font:900 clamp(2.2rem,5.55vw,5.6rem)/1.08 'Playfair Display',Georgia,serif;
-      letter-spacing:-.045em; text-align:center; text-wrap:balance;
-      padding:clamp(1rem,2.3vw,2rem) 0; border-bottom:1px solid;
-    }
-    .feature-columns { display:grid; grid-template-columns:1.08fr 1fr; align-items:center; padding:2rem 0; }
-    .feature-columns img { width:92%; max-height:22rem; margin:auto; }
-    .feature-columns > div { border-left:1px solid; padding:0 6%; }
-    .feature-columns address { margin-bottom:1rem; }
-    .feature-columns p + p { margin-top:.9rem; font-style:italic; }
-    .feature-columns p:first-of-type::first-letter {
-      float:left; font:900 3.15em/.85 'Playfair Display',Georgia,serif; margin:.04em .09em 0 0; color:var(--red);
-    }
-    .journal-feature footer { grid-template-columns:repeat(3,1fr); text-align:center; font:bold 1.15rem Georgia,serif; }
-    .journal-feature footer > * { padding:.5rem; }
-    .journal-feature footer > * + * { border-left:1px solid; }
-    .journal-feature strong { font:900 2rem 'Playfair Display',serif; vertical-align:middle; margin-right:.25em; }
-    .journal-feature button:hover { color:var(--red); text-decoration:underline; }
-    @media(max-width:760px) {
-      .journal-feature header { grid-template-columns:1fr auto; }
-      .journal-feature .issue-title { grid-column:1/-1; grid-row:1; margin-bottom:.5rem; }
-      #page-about footer { grid-template-columns:1fr 1.5fr 1fr; }
-      .feature-columns { grid-template-columns:1fr; gap:1rem; padding:1rem 0; }
-      .feature-columns img { max-height:12rem; }
-      .feature-columns > div { padding:0; border:0; }
-      .journal-feature footer { font-size:.9rem; }
-      .journal-feature strong { display:block; margin:0; }
-      .journal-feature footer > * { padding:.25rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Akash Yadav Journal — Product, Founder’s Office &amp; Strategy</title>
+  <meta name="description" content="Akash Yadav’s portfolio. Try OCR Studio and Post Snap, explore business case studies and see how I led campus recruitment at BIET Jhansi.">
+  <meta property="og:title" content="The Akash Yadav Journal">
+  <meta property="og:description" content="Product, Founder’s Office &amp; Strategy · Selected work by Akash Yadav">
+  <link rel="icon" href="assets/journal.svg">
+  <link rel="preload" href="assets/fonts/journal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="journal.js"></script>
 </head>
-<body class="min-h-screen">
-
-<!-- Custom Interactive Reactive Cursor (Motion Primitives / Watermelon UI) -->
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-<div id="cursor-label">EXPLORE</div>
-
-<!-- Progress Bar -->
-<div id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-
-<!-- Copy to Clipboard Toast Notification -->
-<div id="copy-toast" role="status" aria-live="polite">Copied to clipboard 🗞️</div>
-
-<!-- Toolkit Floating Inspector Micro-Modal -->
-<div id="skill-inspector">
-  <div class="flex items-center justify-between pb-1 border-b border-stone-600 mb-2">
-    <span class="text-[0.55rem] font-bold uppercase tracking-widest text-amber-400 font-mono" id="inspector-cat">PRODUCT SKILL</span>
-    <button onclick="closeInspector()" class="text-stone-400 hover:text-white text-xs font-mono">&times;</button>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M2 21h20M4 17v-5h3v5M11 17V8h3v9M18 17V3h3v14"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#products">Skip to projects</a>
+<header>
+  <div class="utility">
+    <span class="location"><svg><use href="#globe"/></svg> Jhansi, India</span>
+    <span class="roles">Open to Product, Founder’s Office &amp; Strategy roles</span>
+    <div class="socials">
+      <a href="https://linkedin.com/in/akash-yadavv" aria-label="LinkedIn"><svg viewBox="0 0 24 24" class="brand"><path d="M2 2h20v20H2zM5 10v9h3v-9zm1.5-5a1.6 1.6 0 1 0 .01 3.2A1.6 1.6 0 0 0 6.5 5M10 10v9h3v-5q0-2 1.7-2t1.6 2v5H19v-6c0-4-4-4.5-6-2v-1Z"/></svg></a>
+      <a href="https://github.com/akashydv23" aria-label="GitHub"><svg viewBox="0 0 24 24" class="brand"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+      <a href="mailto:akashnmyadav@gmail.com" aria-label="Email Akash"><svg><use href="#mail"/></svg></a>
+    </div>
   </div>
-  <h4 class="font-['Playfair_Display'] font-black text-sm text-white mb-1" id="inspector-title">PRD Writing</h4>
-  <p class="font-['Merriweather'] text-[0.68rem] text-stone-300 leading-relaxed" id="inspector-desc">
-    Defined MVP scope, user acceptance criteria, and failure guardrails for Post Snap and OCR Studio.
-  </p>
-  <div class="mt-2 pt-1 border-t border-stone-700/60 flex justify-between items-center text-[0.5rem] text-stone-400 font-mono">
-    <span>EVIDENCE: SHIPPED IN VOLUME I</span>
-    <span class="text-amber-300">CLICK TO DISMISS</span>
+  <h1>The Akash Yadav <span class="wordmark">Journal</span></h1>
+</header>
+<nav aria-label="Journal sections">
+  <button id="menu" aria-expanded="false" aria-controls="sections"><span aria-hidden="true">☰</span> Sections</button>
+  <div id="sections">
+    <a href="#products" aria-current="location">Products</a>
+    <a href="#skills">Skills</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
   </div>
-</div>
-
-<!-- ==============================================
-     CHAPTER NAVIGATION (01 - 09)
-============================================== -->
-<nav id="chapter-nav" aria-label="Chapter navigation">
-  <div class="chapter-nav-inner">
-    <button class="chapter-nav-btn active-nav" data-page="page-cover" data-cursor="PAGE" onclick="showPage('page-cover')"><span class="chapter-num-badge">01</span><span class="chapter-nav-name">Cover</span></button>
-    <button class="chapter-nav-btn" data-page="page-about" data-cursor="PAGE" onclick="showPage('page-about')"><span class="chapter-num-badge">02</span><span class="chapter-nav-name">About</span></button>
-    <button class="chapter-nav-btn" data-page="page-build" data-cursor="SHIPPED" onclick="showPage('page-build')"><span class="chapter-num-badge">03</span><span class="chapter-nav-name">Products</span></button>
-    <button class="chapter-nav-btn" data-page="page-leadership" data-cursor="PAGE" onclick="showPage('page-leadership')"><span class="chapter-num-badge">04</span><span class="chapter-nav-name">Leadership</span></button>
-    <button class="chapter-nav-btn" data-page="page-analysis" data-cursor="PAGE" onclick="showPage('page-analysis')"><span class="chapter-num-badge">05</span><span class="chapter-nav-name">Analysis</span></button>
-    <button class="chapter-nav-btn" data-page="page-field" data-cursor="PAGE" onclick="showPage('page-field')"><span class="chapter-num-badge">06</span><span class="chapter-nav-name">Field Notes</span></button>
-    <button class="chapter-nav-btn" data-page="page-skills" data-cursor="SKILLS" onclick="showPage('page-skills')"><span class="chapter-num-badge">07</span><span class="chapter-nav-name">Toolkit</span></button>
-    <button class="chapter-nav-btn" data-page="page-offclock" data-cursor="PAGE" onclick="showPage('page-offclock')"><span class="chapter-num-badge">08</span><span class="chapter-nav-name">Off Clock</span></button>
-    <button class="chapter-nav-btn" data-page="page-connect" data-cursor="TALK" onclick="showPage('page-connect')"><span class="chapter-num-badge">09</span><span class="chapter-nav-name">Contact</span></button>
-  </div>
+  <a class="resume" href="assets/Akash_Yadav_CV.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#external"/></svg></a>
+  <a class="solid" href="#contact">Contact <svg><use href="#mail"/></svg></a>
 </nav>
-
-<!-- ==============================================
-     PAGES CONTAINER
-============================================== -->
-<div class="max-w-7xl mx-auto px-3 sm:px-6">
-<div class="pages-container">
-
-  <!-- ==================== PAGE 01: COVER ==================== -->
-  <div id="page-cover" class="page-section">
-
-    <!-- Masthead -->
-    <div class="text-center border-b border-black pb-3 mb-4">
-      <div class="py-1.5 mb-2 flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4">
-        <span class="masthead-subtitle font-bold scramble-hover" data-scramble="VOLUME I">Volume I</span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle">Jhansi, Uttar Pradesh &middot; India</span>
-      </div>
-      <div class="double-rule mb-5"></div>
-
-      <div class="nameplate">
-        <button onclick="showPage('page-about')"><img src="assets/editor_cat.png" alt="But what if I can?">Editor’s note ↗</button>
-        <div>
-      <p class="journal-name-sup mb-1">Akash Yadav's</p>
-      <h1 class="journal-title">Journal</h1>
-      <div class="ornament-divider mt-2">&mdash; &#10022; &mdash;</div>
-
-        </div>
-        <button onclick="showPage('page-offclock')"><img src="assets/kohli_leap.jpg" alt="Kohli celebrating">Off the clock ↗</button>
-      </div>
-      <p class="journal-subhead mt-3">I build products and lead teams.</p>
-      <p class="journal-tagline mt-1.5 mb-2">Open to APM and Product Management roles</p>
-
-      <div class="issue-links flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 mt-5">
-        <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>OCR Studio</span> <span>&rarr;</span>
-        </a>
-        <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" class="cta-btn-primary" data-cursor="TRY APP">
-          <span>Post Snap</span> <span>&rarr;</span>
-        </a>
-        <a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="PDF">
-          <span>View R&eacute;sum&eacute;</span> <span>&nearr;</span>
-        </a>
-        <a href="https://github.com/akashydv23" target="_blank" rel="noopener" class="cta-btn-secondary" data-cursor="CODE">
-          <svg class="w-3.5 h-3.5 inline mr-0.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-
-      <div class="double-rule mt-5 mb-3"></div>
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-4 py-1">
-        <span class="masthead-subtitle" onclick="copyContact('aakash.yadavv23@gmail.com', 'Email copied!')" data-cursor="COPY" title="Click to copy email"><a href="mailto:aakash.yadavv23@gmail.com" class="hover:underline">aakash.yadavv23@gmail.com</a></span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle" onclick="copyContact('+917380650624', 'Phone number copied!')" data-cursor="COPY" title="Click to copy phone"><a href="tel:+917380650624" class="hover:underline">+91 7380650624</a></span>
-        <span class="masthead-subtitle hidden sm:inline opacity-30">&bull;</span>
-        <span class="masthead-subtitle"><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener" class="hover:underline" data-cursor="VISIT">linkedin.com/in/akash-yadavv</a></span>
-      </div>
-    </div>
-
-    <section class="cover-work" aria-labelledby="selected-work">
-      <h2 id="selected-work">Build desk</h2>
-      <div class="cover-project-grid">
-        <article class="cover-project">
-          <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
-          <div class="cover-project-body">
-            <h3>OCR Studio</h3>
-            <p>OCR for 13 Indian scripts. No upload needed.</p>
-            <div class="cover-project-links">
-              <button type="button" onclick="openSpread('ocr')" aria-label="Read the OCR Studio case study">Read case study <span aria-hidden="true">→</span></button>
-              <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener" aria-label="Try OCR Studio">Try live <span aria-hidden="true">↗</span></a>
-            </div>
+<main>
+  <div class="front">
+    <section id="products">
+      <h2>Selected products</h2>
+      <div class="products">
+        <article>
+          <button class="art" data-open="ocr" aria-label="Explore OCR Studio"><img src="assets/typewriter.webp" alt="A typewriter with नमस्ते on a sheet of paper" fetchpriority="high"></button>
+          <h3>OCR Studio</h3>
+          <p>Make scans in 9 Indian scripts searchable without uploading a file.</p>
+          <div class="actions">
+            <a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try live <svg><use href="#external"/></svg></a>
+            <button data-open="ocr" aria-label="OCR Studio case study">Case study <svg><use href="#arrow"/></svg></button>
           </div>
         </article>
-
-        <article class="cover-project">
-          <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
-          <div class="cover-project-body">
-            <h3>Post Snap</h3>
-            <p>Turn an X post into a PNG.</p>
-            <div class="cover-project-links">
-              <button type="button" onclick="openSpread('postsnap')" aria-label="Read the Post Snap case study">Read case study <span aria-hidden="true">→</span></button>
-              <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener" aria-label="Try Post Snap">Try live <span aria-hidden="true">↗</span></a>
-            </div>
+        <article>
+          <button class="art" data-open="snap" aria-label="Explore Post Snap"><img src="assets/camera.webp" alt="An instant camera printing a picture of a bird" fetchpriority="high"></button>
+          <h3>Post Snap</h3>
+          <p>Save an X post as a PNG, labelled as a capture or a recreation.</p>
+          <div class="actions">
+            <a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try live <svg><use href="#external"/></svg></a>
+            <button data-open="snap" aria-label="Post Snap case study">Case study <svg><use href="#arrow"/></svg></button>
           </div>
         </article>
-
       </div>
     </section>
-    <blockquote class="pull-quote">“My story won’t end at ‘he had potential.’”<cite>Akash Yadav</cite></blockquote>
-    <button class="photo-plate" onclick="showPage('page-offclock')">
-      <img src="assets/kohli_newspaper_cutout.jpg" alt="Kohli in newspaper headlines" loading="lazy">
-      <img src="assets/kohli_leap.jpg" alt="Virat Kohli mid-leap" loading="lazy">
-      <span>Cricket after hours →</span>
-    </button>
-    <nav class="contents" aria-label="Table of contents">
-      <h2>Inside this issue</h2>
-      <button onclick="showPage('page-about')"><b>02</b>Editor’s note →</button>
-      <button onclick="showPage('page-build')"><b>03</b>OCR Studio &amp; Post Snap →</button>
-      <button onclick="showPage('page-leadership')"><b>04</b>Bringing 13 recruiters back →</button>
-      <button onclick="showPage('page-analysis')"><b>05</b>Hotel revenue &amp; Epsilon 6.0 →</button>
-      <button onclick="showPage('page-field')"><b>06</b>Linking the Narmada and Kshipra →</button>
-      <button onclick="showPage('page-skills')"><b>07</b>My toolkit →</button>
-      <button onclick="showPage('page-offclock')"><b>08</b>Cricket after hours →</button>
-      <button onclick="showPage('page-connect')"><b>09</b>Get in touch →</button>
-    </nav>
-  </div><!-- /page-cover -->
-
-  <!-- ==================== PAGE 02: ABOUT / LETTER ==================== -->
-  <div id="page-about" class="page-section">
-    <article class="journal-feature">
-      <header><span>Editor’s note</span><span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span><span>Vol. I · 02</span></header>
-      <h2>Between lectures <em>and launches</em></h2>
-      <div class="feature-columns">
-        <img src="assets/editors-desk.svg" alt="Laptop, phone and a cricket ball">
-        <div>
-          <address>By Akash Yadav · Jhansi</address>
-          <p>I’m Akash Yadav. I study civil engineering at BIET Jhansi. Between classes, I built two browser tools and led our placement team.</p>
-          <p>When India’s chasing, I’m watching every ball.</p>
-        </div>
-      </div>
-      <footer><button onclick="showPage('page-build')">My Products →</button>
-        <button onclick="showPage('page-leadership')">Leadership Experience →</button>
-        <button onclick="showPage('page-skills')">My Toolkit →</button></footer>
-    </article>
-  </div><!-- /page-about -->
-
-  <!-- ==================== PAGE 03: BUILD DESK (SHIPPED PRODUCTS) ==================== -->
-  <div id="page-build" class="page-section">
-    <section class="work-chapter"><h2>Products</h2>
-<div class="project-pair"><article><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/ocrstudio.jpg" width="1280" height="810" alt="Visit OCR Studio ↗"></a>
-          <div class="project-copy"><h3>OCR Studio</h3><p>Review text and export a searchable PDF.</p><div class="project-actions"><button type="button" onclick="openSpread('ocr')">Case study →</button><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Try OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Code ↗</a></div></div></article>
-<article><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener"><img class="product-print" src="assets/postxsnap.jpg" width="1280" height="810" alt="Visit Post Snap ↗"></a>
-          <div class="project-copy"><h3>Post Snap</h3><p>Every PNG shows whether it’s a capture or a recreation.</p><div class="project-actions"><button type="button" onclick="openSpread('postsnap')">Case study →</button><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Try Post Snap ↗</a></div></div></article></div>
-    </section>
-  </div><!-- /page-build -->
-
-  <!-- ==================== PAGE 04: LEADERSHIP NOTES ==================== -->
-  <div id="page-leadership" class="page-section">
-    <article class="journal-feature">
-      <header><span>Campus news</span><span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span><span>Vol. I · 04</span></header>
-      <h2><em>13 recruiters</em> return to BIET</h2>
-      <div class="feature-columns">
-        <img src="assets/placement-desk.svg" alt="A ringing rotary telephone and a sealed letter">
-        <div>
-          <address>By Akash Yadav · Jhansi</address>
-          <p>Recruiters told us we took too long to reply. As placement secretary, I gave each company one point of contact and set a 24-hour follow-up target.</p>
-          <p>We also brought four colleges together for BIET’s first joint hiring drive.</p>
-        </div>
-      </div>
-      <footer><div><strong>15+</strong> new recruiters</div>
-        <div><strong>60+</strong> team members</div>
-        <button onclick="openSpread('tp')">Full story →</button></footer>
-    </article>
-  </div><!-- /page-leadership -->
-
-  <!-- ==================== PAGE 05: ANALYSIS DESK ==================== -->
-  <div id="page-analysis" class="page-section">
-    <section class="work-chapter"><h2>Analytics &amp; strategy</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/hosp_dash.jpg" loading="lazy" alt="Hospitality revenue dashboard"><div class="project-copy"><h3>Hotel revenue</h3><p>10,000+ bookings. ₹10.88 lakh in projected revenue gains.</p><div class="project-actions"><button type="button" onclick="openSpread('hosp')">Case study →</button><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div></div></article>
-<article><img class="project-photo" src="assets/epsilon_cover.jpg" loading="lazy" alt="Epsilon strategy competition"><div class="project-copy"><h3>Epsilon 6.0</h3><p>National top 20 among 250+ teams.</p><div class="project-actions"><button type="button" onclick="openSpread('eps')">Case study →</button></div></div></article></div>
-    </section>
-  </div><!-- /page-analysis -->
-
-  <!-- ==================== PAGE 06: FIELD NOTES (L&T) ==================== -->
-  <div id="page-field" class="page-section">
-    <section class="work-chapter"><h2>Linking two rivers</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/lt_dam.jpg" loading="lazy" alt="Water infrastructure at the project site"><div class="project-copy"><h3>Narmada–Kshipra link</h3><p>Larsen &amp; Toubro · Summer 2025</p><div class="project-actions"></div></div></article>
-<article><img class="project-photo" src="assets/lt_scada.jpg" loading="lazy" alt="SCADA monitoring station"><div class="project-copy"><h3>Pressure alerts</h3><p>I studied pressure changes across six tanks.</p><div class="project-actions"><button type="button" onclick="openSpread('lt')">Field notes →</button></div></div></article></div>
-      <figure class="photo-plate">
-        <img src="assets/lt_pump_wide.jpg" loading="lazy" alt="Rows of pumps in the station">
-        <img src="assets/lt_pump_close.jpg" loading="lazy" alt="Pump assemblies and pipework">
-        <figcaption>Narmada–Kshipra · Summer 2025</figcaption>
-      </figure>
-    </section>
-  </div><!-- /page-field -->
-
-  <!-- ==================== PAGE 07: TOOLKIT & EDUCATION ==================== -->
-  <div id="page-skills" class="page-section">
-    <section class="work-chapter"><h2>My toolkit</h2>
-<div class="border border-t-0 border-black">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-0">
-
-        <!-- Skills Columns with Watermelon Interactive Category Filters & Interactive Chips -->
-        <div class="lg:col-span-2 p-5 border-b lg:border-b-0 lg:border-r border-black fade-up">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-
-              <h3 class="article-headline text-[clamp(1.1rem,2.5vw,1.7rem)] leading-tight">Skills</h3>
-            </div>
-            <!-- Category Filter Buttons -->
-            <div class="flex flex-wrap gap-1">
-              <button onclick="filterSkills('all')" class="filter-btn active-filter" id="filter-all-btn">All</button>
-              <button onclick="filterSkills('product')" class="filter-btn" id="filter-product-btn">Product</button>
-              <button onclick="filterSkills('data')" class="filter-btn" id="filter-data-btn">Data</button>
-              <button onclick="filterSkills('build')" class="filter-btn" id="filter-build-btn">Build</button>
-            </div>
-          </div>
-
-          <p class="text-[0.62rem] text-stone-500 italic mb-4 font-['Merriweather']">
-            Select a skill for an example.
-          </p>
-
-          <div class="space-y-4" id="skills-grid">
-            <div class="skill-group-box" data-cat="product">
-              <p class="skill-cat-head">Product Management</p>
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('Prioritisation Frameworks','Product','I ranked Post Snap features by reach and effort.')" data-cursor="INSPECT">Prioritisation Frameworks</span>
-                <span class="skill-tag" onclick="inspectSkill('PRD Writing','Product','I wrote acceptance tests for both browser tools.')" data-cursor="INSPECT">PRD Writing</span>
-                <span class="skill-tag" onclick="inspectSkill('Product Strategy','Product','I made local processing the default in OCR Studio.')" data-cursor="INSPECT">Product Strategy</span>
-                <span class="skill-tag" onclick="inspectSkill('User Research','Product','I interviewed legal researchers and clerks about unreliable internet.')" data-cursor="INSPECT">User Research</span>
-                <span class="skill-tag" onclick="inspectSkill('Market Research','Product','I reviewed why 25+ recruiters stopped hiring.')" data-cursor="INSPECT">Market Research</span>
-              </div>
-            </div>
-
-            <div class="skill-group-box" data-cat="data">
-              <p class="skill-cat-head">Data and Analytics</p>
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('SQL','Data','I compared booking commissions across four cities.')" data-cursor="INSPECT">SQL</span>
-                <span class="skill-tag" onclick="inspectSkill('Python','Data','I cleaned 10,000+ booking records.')" data-cursor="INSPECT">Python</span>
-                <span class="skill-tag" onclick="inspectSkill('Tableau','Data','I charted cancellations by booking lead time.')" data-cursor="INSPECT">Tableau</span>
-                <span class="skill-tag" onclick="inspectSkill('Excel','Data','I modelled the placement budget.')" data-cursor="INSPECT">Excel</span>
-                <span class="skill-tag" onclick="inspectSkill('Statistical Analysis','Data','I tested links between booking patterns and cancellations.')" data-cursor="INSPECT">Statistical Analysis</span>
-                <span class="skill-tag" onclick="inspectSkill('EDA','Data','I compared weekday and weekend occupancy.')" data-cursor="INSPECT">EDA</span>
-              </div>
-            </div>
-
-            <div class="skill-group-box" data-cat="build">
-              <p class="skill-cat-head">Build &amp; Delivery</p>
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="skill-tag" onclick="inspectSkill('Figma','Build','I designed the OCR review screen.')" data-cursor="INSPECT">Figma</span>
-                <span class="skill-tag" onclick="inspectSkill('GitHub','Build','I maintain OCR Studio and this journal on GitHub.')" data-cursor="INSPECT">GitHub</span>
-                <span class="skill-tag" onclick="inspectSkill('Prompt Engineering','Build','I wrote prompts for optional OCR corrections.')" data-cursor="INSPECT">Prompt Engineering</span>
-                <span class="skill-tag" onclick="inspectSkill('AI-Assisted Development','Build','I used Codex and Antigravity to prototype features.')" data-cursor="INSPECT">AI-assisted development</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Academic Record & Certs -->
-        <div class="p-5 fade-up">
-
-          <h3 class="article-headline text-[clamp(1rem,2.2vw,1.4rem)] mb-4 leading-tight">Education &amp; Credentials</h3>
-
-          <div class="space-y-3 mb-5">
-            <div class="classifieds-box spotlight-card" data-cursor="EDUCATION">
-              <p class="classifieds-header text-sm">B.Tech &middot; Civil Engineering</p>
-              <p class="article-body text-xs font-bold text-stone-900">Bundelkhand Institute of Engineering &amp; Technology (BIET), Jhansi</p>
-              <p class="article-body text-xs mt-1">Expected 2027 &middot; <strong class="text-amber-800">CGPA 8.7</strong></p>
-
-            </div>
-          </div>
-
-          <p class="article-kicker mb-3">Certifications</p>
-          <div class="space-y-3">
-            <div class="border-l-4 border-black pl-3 py-1 bg-white/40">
-              <p class="article-body text-xs font-bold">Winter Consulting &middot; 2025</p>
-              <p class="article-body text-xs opacity-70">Consulting &amp; Analytics Club &middot; IIT Guwahati</p>
-
-            </div>
-            <div class="border-l-4 border-black pl-3 py-1 bg-white/40">
-              <p class="article-body text-xs font-bold">Ignite India &middot; 2026</p>
-              <p class="article-body text-xs opacity-70">Wadhwani Foundation</p>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    </section>
-  </div><!-- /page-skills -->
-
-  <!-- ==================== PAGE 09: OFF THE CLOCK ==================== -->
-  <div id="page-offclock" class="page-section">
-    <section class="work-chapter"><h2>Cricket after hours</h2>
-<div class="project-pair"><article><img class="project-photo" src="assets/kohli_newspaper_cutout.jpg" loading="lazy" alt="Newspaper clippings of Virat Kohli"><div class="project-copy"><h3>Test cricket</h3><p>Five days can turn on one over.</p><div class="project-actions"></div></div></article>
-<article><img class="project-photo" src="assets/kohli_celebration.jpg" loading="lazy" alt="Virat Kohli celebrating"><div class="project-copy"><h3>MCG, 2022</h3><p>If Kohli is still at the crease, I’m still watching.</p><div class="project-actions"></div></div></article></div>
-    </section>
-  </div><!-- /page-offclock -->
-
-  <!-- ==================== PAGE 09: CONNECT ==================== -->
-  <div id="page-connect" class="page-section">
-    <section class="work-chapter"><h2>Get in touch</h2>
-<div class="contact-layout"><aside><h3>Akash Yadav</h3><a href="mailto:aakash.yadavv23@gmail.com">aakash.yadavv23@gmail.com</a><a href="tel:+917380650624">+91 7380650624</a><a href="https://drive.google.com/file/d/1cOty2uFoAYOoE7kN-v8eQ4IIUnPEaQad/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a><a href="https://linkedin.com/in/akash-yadavv" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/akashydv23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/akashhYaadav" target="_blank" rel="noopener">X ↗</a></aside><form id="contact-form" onsubmit="handleContactSubmit(event)">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label for="contact-name" class="contact-form-label">Name <span class="text-red-700">*</span></label>
-              <input type="text" id="contact-name" name="name" required placeholder="John Doe" class="contact-form-input" />
-            </div>
-            <div>
-              <label for="contact-email" class="contact-form-label">Email <span class="text-red-700">*</span></label>
-              <input type="email" id="contact-email" name="email" required placeholder="john@example.com" class="contact-form-input" />
-            </div>
-          </div>
-
-          <div class="mb-4">
-            <label for="contact-phone" class="contact-form-label">Phone (optional)</label>
-            <input type="tel" id="contact-phone" name="phone" placeholder="+91 73806 50624" class="contact-form-input" />
-          </div>
-
-          <div class="mb-4">
-            <label for="contact-message" class="contact-form-label">Message <span class="text-red-700">*</span></label>
-            <textarea id="contact-message" name="message" rows="4" required placeholder="What would you like to discuss?" class="contact-form-input resize-y"></textarea>
-          </div>
-
-          <div class="flex items-start gap-2.5 mb-5">
-            <input type="checkbox" id="contact-consent" name="consent" required class="mt-1 w-4 h-4 accent-black cursor-pointer" />
-            <label for="contact-consent" class="text-[0.72rem] text-stone-600 leading-snug cursor-pointer font-['Merriweather']">
-              Send my details to Akash via FormSubmit.
-            </label>
-          </div>
-
-          <button type="submit" id="contact-submit-btn" class="contact-submit-btn" data-cursor="SEND">
-            <span>Send Message</span>
-            <span>&rarr;</span>
-          </button>
-
-          <div id="contact-status-msg" role="status" aria-live="polite"></div>
-        </form></div>
-    </section>
-  </div><!-- /page-connect -->
-
-</div><!-- /pages-container -->
-</div><!-- /max-w-7xl -->
-
-<!-- Page Dots Indicator -->
-<div class="page-dots" role="navigation" aria-label="Page indicator">
-  <div class="page-dot active-dot" onclick="showPage('page-cover')" title="01 Cover" aria-label="01 Cover"></div>
-  <div class="page-dot" onclick="showPage('page-about')" title="02 Letter" aria-label="02 Letter"></div>
-  <div class="page-dot" onclick="showPage('page-build')" title="03 Build Desk" aria-label="03 Build Desk"></div>
-  <div class="page-dot" onclick="showPage('page-leadership')" title="04 Leadership" aria-label="04 Leadership"></div>
-  <div class="page-dot" onclick="showPage('page-analysis')" title="05 Analysis" aria-label="05 Analysis"></div>
-  <div class="page-dot" onclick="showPage('page-field')" title="06 Field Notes" aria-label="06 Field Notes"></div>
-  <div class="page-dot" onclick="showPage('page-skills')" title="07 Toolkit" aria-label="07 Toolkit"></div>
-  <div class="page-dot" onclick="showPage('page-offclock')" title="08 Off Clock" aria-label="08 Off Clock"></div>
-  <div class="page-dot" onclick="showPage('page-connect')" title="09 Connect" aria-label="09 Connect"></div>
-</div>
-
-<!-- Print Edition Button -->
-<button id="print-btn" onclick="window.print()" aria-label="Print or save as PDF" data-cursor="PRINT">&#128438;&nbsp; Print Edition</button>
-
-<!-- ==============================================
-     SPREAD OVERLAY (DEEP-DIVE MODAL)
-============================================== -->
-<div id="spread-overlay" role="dialog" aria-modal="true">
-  <div id="spread-backdrop"></div>
-  <div id="spread-panel">
-    <div class="spread-drag-handle"></div>
-    <div class="spread-header">
-      <span class="issue-title"><span class="journal-name-sup">Akash Yadav's</span> <span class="journal-title">Journal</span></span>
-      <span class="spread-edition-tag" id="spread-edition-tag">Volume I</span>
-      <button class="spread-close" onclick="closeSpread()" aria-label="Close" data-cursor="CLOSE">&times;</button>
-    </div>
-    <div id="spread-content"></div>
-    <div class="spread-footer-strip">
-      <span class="spread-edition-tag" id="spread-page-num"></span>
-      <div id="spread-related" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
-    </div>
+    <aside>
+      <section id="skills">
+        <h2>Core skills</h2>
+        <details>
+          <summary><svg><use href="#layers"/></svg><span>Product<small>User research, PRDs, prioritisation</small></span></summary>
+          <p>I spoke with legal researchers and clerks about unreliable internet and designed OCR Studio to work offline.</p>
+          <button data-open="ocr">See OCR Studio →</button>
+        </details>
+        <details>
+          <summary><svg><use href="#compass"/></svg><span>Strategy &amp; operations<small>Market research, budgeting, outreach</small></span></summary>
+          <p>I planned a ₹30 lakh annual budget and coordinated outreach to 1,000+ companies at BIET.</p>
+          <button data-open="campus">See placement operations →</button>
+        </details>
+        <details>
+          <summary><svg><use href="#chart"/></svg><span>Data &amp; analytics<small>SQL, Python, Tableau, Excel</small></span></summary>
+          <p>I analysed pricing, cancellations and booking channels across four cities using 20+ Tableau views.</p>
+          <button data-open="hotel">See the analysis →</button>
+        </details>
+        <details>
+          <summary><svg><use href="#code"/></svg><span>Build &amp; delivery<small>Figma, GitHub, AI-assisted coding</small></span></summary>
+          <p>I wrote the product requirements and shipped Post Snap with a fallback for unavailable embeds.</p>
+          <button data-open="snap">See Post Snap →</button>
+        </details>
+      </section>
+      <a class="byline" href="#about">
+        <span class="portrait"><img src="assets/akash.webp" alt="Akash Yadav"></span>
+        <span><small>Editor’s note</small><strong>Meet Akash <svg><use href="#arrow"/></svg></strong></span>
+      </a>
+    </aside>
   </div>
-</div>
-
-<!-- ==============================================
-     SPREAD TEMPLATES
-============================================== -->
-
-<!-- OCR STUDIO SPREAD -->
-<template id="tpl-ocr">
-  <article class="spread-inner">
-    <h2 class="spread-headline">OCR Studio</h2>
-    <p class="spread-deck">Court orders often contain private details. I made recognition run in the browser by default.</p>
-    <img class="case-image" src="assets/ocrstudio.jpg" alt="OCR Studio landing page">
-    <p class="case-note">Readers can check a scan against the text before exporting a searchable PDF.</p>
-    <div class="project-actions"><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Open Studio ↗</a><a href="https://github.com/akashydv23/OCR" target="_blank" rel="noopener">Source code ↗</a></div>
-  </article>
+  <section id="strategy" class="chapter">
+    <h2>Business &amp; strategy</h2>
+    <div class="stories">
+      <article class="feature">
+        <button class="photo chart" data-open="hotel" aria-label="View hotel revenue analysis"><img loading="lazy" src="assets/dash_platform.png" alt="Tableau analysis of booking platform performance"></button>
+        <div>
+          <small>Hospitality · Analytics</small>
+          <h3>Where hotels lose revenue</h3>
+          <p>10,000+ bookings across four cities. A projected ₹10.88 lakh in additional revenue.</p>
+          <button data-open="hotel">Explore the charts →</button>
+        </div>
+      </article>
+      <article class="feature compact">
+        <button class="photo budgets" data-open="epsilon" aria-label="View Epsilon strategy for two streaming budgets">
+          <small>Content budgets</small>
+          <span>₹700 Cr</span>
+          <span>₹1,000 Cr</span>
+        </button>
+        <div>
+          <small>Epsilon 6.0 · National top 20</small>
+          <h3>Which titles make the cut?</h3>
+          <button data-open="epsilon">Read the strategy →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="leadership" class="chapter">
+    <h2>Leadership &amp; operations</h2>
+    <article class="feature placement">
+      <button class="photo" data-open="campus" aria-label="Explore campus recruitment"><img loading="lazy" src="assets/auditorium.webp" alt="Students and staff at a campus placement drive in the BIET auditorium"></button>
+      <div>
+        <small>Secretary · Training &amp; Placement Cell</small>
+        <h3>13 recruiters return to BIET</h3>
+        <p>I led a team of 60+ to coordinate placements for 1,200+ students.</p>
+        <button data-open="campus">How we did it →</button>
+      </div>
+    </article>
+  </section>
+  <section id="experience" class="chapter">
+    <h2>Experience</h2>
+    <div class="pair">
+      <article>
+        <button class="photo" data-open="stem" aria-label="Read about Robokart"><img loading="lazy" src="assets/robokart.webp" alt="Akash demonstrating a model of the human eye"></button>
+        <small>Robokart · Trainer · October 2026</small>
+        <h3>69 teachers. 23 schools. One district.</h3>
+        <button data-open="stem">From Varanasi →</button>
+      </article>
+      <article>
+        <button class="photo" data-open="field" aria-label="Read about the L&amp;T internship"><img loading="lazy" src="assets/lt_dam.jpg" alt="Water infrastructure on the Narmada–Kshipra link"></button>
+        <small>Larsen &amp; Toubro · Summer intern · 2025</small>
+        <h3>Linking two rivers</h3>
+        <button data-open="field">Field report →</button>
+      </article>
+    </div>
+  </section>
+  <section id="about" class="chapter">
+    <h2>Editor’s note</h2>
+    <div class="pair">
+      <article class="note">
+        <span class="portrait"><img loading="lazy" src="assets/akash.webp" alt="Akash presenting at Robokart"></span>
+        <div>
+          <h3>Beyond the byline</h3>
+          <p>I’m Akash Yadav. I like asking people what slows them down. Sometimes the answer is an offline tool. Sometimes it’s a faster reply.</p>
+          <button data-open="journal">How I built this journal →</button>
+        </div>
+      </article>
+      <div class="extras">
+        <details>
+          <summary>Education &amp; credentials</summary>
+          <p>B.Tech in Civil Engineering, BIET Jhansi · Class of 2027 · CGPA 8.7/10</p>
+          <p>Also secured admission to Shaheed Sukhdev College of Business Studies, University of Delhi, through CUET.</p>
+          <a href="https://certificate.givemycertificate.com/c/18ef4e73-acc9-486a-ba64-a7f88dc29537">Winter Consulting · IIT Guwahati ↗</a>
+          <a href="https://web.certificate.wfglobal.org/en/certificate?certificateId=69e3121b1b3257329ac38933">Ignite India · Wadhwani Foundation ↗</a>
+        </details>
+        <details>
+          <summary>Initiatives &amp; conferences</summary>
+          <p>As an Indigo Squad member, I helped with online outreach for IIT Bombay’s Mood Indigo 2024.</p>
+          <p>I joined my college delegation at the India AI Impact Summit in New Delhi and met international delegates to discuss AI research.</p>
+        </details>
+        <details>
+          <summary>Off the clock</summary>
+          <p>I won district gold in the 400 metres. These days, a close India chase keeps me just as hooked.</p>
+          <figure><img loading="lazy" src="assets/kohli_celebration.jpg" alt="Virat Kohli celebrating"><figcaption>If Kohli is still at the crease, I’m still watching.</figcaption></figure>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <div class="contact-row">
+    <a href="mailto:akashnmyadav@gmail.com">akashnmyadav@gmail.com</a>
+    <button id="copy">Copy email</button>
+    <button class="solid" data-open="write">Write a message <svg><use href="#mail"/></svg></button>
+  </div>
+  <div class="links">
+    <a href="tel:+917380650624">+91 7380650624</a>
+    <a href="https://linkedin.com/in/akash-yadavv">LinkedIn ↗</a>
+    <a href="https://github.com/akashydv23">GitHub ↗</a>
+    <a href="https://x.com/akashhYaadav">X ↗</a>
+    <a href="assets/Akash_Yadav_CV.pdf" download>Résumé <svg><use href="#download"/></svg></a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<dialog aria-labelledby="story-title">
+  <div class="toolbar">
+    <span>The Akash Yadav <span class="wordmark">Journal</span></span>
+    <button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="story"></div>
+</dialog>
+<template id="ocr">
+  <small>Product · Privacy &amp; accessibility</small>
+  <h2>OCR Studio</h2>
+  <p>Legal researchers, archivists and field clerks handle private records. I designed OCR Studio to recognise text on the device, even when the connection drops.</p>
+  <div class="metrics"><b>9<small>Indian scripts</small></b><b>~3.2s<small>per page in tests</small></b><b>36<small>automated tests</small></b></div>
+  <h3>Review before export</h3>
+  <p>Readers can check and undo individual corrections before saving a searchable PDF or DOCX.</p>
+  <figure>
+    <div class="compare">
+      <div><span lang="hi">झाँसी में आपका स्वागत है।</span></div>
+      <div class="scan" aria-hidden="true"><span lang="hi">झाँसी में आपका स्वागत है।</span></div>
+      <input type="range" aria-label="Compare sample scan and recognised text" value="50">
+    </div>
+    <figcaption>Drag to compare a sample scan (left) with recognised text (right).</figcaption>
+  </figure>
+  <div class="correction">
+    <span lang="hi" aria-live="polite">झाँसी में आपका <mark>स्वागत</mark> है।</span>
+    <button id="correct">Undo correction</button>
+  </div>
+  <div class="actions"><a href="https://ocrstudio.pages.dev" target="_blank" rel="noopener">Open OCR Studio ↗</a><a href="https://github.com/akashydv23/OCR">Source code ↗</a></div>
 </template>
-
-<!-- POST SNAP SPREAD -->
-<template id="tpl-postsnap">
-  <article class="spread-inner">
-    <h2 class="spread-headline">Post Snap</h2>
-    <p class="spread-deck">A recreated post can look like a screenshot.</p>
-    <img class="case-image" src="assets/postxsnap.jpg" alt="Post Snap converter">
-    <p class="case-note">I labelled each export so readers can tell a capture from a recreation.</p>
-    <div class="project-actions"><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Open Post Snap ↗</a></div>
-  </article>
+<template id="snap">
+  <small>Product · Content provenance</small>
+  <h2>Post Snap</h2>
+  <p>An X embed can fail to load. I built a fallback that recreates the post and labels the image so readers can tell how it was made.</p>
+  <div class="metrics"><b>90%+<small>Conversion success</small></b><b>&lt;5s<small>Median generation</small></b><b>95%+<small>Visual fidelity pass rate</small></b></div>
+  <p class="caption">Results from MVP testing</p>
+  <h3>Preview the export label</h3>
+  <div class="choices" id="mode"><button aria-pressed="true">Capture</button><button aria-pressed="false">Recreation</button></div>
+  <div id="sample">
+    <strong>Akash Yadav</strong> <span>@akashhYaadav</span>
+    <p>A screenshot should tell you where it came from.</p>
+    <small aria-live="polite">Sample · Capture via official X embed</small>
+  </div>
+  <button id="theme" aria-pressed="false">Dark theme</button>
+  <img loading="lazy" src="assets/postxsnap.jpg" alt="Post Snap's link input screen">
+  <div class="actions"><a href="https://postxsnap.pages.dev" target="_blank" rel="noopener">Open Post Snap ↗</a></div>
 </template>
-
-<!-- T&P SPREAD -->
-<template id="tpl-tp">
-  <article class="spread-inner">
-    <h2 class="spread-headline">How 13 recruiters came back</h2>
-    <p class="spread-deck">More than 25 recruiters had paused hiring. They told us replies came too late.</p>
-    <div class="result-strip"><div><b>1,000+</b>contacts</div><div><b>24h</b>reply target</div><div><b>15+</b>new recruiters</div></div>
-    <p class="case-note">I split accounts by sector and assigned each recruiter one coordinator. We also ran BIET’s first joint drive with four colleges.</p>
-
-  </article>
+<template id="hotel">
+  <small>Business analytics · Tableau</small>
+  <h2>Where hotels lose revenue</h2>
+  <p>I compared cancellation rates, commissions and pricing gaps across 10,000+ bookings. I used 20+ Tableau views to narrow down which segments could benefit from different prices or bundles.</p>
+  <div class="metrics"><b>4<small>Cities</small></b><b>₹10.88L<small>Projected gain</small></b><b>62.3%<small>Projected ROI</small></b></div>
+  <h3>Booking patterns</h3>
+  <div class="choices">
+    <button data-img="dash_platform.png" aria-pressed="true">Platform</button>
+    <button data-img="dash_weekday.png" aria-pressed="false">Day of week</button>
+    <button data-img="dash_property.png" aria-pressed="false">Property</button>
+    <button data-img="dash_service.png" aria-pressed="false">Service</button>
+    <button data-img="dash_kpi.png" aria-pressed="false">KPIs</button>
+  </div>
+  <a class="zoom" href="assets/dash_platform.png" target="_blank" rel="noopener"><img src="assets/dash_platform.png" alt="Platform chart, open full size"></a>
+  <div class="actions"><a href="https://hospitalitycase-akash.pages.dev">Full case study ↗</a><a href="https://hospitality-revenue.pages.dev">Dashboard ↗</a></div>
 </template>
-
-<!-- HOSPITALITY SPREAD -->
-<template id="tpl-hosp">
-  <article class="spread-inner">
-    <h2 class="spread-headline">What do booking fees cost?</h2>
-    <p class="spread-deck">I compared commissions and booking lead times across four cities.</p>
-    <img class="case-image" src="assets/dash_weekday.png" alt="Weekday and weekend booking patterns">
-    <p class="case-note">My pricing and bundling model projected ₹10.88 lakh in additional revenue and a 62.3% return.</p>
-    <div class="project-actions"><a href="https://hospitality-revenue.pages.dev" target="_blank" rel="noopener">Live dashboard ↗</a></div>
-  </article>
+<template id="epsilon">
+  <small>Strategy · Epsilon 6.0</small>
+  <h2>Which titles make the cut?</h2>
+  <p>I led a team of three in a streaming rights simulation. With budgets of ₹700 crore and ₹1,000 crore, we ranked shows by viewership, earnings potential, exclusivity and geographic reach.</p>
+  <img src="assets/epsilon_cover.jpg" alt="Epsilon 6.0 analytics competition deck">
+  <p>We recommended niche titles for AnimeX and proven performers for AnimeY, accounting for each platform’s membership constraints. We finished in the national top 20 among 250+ teams.</p>
 </template>
-
-<!-- EPSILON SPREAD -->
-<template id="tpl-eps">
-  <article class="spread-inner">
-    <h2 class="spread-headline">Which titles make the cut?</h2>
-    <p class="spread-deck">At Epsilon 6.0, we picked streaming titles under two budgets, ₹700 crore and ₹1,000 crore.</p>
-    <img class="case-image" src="assets/epsilon_cover.jpg" alt="Epsilon 6.0 team presentation">
-    <p class="case-note">We weighed viewer retention against expected returns and finished in the national top 20.</p>
-
-  </article>
+<template id="campus">
+  <small>BIET Jhansi · Placement secretary · Since September 2024</small>
+  <h2>How 13 recruiters came back</h2>
+  <p>Recruiters told us we took too long to reply. I grouped companies by sector, gave each one a single point of contact and set a 24-hour follow-up target.</p>
+  <div class="metrics"><b>1,000+<small>Companies contacted</small></b><b>13<small>Re-engaged</small></b><b>15+<small>New recruiters</small></b></div>
+  <figure><img src="assets/drive.webp" alt="Students attending a placement session"><figcaption>Campus recruitment at BIET Jhansi</figcaption></figure>
+  <h3>Four colleges, one drive</h3>
+  <p>I initiated BIET’s first joint campus drive. Employers selected 59 students, including 28 from BIET.</p>
+  <p>I also prepared the cell’s ₹30 lakh annual operating budget and handled institutional and government documentation.</p>
 </template>
-
-<!-- L&T SPREAD -->
-<template id="tpl-lt">
-  <article class="spread-inner">
-    <h2 class="spread-headline">Tracking pressure across six tanks</h2>
-    <p class="spread-deck">At L&amp;T, I compared pressure readings during peak demand on the Narmada–Kshipra link.</p>
-    <img class="case-image" src="assets/lt_scada.jpg" alt="SCADA monitoring screen">
-    <p class="case-note">I recommended logging unusual readings to help operators spot pressure surges earlier.</p>
-
-  </article>
+<template id="stem">
+  <small>Robokart · Uttar Pradesh government initiative</small>
+  <h2>69 teachers. 23 schools. One district.</h2>
+  <p>As the sole BIET representative assigned to Varanasi district, I trained three teachers from each of 23 government schools to use their new science labs.</p>
+  <figure><img src="assets/akash.webp" alt="Akash presenting an electromagnetism demonstration"><figcaption>Electromagnetism session · Varanasi, October 2026</figcaption></figure>
+  <p>We worked through classroom demonstrations, from showing how a lens focuses light to explaining what happens when current passes through a coil.</p>
 </template>
-
-<!-- ==============================================
-     SCRIPTS & ADVANCED MOTION INTERACTIONS
-============================================== -->
-<script>
-  // ==============================================
-  // 1. DYNAMIC WATERMELON / MOTION CURSOR ENGINE
-  // ==============================================
-  (function initCursor() {
-    var dot = document.getElementById('cursor-dot');
-    var ring = document.getElementById('cursor-ring');
-    var label = document.getElementById('cursor-label');
-    if (!dot || !ring) return;
-
-    var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    var ringX = mouseX, ringY = mouseY;
-    var isMoving = false;
-
-    window.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = 'translate(' + mouseX + 'px, ' + mouseY + 'px) translate(-50%, -50%)';
-      label.style.transform = 'translate(' + (mouseX + 16) + 'px, ' + (mouseY + 16) + 'px)';
-      isMoving = true;
-    });
-
-    // Smooth lerp loop for the follower ring
-    function renderCursor() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.transform = 'translate(' + ringX + 'px, ' + ringY + 'px) translate(-50%, -50%)';
-      requestAnimationFrame(renderCursor);
-    }
-    requestAnimationFrame(renderCursor);
-
-    // Interactive element detection for cursor changes
-    document.addEventListener('mouseover', function(e) {
-      var target = e.target.closest('[data-cursor], a, button, .story-card, .toc-card, .skill-tag, .chip-btn');
-      if (target) {
-        document.body.classList.add('cursor-hover');
-        var customLabel = target.getAttribute('data-cursor');
-        if (customLabel) {
-          label.textContent = customLabel;
-          document.body.classList.add('cursor-has-label');
-        } else {
-          document.body.classList.remove('cursor-has-label');
-        }
-      } else {
-        document.body.classList.remove('cursor-hover');
-        document.body.classList.remove('cursor-has-label');
-      }
-    });
-
-    document.addEventListener('mouseleave', function() {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-      label.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', function() {
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-    });
-  })();
-
-  // ==============================================
-  // 2. MOTION-PRIMITIVES TEXT-EFFECT REVEAL ENGINE
-  // ==============================================
-  function applyTextEffect(container) {
-    if (!container) return;
-    var elements = container.querySelectorAll('.text-effect:not(.effect-processed)');
-    elements.forEach(function(el) {
-      el.classList.add('effect-processed');
-      var effectType = el.getAttribute('data-effect') || 'words';
-      var rawText = el.textContent.trim();
-      el.innerHTML = '';
-
-      if (effectType === 'chars') {
-        var chars = rawText.split('');
-        chars.forEach(function(char, idx) {
-          var span = document.createElement('span');
-          span.className = 'text-effect-word';
-          span.textContent = char === ' ' ? '\u00A0' : char;
-          span.style.transitionDelay = (idx * 28) + 'ms';
-          el.appendChild(span);
-          setTimeout(function() { span.classList.add('revealed'); }, 40);
-        });
-      } else {
-        // Words effect
-        var words = rawText.split(' ');
-        words.forEach(function(word, idx) {
-          var span = document.createElement('span');
-          span.className = 'text-effect-word';
-          span.textContent = word + (idx < words.length - 1 ? ' ' : '');
-          span.style.transitionDelay = (idx * 40) + 'ms';
-          el.appendChild(span);
-          setTimeout(function() { span.classList.add('revealed'); }, 50);
-        });
-      }
-    });
-  }
-
-  // ==============================================
-  // 3. TEXT SCRAMBLE / DECODER EFFECT
-  // ==============================================
-  var scrambleChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789!@#$%&*';
-  function scrambleText(element, finalString, duration) {
-    var length = finalString.length;
-    var startTime = Date.now();
-    var origClass = element.className;
-    element.classList.add('scramble-active');
-
-    var timer = setInterval(function() {
-      var progress = Math.min((Date.now() - startTime) / (duration || 450), 1);
-      var revealedCount = Math.floor(progress * length);
-      var output = '';
-
-      for (var i = 0; i < length; i++) {
-        if (i < revealedCount) {
-          output += finalString[i];
-        } else {
-          output += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-        }
-      }
-      element.textContent = output;
-
-      if (progress >= 1) {
-        clearInterval(timer);
-        element.textContent = finalString;
-        element.classList.remove('scramble-active');
-      }
-    }, 30);
-  }
-
-  document.querySelectorAll('.scramble-hover').forEach(function(el) {
-    el.addEventListener('mouseenter', function() {
-      var targetText = el.getAttribute('data-scramble') || el.textContent;
-      scrambleText(el, targetText, 400);
-    });
-  });
-
-  // ==============================================
-  // 4. ANIMATED METRIC COUNTERS (SLIDING NUMBERS)
-  // ==============================================
-  function animateNumbers(container) {
-    if (!container) return;
-    var badges = container.querySelectorAll('.stat-num[data-val]:not(.counter-done)');
-    badges.forEach(function(badge) {
-      badge.classList.add('counter-done');
-      var target = parseFloat(badge.getAttribute('data-val'));
-      var prefix = badge.getAttribute('data-prefix') || '';
-      var suffix = badge.getAttribute('data-suffix') || '';
-      var isFloat = target % 1 !== 0;
-      var duration = 900;
-      var start = 0;
-      var startTime = null;
-
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        var progress = Math.min((timestamp - startTime) / duration, 1);
-        // Easing: easeOutExpo
-        var ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-        var current = start + (target - start) * ease;
-        badge.textContent = prefix + (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          badge.textContent = prefix + target + suffix;
-        }
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
-  // ==============================================
-  // 5. WATERMELON CARD SPOTLIGHT & 3D TILT EFFECT
-  // ==============================================
-  document.querySelectorAll('.spotlight-card').forEach(function(card) {
-    card.addEventListener('mousemove', function(e) {
-      var rect = card.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', x + 'px');
-      card.style.setProperty('--mouse-y', y + 'px');
-
-      // Subtle 3D Tilt calculation
-      var cx = rect.width / 2;
-      var cy = rect.height / 2;
-      var dx = (x - cx) / cx;
-      var dy = (y - cy) / cy;
-      card.style.transform = 'perspective(900px) rotateY(' + (dx * 2.5) + 'deg) rotateX(' + (-dy * 2.5) + 'deg) translateY(-2px)';
-    });
-
-    card.addEventListener('mouseleave', function() {
-      card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
-    });
-  });
-
-  // ==============================================
-  // 6. INTERACTIVE BUILD DESK TABS
-  // ==============================================
-  window.switchOcrTab = function(tabName) {
-    ['diff','privacy','export'].forEach(function(t) {
-      var el = document.getElementById('ocr-tab-' + t);
-      var btn = document.getElementById('ocr-tab-' + t + '-btn');
-      if (el && btn) {
-        if (t === tabName) {
-          el.classList.remove('hidden');
-          btn.classList.add('bg-black', 'text-white');
-          btn.classList.remove('bg-white', 'text-black');
-        } else {
-          el.classList.add('hidden');
-          btn.classList.remove('bg-black', 'text-white');
-          btn.classList.add('bg-white', 'text-black');
-        }
-      }
-    });
-  };
-
-  window.switchSnapMode = function(modeName) {
-    var cPreview = document.getElementById('snap-preview-captured');
-    var rPreview = document.getElementById('snap-preview-recreated');
-    var cBtn = document.getElementById('snap-tab-captured-btn');
-    var rBtn = document.getElementById('snap-tab-recreated-btn');
-
-    if (modeName === 'captured') {
-      cPreview.classList.remove('hidden');
-      rPreview.classList.add('hidden');
-      cBtn.classList.add('bg-black', 'text-white');
-      cBtn.classList.remove('bg-white', 'text-black');
-      rBtn.classList.remove('bg-black', 'text-white');
-      rBtn.classList.add('bg-white', 'text-black');
-    } else {
-      cPreview.classList.add('hidden');
-      rPreview.classList.remove('hidden');
-      rBtn.classList.add('bg-black', 'text-white');
-      rBtn.classList.remove('bg-white', 'text-black');
-      cBtn.classList.remove('bg-black', 'text-white');
-      cBtn.classList.add('bg-white', 'text-black');
-    }
-  };
-
-  // ==============================================
-  // 7. TOOLKIT FILTERING & FLOATING INSPECTOR
-  // ==============================================
-  window.filterSkills = function(category) {
-    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active-filter'); });
-    var activeBtn = document.getElementById('filter-' + category + '-btn');
-    if (activeBtn) activeBtn.classList.add('active-filter');
-
-    document.querySelectorAll('.skill-group-box').forEach(function(box) {
-      if (category === 'all' || box.getAttribute('data-cat') === category) {
-        box.style.display = 'block';
-      } else {
-        box.style.display = 'none';
-      }
-    });
-  };
-
-  window.inspectSkill = function(title, cat, desc) {
-    var insp = document.getElementById('skill-inspector');
-    document.getElementById('inspector-title').textContent = title;
-    document.getElementById('inspector-cat').textContent = cat.toUpperCase() + ' SKILL BRIEF';
-    document.getElementById('inspector-desc').textContent = desc;
-    insp.classList.add('active');
-
-    // Auto dismiss after 7 seconds if unclicked
-    clearTimeout(window._inspTimer);
-    window._inspTimer = setTimeout(closeInspector, 7000);
-  };
-
-  window.closeInspector = function() {
-    var insp = document.getElementById('skill-inspector');
-    if (insp) insp.classList.remove('active');
-  };
-
-  // ==============================================
-  // 8. 1-CLICK CLIPBOARD COPY TOAST
-  // ==============================================
-  window.copyContact = function(text, label) {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(showToast);
-    } else {
-      showToast();
-    }
-    function showToast() {
-      var toast = document.getElementById('copy-toast');
-      toast.textContent = label || 'Copied to clipboard 🗞️';
-      toast.classList.add('show');
-      setTimeout(function() { toast.classList.remove('show'); }, 2200);
-    }
-  };
-
-  // ==============================================
-  // 9. PROGRESS BAR & MULTI-PAGE NAVIGATION
-  // ==============================================
-  var progressBar = document.getElementById('progress-bar');
-  window.addEventListener('scroll', function() {
-    var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
-    progressBar.style.width = pct + '%';
-  }, { passive: true });
-
-  var pageIds = [
-    'page-cover',
-    'page-about',
-    'page-build',
-    'page-leadership',
-    'page-analysis',
-    'page-field',
-    'page-skills',
-    'page-offclock',
-    'page-connect'
-  ];
-  var currentPage = 'page-cover';
-
-  window.showPage = function(pageId) {
-    if (pageId === currentPage) return;
-    var outgoing = document.getElementById(currentPage);
-    if (outgoing) {
-      outgoing.classList.remove('visible');
-      setTimeout(function() {
-        outgoing.classList.remove('active');
-        activatePage(pageId);
-      }, 280);
-    } else {
-      activatePage(pageId);
-    }
-    currentPage = pageId;
-
-    document.querySelectorAll('.chapter-nav-btn').forEach(function(btn) {
-      btn.classList.toggle('active-nav', btn.dataset.page === pageId);
-    });
-
-    var idx = pageIds.indexOf(pageId);
-    document.querySelectorAll('.page-dot').forEach(function(dot, i) {
-      dot.classList.toggle('active-dot', i === idx);
-    });
-
-    // Auto-scroll active nav button into view on mobile
-    var activeNavBtn = document.querySelector('.chapter-nav-btn[data-page="' + pageId + '"]');
-    if (activeNavBtn && typeof activeNavBtn.scrollIntoView === 'function') {
-      activeNavBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
-  };
-
-  function activatePage(pageId) {
-    var page = document.getElementById(pageId);
-    if (!page) return;
-    page.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    setTimeout(function() {
-      page.classList.add('visible');
-      applyTextEffect(page);
-      animateNumbers(page);
-    }, 40);
-  }
-
-  // Initial load
-  window.addEventListener('load', function() {
-    var first = document.getElementById('page-cover');
-    if (first) {
-      first.classList.add('active');
-      setTimeout(function() {
-        first.classList.add('visible');
-        applyTextEffect(first);
-        animateNumbers(first);
-      }, 70);
-    }
-  });
-
-  // ==============================================
-  // 10. SPREAD OVERLAY CONFIG (DEEP DIVE MODAL)
-  // ==============================================
-  var spreadConfig = {
-    'ocr':      { tag: "03 · Build Desk", page: "Case Study 01 — OCR Studio", related: [['postsnap','Post Snap'],['tp','Leadership Notes'],['hosp','Hospitality']] },
-    'postsnap': { tag: "03 · Build Desk", page: "Case Study 02 — Post Snap", related: [['ocr','OCR Studio'],['tp','Leadership Notes'],['eps','Epsilon 6.0']] },
-    'tp':       { tag: "04 · Leadership Notes", page: "Leadership Notes — T&P Cell", related: [['ocr','OCR Studio'],['hosp','Hospitality'],['eps','Epsilon 6.0']] },
-    'hosp':     { tag: "05 · Analysis Desk", page: "Case Study 03 — Hospitality", related: [['eps','Epsilon 6.0'],['ocr','OCR Studio'],['tp','Leadership Notes']] },
-    'eps':      { tag: "05 · Analysis Desk", page: "Case Study 04 — Epsilon 6.0", related: [['hosp','Hospitality'],['postsnap','Post Snap'],['tp','Leadership Notes']] },
-    'lt':       { tag: "06 · Field Notes", page: "Field Notes — L&T", related: [['tp','Leadership Notes'],['ocr','OCR Studio'],['hosp','Hospitality']] },
-  };
-  var currentSpread = null;
-
-  window.openSpread = function(id) {
-    var tpl = document.getElementById('tpl-' + id);
-    if (!tpl) return;
-    var cfg = spreadConfig[id] || {};
-    document.getElementById('spread-content').innerHTML = tpl.innerHTML;
-    document.getElementById('spread-content').scrollTop = 0;
-    document.getElementById('spread-edition-tag').textContent = cfg.tag || "Volume I";
-    document.getElementById('spread-page-num').textContent = cfg.page || '';
-    var rel = document.getElementById('spread-related');
-    rel.innerHTML = '';
-    (cfg.related || []).forEach(function(r) {
-      var btn = document.createElement('button');
-      btn.className = 'spread-related-btn';
-      btn.textContent = r[1];
-      btn.onclick = function(e) { e.stopPropagation(); switchSpread(r[0]); };
-      rel.appendChild(btn);
-    });
-    currentSpread = id;
-    document.getElementById('spread-overlay').classList.add('active');
-    document.body.style.overflow = 'hidden';
-  };
-
-  window.switchSpread = function(id) {
-    var tpl = document.getElementById('tpl-' + id);
-    if (!tpl) return;
-    var cfg = spreadConfig[id] || {};
-    var content = document.getElementById('spread-content');
-    content.style.opacity = '0';
-    content.style.transition = 'opacity 0.18s ease';
-    setTimeout(function() {
-      content.innerHTML = tpl.innerHTML;
-      content.scrollTop = 0;
-      content.style.opacity = '1';
-      document.getElementById('spread-edition-tag').textContent = cfg.tag || "Volume I";
-      document.getElementById('spread-page-num').textContent = cfg.page || '';
-      var rel = document.getElementById('spread-related');
-      rel.innerHTML = '';
-      (cfg.related || []).forEach(function(r) {
-        var btn = document.createElement('button');
-        btn.className = 'spread-related-btn';
-        btn.textContent = r[1];
-        btn.onclick = function(e) { e.stopPropagation(); switchSpread(r[0]); };
-        rel.appendChild(btn);
-      });
-      currentSpread = id;
-    }, 180);
-  };
-
-  window.closeSpread = function() {
-    document.getElementById('spread-overlay').classList.remove('active');
-    document.body.style.overflow = '';
-    setTimeout(function() { document.getElementById('spread-content').innerHTML = ''; }, 460);
-    currentSpread = null;
-  };
-
-  document.getElementById('spread-backdrop').addEventListener('click', closeSpread);
-  document.getElementById('spread-panel').addEventListener('click', function(e) { e.stopPropagation(); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && currentSpread) closeSpread(); });
-
-  // ==============================================
-  // 10. DIRECT DISPATCH MESSAGE FORM (AJAX)
-  // ==============================================
-  document.getElementById('contact-form').addEventListener('input', function() {
-    document.getElementById('contact-status-msg').textContent = '';
-  });
-
-  window.handleContactSubmit = function(e) {
-    e.preventDefault();
-    var form = document.getElementById('contact-form');
-    var btn = document.getElementById('contact-submit-btn');
-    var status = document.getElementById('contact-status-msg');
-
-    var name = (form.elements['name'] ? form.elements['name'].value : '').trim();
-    var email = (form.elements['email'] ? form.elements['email'].value : '').trim();
-    var phone = (form.elements['phone'] ? form.elements['phone'].value : '').trim();
-    var message = (form.elements['message'] ? form.elements['message'].value : '').trim();
-    var consent = form.elements['consent'] ? form.elements['consent'].checked : true;
-
-    if (!name || !email || !message) {
-      status.innerHTML = '<div class="p-3 bg-red-50 border border-red-300 text-red-800 text-xs font-serif mt-3"><strong>Required:</strong> Please fill in your name, email, and message.</div>';
-      return;
-    }
-    if (!consent) {
-      status.innerHTML = '<div class="p-3 bg-red-50 border border-red-300 text-red-800 text-xs font-serif mt-3">Please check the agreement box to proceed.</div>';
-      return;
-    }
-
-    btn.disabled = true;
-    btn.innerHTML = '<span>Sending…</span> <span class="inline-block animate-pulse">&#9203;</span>';
-    status.innerHTML = '';
-
-    fetch('https://formsubmit.co/ajax/aakash.yadavv23@gmail.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        Name: name,
-        Email: email,
-        Phone: phone || 'Not provided',
-        Message: message,
-        _subject: 'New Portfolio Dispatch from ' + name + ' (' + email + ')',
-        _template: 'table'
-      })
-    })
-    .then(function(res) {
-      if (!res.ok) throw new Error('Submission failed');
-      return res.json();
-    })
-    .then(function(data) {
-      if (data.success !== true && data.success !== 'true') throw new Error('Submission rejected');
-      form.reset();
-      status.textContent = 'Thank you. FormSubmit accepted your message for forwarding.';
-      btn.disabled = false;
-      btn.textContent = 'Send message →';
-    })
-    .catch(function(err) {
-      btn.disabled = false;
-      btn.innerHTML = '<span>Send Message &rarr;</span>';
-      var mailtoLink = 'mailto:aakash.yadavv23@gmail.com?subject=' + encodeURIComponent('Portfolio Note from ' + name) + '&body=' + encodeURIComponent(message + '\n\n---\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone);
-      status.innerHTML = '<div class="p-3.5 bg-amber-50 border-2 border-amber-600 text-amber-950 font-serif text-xs mt-3">' +
-        '<strong>Note:</strong> Submission could not be confirmed. ' +
-        '<a href="' + mailtoLink + '" class="underline font-bold text-amber-900 ml-1">Click here to send directly via your Mail app &rarr;</a>' +
-        '</div>';
-    });
-  };
-</script>
-
+<template id="field">
+  <small>Civil engineering internship · Indore · June–July 2025</small>
+  <h2>Linking two rivers</h2>
+  <p>At L&amp;T I studied the Narmada–Kshipra link, a network serving a project area of 163 villages and 30,000 hectares.</p>
+  <div class="choices">
+    <button data-img="lt_pump_wide.jpg" aria-pressed="true">Pump house</button>
+    <button data-img="lt_pump_close.jpg" aria-pressed="false">Pipework</button>
+    <button data-img="lt_pump_high.jpg" aria-pressed="false">Overhead view</button>
+    <button data-img="lt_scada.jpg" aria-pressed="false">Control room</button>
+  </div>
+  <a class="zoom" href="assets/lt_pump_wide.jpg" target="_blank" rel="noopener"><img src="assets/lt_pump_wide.jpg" alt="Pump house, open full size"></a>
+  <h3>Pressure across six tanks</h3>
+  <p>I compared SCADA readings during peak demand and recommended logging unusual readings so operators could spot pressure surges earlier.</p>
+</template>
+<template id="journal">
+  <small>Behind the scenes</small>
+  <h2>Building this journal</h2>
+  <p>I borrowed the front-page layout from The Indian Express and the way Mint pairs numbers with stories. I wanted readers to try a tool, check the evidence or jump straight to my résumé.</p>
+  <p>I built the site with HTML, CSS and JavaScript using GitHub and AI-assisted development tools including Codex and Antigravity. The product illustrations were generated with AI.</p>
+</template>
+<template id="write">
+  <small>Contact</small>
+  <h2>Write to Akash</h2>
+  <form>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Message<textarea name="message" rows="4" required></textarea></label>
+    <label><input type="checkbox" required> I agree to share these details with Akash via FormSubmit.</label>
+    <button class="solid">Send message →</button>
+    <p role="status"></p>
+    <a href="mailto:akashnmyadav@gmail.com">akashnmyadav@gmail.com ↗</a>
+  </form>
+</template>
 </body>
 </html>
