@@ -119,15 +119,14 @@
         </div>
       </article>
       <article class="feature compact">
-        <button class="photo budgets" data-open="epsilon" aria-label="View Epsilon strategy for two streaming budgets">
-          <small>Content budgets</small>
-          <span>₹700 Cr</span>
-          <span>₹1,000 Cr</span>
+        <button class="photo budgets" data-open="epsilon" aria-label="Compare simulated budgets for AnimeX and AnimeY">
+          <span><small>AnimeX · Niche</small>₹700 Cr</span>
+          <span><small>AnimeY · Global</small>₹1,000 Cr</span>
         </button>
         <div>
-          <small>Epsilon 6.0 · National top 20</small>
+          <small>Epsilon 6.0 · National top 20 of 250+ teams</small>
           <h3>Which titles make the cut?</h3>
-          <button data-open="epsilon">Read the strategy →</button>
+          <button data-open="epsilon">Explore the strategy →</button>
         </div>
       </article>
     </div>
@@ -272,11 +271,65 @@
   <div class="actions"><a href="https://hospitalitycase-akash.pages.dev">Full case study ↗</a><a href="https://hospitality-revenue.pages.dev">Dashboard ↗</a></div>
 </template>
 <template id="epsilon">
-  <small>Strategy · Epsilon 6.0</small>
-  <h2>Which titles make the cut?</h2>
-  <p>I led a team of three in a streaming rights simulation. With budgets of ₹700 crore and ₹1,000 crore, we ranked shows by viewership, earnings potential, exclusivity and geographic reach.</p>
-  <img src="assets/epsilon_cover.jpg" alt="Epsilon 6.0 analytics competition deck">
-  <p>We recommended niche titles for AnimeX and proven performers for AnimeY, accounting for each platform’s membership constraints. We finished in the national top 20 among 250+ teams.</p>
+  <small>Epsilon 6.0 · National top 20 of 250+ teams</small>
+  <h2 class="epsilon-title">Which titles make the cut?</h2>
+  <p>I led a team of three in a streaming rights simulation. We used Python and Tableau to shortlist anime for two audiences.</p>
+  <div class="choices platforms" role="group" aria-label="Compare simulated acquisition budgets">
+    <button aria-controls="anime-x" aria-pressed="true"><small>AnimeX · New entrant</small>₹700 Cr<span>Build a niche catalogue</span></button>
+    <button aria-controls="anime-y" aria-pressed="false"><small>AnimeY · Established</small>₹1,000 Cr<span>Grow global reach</span></button>
+  </div>
+  <section id="anime-x" class="brief">
+    <small>AnimeX · Portfolio reanalysis</small>
+    <h3>Which rule would you relax?</h3>
+    <p>We wanted titles with fewer than 10.5 lakh members, on at most two platforms and in fewer than 15 countries. Try changing one limit.</p>
+    <div class="choices limits" role="group" aria-label="Change one AnimeX eligibility rule">
+      <button aria-pressed="true" data-count="1641">Original rules</button>
+      <button aria-pressed="false" data-count="1658">Under 15 lakh members</button>
+      <button aria-pressed="false" data-count="2197">Under 20 countries</button>
+      <button aria-pressed="false" data-count="2480">Up to 3 platforms</button>
+    </div>
+    <div class="scenario" aria-live="polite" aria-atomic="true">
+      <div><strong>1,641</strong> eligible titles <b>Baseline</b></div>
+      <div class="track" aria-hidden="true"><span></span></div>
+    </div>
+    <p class="decision"><strong>My pick</strong> · Test the country limit first. It adds 556 options while keeping the two-platform cap. I’d check rights costs and audience fit before buying.</p>
+    <details>
+      <summary>How I counted titles</summary>
+      <p>I matched 5,373 titles across three cleaned tables by ID and title, excluding one missing ID. I counted distinct services even where names ran together.</p>
+      <p>The original membership cap left 5,324 titles. The platform cap narrowed that to 3,532, then the country limit to 1,641. These counts precede genre selection and budget checks.</p>
+      <p>The competition deck reported Horror as the leading genre. Counting each genre tag separately put Romance (319) just ahead of Sci-Fi (316) and Horror (314).</p>
+    </details>
+  </section>
+  <section id="anime-y" class="brief" hidden>
+    <small>AnimeY · Competition strategy</small>
+    <h3>What signals a global hit?</h3>
+    <p>For the established platform, we looked for demand across three measures. A title had to clear all three cutoffs.</p>
+    <div class="choices signals" role="group" aria-label="Explore AnimeY selection rules">
+      <button aria-controls="sales" aria-pressed="true">1 · Merchandise</button>
+      <button aria-controls="hours" aria-pressed="false">2 · Watch hours</button>
+      <button aria-controls="fans" aria-pressed="false">3 · Favourites</button>
+    </div>
+    <div class="signal" id="sales"><strong>Top 10%</strong> by merchandise revenue<p>We started with fans’ willingness to spend beyond the screen.</p></div>
+    <div class="signal" id="hours" hidden><strong>Top 15%</strong> by watch hours<p>A strong merchandise business alone couldn’t tell us whether viewers spent time watching.</p></div>
+    <div class="signal" id="fans" hidden><strong>Top 20%</strong> by favourites<p>We looked for titles viewers actively saved as favourites.</p></div>
+    <p class="decision"><strong>Final screen</strong> · Availability in 15+ countries, at least one award and an audience score of 8 or higher.</p>
+    <details>
+      <summary>Original selection funnel</summary>
+      <a class="zoom" href="assets/epsilon/selection.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/epsilon/selection.jpg" alt="AnimeY filter stages, with the largest drop after the merchandise cutoff. Open full size."></a>
+      <p>The cleaned tables lack the audience score field, so I couldn’t independently reproduce the final count.</p>
+    </details>
+  </section>
+  <details class="exhibits">
+    <summary>Tableau charts</summary>
+    <div class="choices" role="group" aria-label="Compare watch hours with cost or revenue">
+      <button data-img="epsilon/cost.png" aria-pressed="true">Streaming cost</button>
+      <button data-img="epsilon/revenue.png" aria-pressed="false">Total revenue</button>
+    </div>
+    <a class="zoom" href="assets/epsilon/cost.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/epsilon/cost.png" alt="Streaming cost versus watch hours, open full size"></a>
+    <p class="caption">Original Tableau views. The cost chart highlights watch hours per unit of streaming cost. Only 314 of 5,374 revenue records have a total, so the revenue view covers a subset.</p>
+  </details>
+  <div class="actions"><a href="assets/epsilon/team-analytix.pdf" target="_blank" rel="noopener">Original submission ↗</a><span>PDF · 7 pages · 7.4 MB</span></div>
+  <p class="caption">Team AnalytiX</p>
 </template>
 <template id="campus">
   <small>BIET Jhansi · Placement secretary · Since September 2024</small>

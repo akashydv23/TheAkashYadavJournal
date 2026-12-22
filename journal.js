@@ -39,6 +39,10 @@ for (const button of document.querySelectorAll('[data-open]')) {
   button.addEventListener('click', () => {
     story.replaceChildren(document.getElementById(button.dataset.open).content.cloneNode(true));
     story.querySelector('h2').id = 'story-title';
+    if (button.dataset.open === 'epsilon') {
+      updateEligibility(story.querySelector('.limits button'));
+      history.replaceState(null, '', '#epsilon');
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
   });
@@ -47,7 +51,41 @@ document.querySelector('#dismiss').onclick = () => dialog.close();
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
-dialog.addEventListener('close', () => story.replaceChildren());
+dialog.addEventListener('close', () => {
+  // A queued close event may arrive after another study has opened.
+  if (dialog.open) return;
+  if (story.querySelector('#anime-x') && location.hash === '#epsilon') {
+    history.replaceState(null, '', '#strategy');
+  }
+  story.replaceChildren();
+});
+
+function showLinkedCase() {
+  if (location.hash === '#epsilon' && !dialog.open) {
+    document.querySelector('#strategy').scrollIntoView({ behavior: 'instant' });
+    document.querySelector('[data-open="epsilon"]').click();
+  } else if (location.hash !== '#epsilon' && story.querySelector('#anime-x')) {
+    dialog.close();
+  }
+}
+window.addEventListener('hashchange', showLinkedCase);
+showLinkedCase();
+
+// Each scenario changes one filter on the same set of matched titles.
+function updateEligibility(button) {
+  const counts = Array.from(button.parentElement.children, option => Number(option.dataset.count));
+  const baseline = counts[0];
+  const maximum = Math.max(...counts);
+  const count = Number(button.dataset.count);
+  const gain = count - baseline;
+  const result = story.querySelector('.scenario');
+  result.querySelector('strong').textContent = count.toLocaleString('en-IN');
+  result.querySelector('b').textContent = gain
+    ? `+${gain} (+${(100 * gain / baseline).toFixed(1)}%)`
+    : 'Baseline';
+  result.style.setProperty('--base', (100 * baseline / maximum) + '%');
+  result.style.setProperty('--gain', (100 * gain / maximum) + '%');
+}
 
 story.addEventListener('input', event => {
   if (event.target.type === 'range') {
@@ -70,12 +108,18 @@ story.addEventListener('click', event => {
   const choices = button.closest('.choices');
   if (!choices) return;
   for (const option of choices.children) option.setAttribute('aria-pressed', option === button);
-  if (button.dataset.img) {
-    const link = story.querySelector('.zoom');
+  if (button.hasAttribute('aria-controls')) {
+    for (const option of choices.children) {
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+    }
+  } else if (button.dataset.count) {
+    updateEligibility(button);
+  } else if (button.dataset.img) {
+    const link = choices.nextElementSibling;
     link.href = 'assets/' + button.dataset.img;
     link.firstElementChild.src = link.href;
     link.firstElementChild.alt = button.textContent + ', open full size';
-  } else {
+  } else if (choices.id === 'mode') {
     story.querySelector('#sample small').textContent = button === choices.firstElementChild
       ? 'Sample · Capture via official X embed' : 'Sample · Recreation from post text';
   }
